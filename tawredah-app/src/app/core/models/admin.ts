@@ -1,4 +1,4 @@
-export interface Admin {
+export interface IAdmin {
 id:string;
 userName:string;
 email:string;
