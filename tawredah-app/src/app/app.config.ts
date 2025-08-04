@@ -1,4 +1,8 @@
-import { ApplicationConfig, provideBrowserGlobalErrorListeners, provideZoneChangeDetection } from '@angular/core';
+import {
+  ApplicationConfig,
+  provideBrowserGlobalErrorListeners,
+  provideZoneChangeDetection,
+} from '@angular/core';
 import { provideRouter } from '@angular/router';
 
 import { routes } from './app.routes';
@@ -9,7 +13,7 @@ import { providePrimeNG } from 'primeng/config';
 import { definePreset } from '@primeuix/themes';
 // import { provideTranslateService, provideTranslateLoader } from "@ngx-translate/core";
 // import { provideTranslateHttpLoader } from "@ngx-translate/http-loader";
-import { provideHttpClient } from "@angular/common/http";
+import { provideHttpClient } from '@angular/common/http';
 
 import Material from '@primeuix/themes/material';
 import { provideStore } from '@ngrx/store';
@@ -27,39 +31,52 @@ export const appConfig: ApplicationConfig = {
     //   fallbackLang: 'ar',
     //   lang: 'ar'
     // }),
-    provideRouter(routes), provideFirebaseApp(() => initializeApp({ projectId: "iti-grad-backend", appId: "1:1083139350432:web:b6d9b45bb5ea5819b24ec5", storageBucket: "iti-grad-backend.firebasestorage.app", apiKey: "AIzaSyDSV5bns1QhKj2PAVSCEU5eHs2cdkvQ5NM", authDomain: "iti-grad-backend.firebaseapp.com", messagingSenderId: "1083139350432" })), provideAuth(() => getAuth()), provideFirestore(() => getFirestore()),
+    provideRouter(routes),
+    provideFirebaseApp(() =>
+      initializeApp({
+        projectId: 'iti-grad-backend',
+        appId: '1:1083139350432:web:b6d9b45bb5ea5819b24ec5',
+        storageBucket: 'iti-grad-backend.firebasestorage.app',
+        apiKey: 'AIzaSyDSV5bns1QhKj2PAVSCEU5eHs2cdkvQ5NM',
+        authDomain: 'iti-grad-backend.firebaseapp.com',
+        messagingSenderId: '1083139350432',
+      })
+    ),
+    provideAuth(() => getAuth()),
+    provideFirestore(() => getFirestore()),
     providePrimeNG({
-        theme: {
-            preset: definePreset(Material, {
-                semantic: {
-                    colorScheme: {
-                        light: {
-                            primary: {
-                                color: '#1A73E8',
-                                inverseColor: '#fff',
-                                hoverColor: '#1558B0',
-                                activeColor: '#1558B0',
-                            },
-                        },
-                        dark: {
-                            surface: {
-                                color: '#1E1E1E',
-                                hoverColor: '#2A2A2A',
-                                activeColor: '#333333',
-                            },
-                            primary: {
-                                color: '#1A73E8',
-                                hoverColor: '#1558B0',
-                                activeColor: '#1558B0',
-                            },
-                        }
-                    },
-                }
-            }), options: {
-                darkModeSelector: '.my-add-dark'
+      theme: {
+        preset: definePreset(Material, {
+          semantic: {
+            colorScheme: {
+              light: {
+                primary: {
+                  color: '#1A73E8',
+                  inverseColor: '#fff',
+                  hoverColor: '#1558B0',
+                  activeColor: '#1558B0',
+                },
+              },
+              dark: {
+                surface: {
+                  color: '#1E1E1E',
+                  hoverColor: '#2A2A2A',
+                  activeColor: '#333333',
+                },
+                primary: {
+                  color: '#1A73E8',
+                  hoverColor: '#1558B0',
+                  activeColor: '#1558B0',
+                },
+              },
             },
-        }
+          },
+        }),
+        options: {
+          darkModeSelector: '.my-add-dark',
+        },
+      },
     }),
-    provideStore()
-]
+    provideStore(),
+  ],
 };
