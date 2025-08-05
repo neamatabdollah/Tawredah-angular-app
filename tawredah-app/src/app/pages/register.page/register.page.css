@@ -1,7 +1,8 @@
-/* .login-page{
 
-} */
-
+.register-page{
+ overflow: auto;
+ scrollbar-width: none;
+}
 label{
     color:rgba(26, 115, 232, 1) !important;
 }

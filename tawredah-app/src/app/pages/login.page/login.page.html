@@ -1,1 +1,41 @@
-<p>login.page works!</p>
+<div class="login-page border-1 border-round-2xl ">
+    <h2 class="text-center mb-7">Login</h2>
+    <form class="flex flex-column gap-3 " [formGroup]="loginForm" (ngSubmit)="submit()">
+        <p-floatlabel variant="on" class="">
+            <input pInputText   autocomplete="off" pSize="large" name="email" formControlName="email" />
+            <label for="email">Enter your email</label>
+            <br>
+            @if (loginForm.get('email')?.touched && loginForm.get('email')?.errors) {
+                @if (loginForm.get('email')?.getError('eamil')) {
+                    <small class="text-red-600">Please enter vaild email</small>
+                }
+                @if (loginForm.get('email')?.getError('required')) {
+                    <small class="text-red-600">Enter your email </small>
+                }
+            }
+        </p-floatlabel>
+
+        <p-floatlabel variant="on" class="">
+            <input pInputText  autocomplete="off" pSize="large" name="password" formControlName="password" />
+            <label for="password"  >Password</label>
+            <br>
+            @if (loginForm.get('password')?.touched &&loginForm.get('password')?.errors) {
+                @if (loginForm.get('password')?.getError('required')) {
+                    <small class="text-red-600">Enter your password</small>
+                }
+            }
+        </p-floatlabel>
+        <div>
+            <a>Forgot password?</a>
+        </div>
+        
+        <button type="submit" class="btn btn-primary py-3">Login</button>
+    </form>
+    <div class="flex flex-column justify-content-center align-items-center  mt-5">
+        <p class="text-center">or continue with</p>
+        <div class="login-icons">
+            <i class="pi pi-google"></i>
+            <i class="pi pi-facebook primary-color"></i>
+        </div>
+    </div>
+</div>

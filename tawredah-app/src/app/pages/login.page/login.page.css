@@ -1,0 +1,14 @@
+.login-icons {
+  i {
+    font-size: 2.5rem;
+    cursor: pointer;
+    margin: 0 .5rem;
+  }
+
+}
+.login-page{
+    padding: 2rem 5rem;
+    label{
+        color: #1A73E8;
+    }
+}
