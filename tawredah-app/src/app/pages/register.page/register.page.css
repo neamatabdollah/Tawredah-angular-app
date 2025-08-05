@@ -1,0 +1,41 @@
+/* .login-page{
+
+} */
+
+label{
+    color:rgba(26, 115, 232, 1) !important;
+}
+input{
+    border: none;
+}
+.add-address{
+    color: rgba(26, 115, 232, 1);
+    border: rgba(26, 115, 232, 1) solid 1px;
+    background-color: white;
+}
+.register-btns{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+.address-container{
+    border: .5px solid rgb(212, 207, 207);
+    padding: 15px 10px 0 10px;
+    border-radius: 15px;
+    position: relative;
+    margin-top: 10px;
+}
+.close-icon{
+    cursor: pointer;
+    border: solid gray .5px;
+    border-radius: 50%;
+    padding: 2px;
+    position: absolute;
+    right: -7px;
+    top: -7px;
+    z-index: 2;
+}
+small{
+    color: red;
+}

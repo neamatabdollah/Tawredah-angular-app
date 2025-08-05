@@ -1,1 +1,168 @@
-<p>register.page works!</p>
+<div class="login-page border-1 flex justify-content-center align-items-center p-4 border-round-2xl">
+    <div class=" flex flex-column justify-center align-items-ceter ">
+        <div class="align-items-start">
+            <h2 class="m-0">Sign up</h2>
+            <p class="mt-3">Personal Information</p>
+        </div>
+
+        <form [formGroup]="registerForm" (ngSubmit)="submit()" class="flex flex-column  gap-3">
+            <div class="grid input-group ">
+                <p-floatlabel variant="on" class="col-6">
+                    <input name="firstName" formControlName="firstName" pInputText autocomplete="off" pSize="large"
+                        class="col-12" />
+                    <label for="firstName">First Name</label>
+                    @if (registerForm.get('firstName')?.touched && registerForm.get('firstName')?.errors) {
+                    <small class="text-red-600">First name required</small>
+                    }
+                </p-floatlabel>
+                <p-floatlabel variant="on" class="col-6">
+                    <input name="lastName" formControlName="lastName" pInputText autocomplete="off" pSize="large"
+                        class="col-12" />
+                    <label for="lastName">Last Name</label>
+                    @if (registerForm.get('lastName')?.touched && registerForm.get('lastName')?.errors) {
+                    <small>Last name required</small>
+                    }
+                </p-floatlabel>
+            </div>
+            <div class="grid input-group ">
+                <p-floatlabel variant="on" class="col-6">
+                    <input name="email" formControlName="email" pInputText autocomplete="off" pSize="large"
+                        class="col-12" />
+                    <label for="email">Email</label>
+                    @if (registerForm.get('email')?.touched && registerForm.get('email')?.errors ) {
+                    @if(registerForm.get('email')?.getError('required')){
+                    <small>Email is required</small>
+                    }
+                    @if(registerForm.get('email')?.getError('pattern')){
+                    <small>This field must be email format</small>
+                    }
+
+                    }
+                </p-floatlabel>
+                <p-floatlabel variant="on" class="col-6">
+                    <input name="personalPhoneNumber" formControlName="personalPhoneNumber" pInputText
+                        autocomplete="off" pSize="large" class="col-12" />
+                    <label for="personalPhoneNumber">Personal Phone Number</label>
+                    @if (registerForm.get('personalPhoneNumber')?.touched && registerForm.get('personalPhoneNumber')?.errors) {
+                    @if (registerForm.get('personalPhoneNumber')?.getError('required')) {
+                    <small>Personal Phone Number is required</small>
+                    }
+                    @if (registerForm.get('personalPhoneNumber')?.getError('pattern')) {
+                    <small>Enter valid phone number</small>
+                    }
+                    }
+                </p-floatlabel>
+            </div>
+            <div class="grid input-group ">
+                <p-floatlabel variant="on" class="col-6">
+                    <input name="password" formControlName="password" pInputText  autocomplete="off" pSize="large" class="col-12" type="password" />
+                    <!-- <p-password name="password" formControlName="password" [toggleMask]="true" /> -->
+                    <label for="password">Password</label>
+                    <br>
+                    @if(registerForm.get('password')?.touched && registerForm.get('password')?.errors){
+                    @if (registerForm.get('password')?.getError('required')) {
+                    <small>Password is required</small>
+                    }
+                    @if(registerForm.get('password')?.getError('pattern')) {
+                    <small>Password must contain numbers, (lower and upper case) and special character </small>
+                    }
+                    }
+                </p-floatlabel>
+                <p-floatlabel variant="on" class="col-6">
+                    <input name="confirmPassword" formControlName="confirmPassword" pInputText  autocomplete="off" pSize="large" class="col-12" type="password" />
+                    <!-- <p-password name="confirmPassword" formControlName="confirmPassword" [toggleMask]="true" 
+                        class="border-0" /> -->
+                    <label for="confirmPassword">Confirm Password</label>
+                    <br>
+                    @if (registerForm.get('confirmPassword')?.touched && registerForm.get('confirmPassword')?.errors) {
+                    @if (registerForm.get('confirmPassword')?.getError('required')) {
+                    <small>Confirm Password is required</small>
+                    }
+                    @if (registerForm.get('confirmPassword')?.getError('passwordMismatch')) {
+                    <small>Passwords do not match</small>
+                    }
+                    }
+                </p-floatlabel>
+            </div>
+            <div class="">
+                <h3 class="  ">Business Information</h3>
+            </div>
+            <div class="grid input-group ">
+                <p-floatlabel variant="on" class="col-6">
+                    <input name="businessName" formControlName="businessName" pInputText autocomplete="off"
+                        pSize="large" class="col-12" />
+                    <label for="businessName">Business Name</label>
+                    @if (registerForm.get('businessName')?.touched && registerForm.get('businessName')?.errors) {
+                    <small class="text-red-600">Business Name  required</small>
+                    }
+                    
+                </p-floatlabel>
+                <p-floatlabel variant="on" class="col-6">
+                    <input name="businessPhoneNumber" formControlName="businessPhoneNumber" pInputText
+                        autocomplete="off" pSize="large" class="col-12" />
+                    <label for="businessPhoneNumber">Business Phone Number</label>
+                    @if (registerForm.get('businessPhoneNumber')?.touched && registerForm.get('businessPhoneNumber')?.errors) {
+                    @if (registerForm.get('businessPhoneNumber')?.getError('required')) {
+                    <small>Business Phone Number is required</small>
+                    }
+                    @if (registerForm.get('businessPhoneNumber')?.getError('pattern')) {
+                    <small>Enter valid phone number</small>
+                    }
+                    }
+                </p-floatlabel>
+            </div>
+
+            <div formArrayName="addresses">
+                @for (address of addresses.controls; track address.value.id; let i= $index) {
+                <div [formGroupName]="i" class="address-container">
+                    <i class="pi pi-times close-icon" (click)="removeAddress(i)"></i>
+                    <div class="grid input-group ">
+                        <p-floatlabel variant="on" class="col-6">
+                            <input name="governorate" formControlName="governorate" pInputText autocomplete="off"
+                                pSize="large" class="col-12" />
+                            <label for="governorate">Governorate</label>
+                            @if (address.get('governorate')?.touched && address.get('governorate')?.errors) {
+                            <small class="text-red-600">Governorate is required</small>
+                            }
+                        </p-floatlabel>
+                        <p-floatlabel variant="on" class="col-6">
+                            <input name="city" formControlName="city" pInputText autocomplete="off" pSize="large"
+                                class="col-12" />
+                            <label for="city">City</label>
+                             @if (address.get('city')?.touched && address.get('city')?.errors) {
+                            <small class="text-red-600">City is required</small>
+                            }
+                        </p-floatlabel>
+                    </div>
+                    <div class="grid input-group ">
+                        <p-floatlabel variant="on" class="col-6">
+                            <input name="street" formControlName="street" pInputText autocomplete="off" pSize="large"
+                                class="col-12" />
+                            <label for="street">Street</label>
+                            @if (address.get('street')?.touched && address.get('street')?.errors) {
+                            <small class="text-red-600">Street is required</small>
+                            }
+                        </p-floatlabel>
+                        <p-floatlabel variant="on" class="col-6 ">
+                            <input formControlName="building" name="building" pInputText autocomplete="off"
+                                pSize="large" class="col-12" />
+                            <label for="building">Building</label>
+                            @if (address.get('building')?.touched && address.get('building')?.errors) {
+                            <small class="text-red-600">Building is required</small>
+                            }
+                        </p-floatlabel>
+                    </div>
+                </div>
+                }
+
+
+            </div>
+
+
+            <div class="register-btns gap-2 align-self-center w-full">
+                <button class="btn col-11 py-3 add-address" (click)="addAddress()">+ Add more Addresses</button>
+                <button class="btn col-11 btn-primary py-3" type="submit" >Register</button>
+            </div>
+        </form>
+    </div>
+</div>
