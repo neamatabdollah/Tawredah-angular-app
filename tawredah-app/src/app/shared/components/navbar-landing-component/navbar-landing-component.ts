@@ -6,7 +6,7 @@ import { RouterLink } from '@angular/router';
   selector: 'app-navbar-landing-component',
   imports: [RouterLink, CommonModule],
   templateUrl: './navbar-landing-component.html',
-  styleUrl: './navbar-landing-component.css',
+  styleUrl: './navbar-landing-component.scss',
 })
 export class NavbarLandingComponent {
   isDarkMode = false;
@@ -35,7 +35,15 @@ export class NavbarLandingComponent {
 
   toggleTheme() {
     this.isDarkMode = !this.isDarkMode;
-    document.body.classList.toggle('dark', this.isDarkMode);
+    const navbar = document.querySelector('.navbar');
+    if (navbar) {
+      navbar.classList.toggle('dark', this.isDarkMode);
+    }
+
+    const element = document.querySelector('html');
+    if (element) {
+      element.classList.toggle('my-add-dark');
+    }
   }
 
   toggleMenu() {
