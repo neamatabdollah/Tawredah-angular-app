@@ -8,9 +8,9 @@ import { ProductsService } from './core/services/products';
   selector: 'app-root',
   imports: [RouterOutlet],
   templateUrl: './app.html',
-  styleUrl: './app.css'
+  styleUrl: './app.css',
 })
 export class App {
-  private auth = inject(AuthService)
-  private products = inject(ProductsService)
+  private auth = inject(AuthService);
+  private products = inject(ProductsService);
 }
