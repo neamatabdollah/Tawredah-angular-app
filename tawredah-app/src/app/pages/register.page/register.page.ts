@@ -2,7 +2,7 @@ import { Component, inject } from '@angular/core';
 import { FloatLabelModule } from 'primeng/floatlabel';
 import { InputTextModule } from 'primeng/inputtext';
 import { FormArray, FormBuilder, FormGroup, FormsModule, Validators } from '@angular/forms';
-import { Password, PasswordModule } from 'primeng/password';
+import { PasswordModule } from 'primeng/password';
 import { RegisterService } from './register.service/register-service';
 import { ReactiveFormsModule } from '@angular/forms';
 import "primeicons/primeicons.css";
@@ -71,6 +71,11 @@ addAddress(){
 
 
 submit(){
-  console.log(this.registerForm.value);
+  if (this.registerForm.valid) {
+      console.log(this.registerForm.value);
+    } else {
+      this.registerForm.markAllAsTouched();
+    }  
 }
 }
+
