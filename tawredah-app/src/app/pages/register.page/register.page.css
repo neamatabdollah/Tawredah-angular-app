@@ -8,6 +8,8 @@ label{
 }
 input{
     border: none;
+    box-sizing: border-box;
+    width: 100%;
 }
 .add-address{
     color: rgba(26, 115, 232, 1);

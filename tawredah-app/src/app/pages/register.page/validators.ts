@@ -1,12 +1,7 @@
-import { Injectable } from '@angular/core';
-import { AbstractControl, ValidationErrors, ValidatorFn } from '@angular/forms';
+import { AbstractControl, ValidationErrors, ValidatorFn } from "@angular/forms";
 
-@Injectable({
-  providedIn: 'root'
-})
-export class RegisterService {
   
-  confirmPasswordValidator(passwordField: string, confirmPasswordField: string): ValidatorFn {
+ export function confirmPasswordValidator(passwordField: string, confirmPasswordField: string): ValidatorFn {
   return (formGroup: AbstractControl): ValidationErrors | null => {
     const password = formGroup.get(passwordField);
     const confirmPassword = formGroup.get(confirmPasswordField);
@@ -26,7 +21,5 @@ export class RegisterService {
       confirmPassword.setErrors(null);
       return null;
     }
-  };
-
 }
-}
+ }

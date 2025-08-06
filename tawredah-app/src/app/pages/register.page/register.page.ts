@@ -1,11 +1,11 @@
 import { Component, inject } from '@angular/core';
 import { FloatLabelModule } from 'primeng/floatlabel';
 import { InputTextModule } from 'primeng/inputtext';
-import { FormArray, FormBuilder, FormGroup, FormsModule, Validators } from '@angular/forms';
+import { FormBuilder, FormControl, FormGroup, FormsModule, Validators } from '@angular/forms';
 import { PasswordModule } from 'primeng/password';
-import { RegisterService } from './register.service/register-service';
 import { ReactiveFormsModule } from '@angular/forms';
 import "primeicons/primeicons.css";
+import { confirmPasswordValidator } from './validators';
 
 
 
@@ -23,59 +23,31 @@ import "primeicons/primeicons.css";
   ]
 })
 export class RegisterPage {
-  fb=inject(FormBuilder);
-  registerForm!:FormGroup;
-  registerService=inject(RegisterService)
+  fb = inject(FormBuilder);
+  registerForm!: FormGroup;
 
-  ngOnInit(){
-    this.registerForm = this.fb.group({
-      firstName: ['', [Validators.required]],
-      lastName:['',[Validators.required]],
-      email:['',[Validators.required,Validators.email]],
-      personalPhoneNumber:['',[Validators.required,Validators.pattern(/^01[0125][0-9]{8}$/)]],
-      password:['',[Validators.required,Validators.pattern(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/)]],
-      confirmPassword:['',[Validators.required]],
-      businessName:['',[Validators.required]],
-      businessPhoneNumber:['',[Validators.required,Validators.pattern(/^01[0125][0-9]{8}$/)]],
-      addresses:this.fb.array([
-        this.createAddressGroup()
-      ]) 
+  ngOnInit() {
+    this.registerForm = new FormGroup({
+      firstName: new FormControl('', [Validators.required]),
+      lastName: new FormControl('', [Validators.required]),
+      email: new FormControl('', [Validators.required, Validators.email]),
+      personalPhoneNumber: new FormControl('', [Validators.required, Validators.pattern(/^01[0125][0-9]{8}$/)]),
+      password: new FormControl('', [Validators.required, Validators.pattern(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/)]),
+      confirmPassword: new FormControl('', [Validators.required]),
+      businessName: new FormControl('', [Validators.required]),
+      businessPhoneNumber: new FormControl('', [Validators.required, Validators.pattern(/^01[0125][0-9]{8}$/)]),
     },
-    {Validators:this.registerService.confirmPasswordValidator('password','confirmPassword')}
-  );
+      { validators: confirmPasswordValidator('password', 'confirmPassword') }
+    );
 
   }
 
-  createAddressGroup():FormGroup{
-  return this.fb.group({
-    id:[Date.now()],
-    governorate:['',[Validators.required]],
-    city:['',[Validators.required]],
-    street:['',[Validators.required]],
-    building:['',[Validators.required]]
-  })
-}
-
-get addresses():FormArray{
-  return this.registerForm.get('addresses') as FormArray;
-}
-
-
-removeAddress(index:number){
-this.addresses.removeAt(index);
-}
-
-addAddress(){
-  this.addresses.push(this.createAddressGroup());
-}
-
-
-submit(){
-  if (this.registerForm.valid) {
+  submit() {
+    if (this.registerForm.valid) {
       console.log(this.registerForm.value);
     } else {
       this.registerForm.markAllAsTouched();
-    }  
-}
+    }
+  }
 }
 
