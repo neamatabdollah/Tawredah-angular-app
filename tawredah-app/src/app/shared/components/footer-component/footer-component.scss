@@ -53,10 +53,19 @@ $footer-heading: #1a73e8;
       margin-bottom: 2rem;
 
       .footer-logo {
-        font-size: 1.5rem;
-        font-weight: bold;
-        color: $footer-heading;
-        margin-bottom: 1rem;
+        width: 192px;
+        height: 72px; // 192 - 60 - 60 = 72px visible
+        overflow: hidden; // hide the top and bottom
+        position: relative;
+
+        img {
+          position: absolute;
+          top: -60px; // move image up by 60px to hide the top part
+          left: 0;
+          width: 192px; // match original image size
+          height: 192px; // keep original image height
+        }
+
       }
 
       .footer-description {
@@ -72,6 +81,11 @@ $footer-heading: #1a73e8;
     }
 
     .contact-section {
+      ul {
+        li {
+          font-size: 14px;
+        }
+      }
       .social-icons {
         margin-top: 1rem;
 
@@ -93,10 +107,28 @@ $footer-heading: #1a73e8;
     .footer-container {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      grid-gap: 2rem;
+      grid-gap: 0.5rem;
+
 
       .logo-section {
         grid-column: 1 / -1;
+
+        .logo-crop {
+          width: 172px;
+          height: 42px;
+
+          img {
+            top: -55px; // move image up by 60px to hide the top part
+            width: 172px; // match original image size
+            height: 172px; // keep original image height
+          }
+        }
+
+        .footer-description {
+          font-size: 0.9rem;
+          margin-bottom: 0;
+        }
+
 
         .footer-rights {
           display: none;
@@ -141,9 +173,21 @@ $footer-heading: #1a73e8;
       .logo-section {
         flex: 2 1 0;
         .footer-logo {
-          font-size: 1rem;
-          margin-bottom: 0;
+          margin-bottom: -30px;
+          margin-top: -30px;
+
+          .logo-crop {
+            width: 122px;
+            height: 30px;
+
+            img {
+              top: -5px; // move image up by 60px to hide the top part
+              width: 122px; // match original image size
+              height: 122px; // keep original image height
+            }
+          }
         }
+
         .footer-description {
           display: none;
         }
