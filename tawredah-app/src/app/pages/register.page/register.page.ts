@@ -1,9 +1,8 @@
 import { Component, inject } from '@angular/core';
 import { FloatLabelModule } from 'primeng/floatlabel';
 import { InputTextModule } from 'primeng/inputtext';
-import { FormBuilder, FormControl, FormGroup, FormsModule, Validators } from '@angular/forms';
+import { FormBuilder, FormGroup, FormsModule, Validators ,ReactiveFormsModule } from '@angular/forms';
 import { PasswordModule } from 'primeng/password';
-import { ReactiveFormsModule } from '@angular/forms';
 import "primeicons/primeicons.css";
 import { confirmPasswordValidator } from './validators';
 
@@ -27,17 +26,21 @@ export class RegisterPage {
   registerForm!: FormGroup;
 
   ngOnInit() {
-    this.registerForm = new FormGroup({
-      firstName: new FormControl('', [Validators.required]),
-      lastName: new FormControl('', [Validators.required]),
-      email: new FormControl('', [Validators.required, Validators.email]),
-      personalPhoneNumber: new FormControl('', [Validators.required, Validators.pattern(/^01[0125][0-9]{8}$/)]),
-      password: new FormControl('', [Validators.required, Validators.pattern(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/)]),
-      confirmPassword: new FormControl('', [Validators.required]),
-      businessName: new FormControl('', [Validators.required]),
-      businessPhoneNumber: new FormControl('', [Validators.required, Validators.pattern(/^01[0125][0-9]{8}$/)]),
+    this.registerForm = this.fb.group({
+      firstName: ['', [Validators.required]],
+      lastName: ['', [Validators.required]],
+      email: ['', [Validators.required, Validators.email]],
+      personalPhoneNumber: ['', [Validators.required, Validators.pattern(/^01[0125][0-9]{8}$/)]],
+      password: ['', [Validators.required, Validators.pattern(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/)]],
+      confirmPassword: ['', [Validators.required]],
+      businessName: ['', [Validators.required]],
+      businessPhoneNumber: ['', [Validators.required, Validators.pattern(/^01[0125][0-9]{8}$/)]],
+      governorate: ['', [Validators.required]],
+      city: ['', [Validators.required]],
+      street: ['', [Validators.required]],
+      building: ['', [Validators.required]]
     },
-      { validators: confirmPasswordValidator('password', 'confirmPassword') }
+      { validators:confirmPasswordValidator( 'password' , 'confirmPassword' ) }
     );
 
   }

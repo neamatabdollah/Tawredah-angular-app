@@ -1,4 +1,4 @@
-<div class="register-page border-1  p-4 border-round-2xl pb-7 ">
+<div class="register-page px-4 py-6 border-round-2xl  ">
     <div class=" flex flex-column ">
         <div class="align-items-start">
             <h2 class="m-0">Sign up</h2>
@@ -28,8 +28,8 @@
                     <small>Last name required</small>
                     }
                 </div>
-
             </div>
+
             <div class="grid input-group ">
                 <div class="col-6">
                     <p-floatlabel variant="on">
@@ -63,30 +63,32 @@
                     }
                     }
                 </div>
-
             </div>
-            <div class="grid input-group ">
+
+            <div class="grid input-group">
                 <div class="col-6">
                     <p-floatlabel variant="on">
-                        <!-- <input name="password" formControlName="password" pInputText autocomplete="off" class="col-12"
-                        type="password" /> -->
                         <p-password [inputStyle]="{'border':'0'}" name="password" formControlName="password"
                             [toggleMask]="true" />
                         <label for="password">Password</label>
                     </p-floatlabel>
+
                     @if(registerForm.get('password')?.touched && registerForm.get('password')?.errors){
                     @if (registerForm.get('password')?.getError('required')) {
                     <small>Password is required</small>
                     }
-                    @if(registerForm.get('password')?.getError('pattern')) {
-                    <small>Password must contain numbers, (lower and upper case) and special character </small>
                     }
+                    @if(registerForm.get('password')?.getError('pattern')) {
+                    <ul>
+                        <li>password must contain</li>
+                        <li>lower,upper case &special char</li>
+                        <li>at least 8 character</li>
+                    </ul>
                     }
                 </div>
                 <div class="col-6">
                     <p-floatlabel variant="on">
-                        <!-- <input name="confirmPassword" formControlName="confirmPassword" pInputText autocomplete="off"
-                        class="col-12" type="password" /> -->
+
                         <p-password [inputStyle]="{'border':'0'}" name="confirmPassword"
                             formControlName="confirmPassword" [toggleMask]="true" class="border-0" />
                         <label for="confirmPassword">Confirm Password</label>
@@ -102,8 +104,9 @@
                 </div>
 
             </div>
+
             <div class="">
-                <h3 class="  ">Business Information</h3>
+                <h3 class="">Business Information</h3>
             </div>
             <div class="grid input-group ">
                 <div class="col-6">
@@ -134,6 +137,51 @@
                     }
                 </div>
             </div>
+            <div class="grid input-group ">
+                <div class="col-6">
+                    <p-floatlabel variant="on">
+                        <input name="governorate" formControlName="governorate" pInputText autocomplete="off"
+                            class="col-12" />
+                        <label for="governorate">Governorate</label>
+                    </p-floatlabel>
+                    @if (registerForm.get('governorate')?.touched && registerForm.get('governorate')?.errors) {
+                    <small>Governorate is required</small>
+                    }
+                </div>
+                <div class="col-6">
+                    <p-floatlabel variant="on">
+                        <input name="city" formControlName="city" pInputText autocomplete="off" class="col-12" />
+                        <label for="city">City</label>
+                    </p-floatlabel>
+                    @if (registerForm.get('city')?.touched && registerForm.get('city')?.errors) {
+                    <small>City is required</small>
+                    }
+                </div>
+            </div>
+
+            <div class="grid input-group ">
+                <div class="col-6">
+                    <p-floatlabel variant="on">
+                        <input name="street" formControlName="street" pInputText autocomplete="off" class="col-12" />
+                        <label for="street">Street</label>
+                    </p-floatlabel>
+                    @if (registerForm.get('street')?.touched && registerForm.get('street')?.errors) {
+                    <small class="text-red-600">Street is required</small>
+                    }
+                </div>
+                <div class="col-6">
+                    <p-floatlabel variant="on">
+                        <input formControlName="building" name="building" pInputText autocomplete="off"
+                            class="col-12" />
+                        <label for="building">Building</label>
+                    </p-floatlabel>
+                    @if (registerForm.get('building')?.touched && registerForm.get('building')?.errors) {
+                    <p class="text-red-600">Building is required</p>
+                    }
+                </div>
+            </div>
+
+
             <div class="register-btns align-self-center w-full pt-3">
                 <button class="btn col-11 btn-primary py-3" type="submit">Register</button>
             </div>
