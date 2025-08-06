@@ -1,0 +1,36 @@
+.welcome-auth {
+    background-color: rgba(246, 246, 246, 0.8);
+    border-radius: 40px;
+    height: 740px;
+
+    .welcome-auth-container {
+        padding: 6.75rem 6rem;
+
+        h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+    }
+
+    .welcome-auth-btns {
+        border: 1px solid var(--brand-primary-color);
+        border-radius: 60px;
+        padding: 10px 12px;
+        margin-bottom: 3.5rem;
+    }
+
+    h3 {
+        font-weight: 700;
+        margin-bottom: 1.625rem;
+    }
+
+    .welcome-auth-card-btns {
+        ::ng-deep .p-button {
+            border: 0;
+            padding: 0;
+            background: 0;
+        }
+    }
+}
