@@ -11,13 +11,24 @@ $highlight-color: #2a85f1;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 1.2rem 5%;
+  padding: 1rem 5%;
   background-color: $light-bg;
   position: relative;
   z-index: 1000;
 
-  .logo img {
-    height: 40px;
+  .logo-crop {
+    width: 192px;
+    height: 72px; // 192 - 60 - 60 = 72px visible
+    overflow: hidden; // hide the top and bottom
+    position: relative;
+
+    img {
+      position: absolute;
+      top: -60px; // move image up by 60px to hide the top part
+      left: 0;
+      width: 192px; // match original image size
+      height: 192px; // keep original image height
+    }
   }
 
   .nav-right {
@@ -171,6 +182,17 @@ $highlight-color: #2a85f1;
 
   // Responsive Styles
   @media (max-width: 768px) {
+    .logo-crop {
+      width: 112px;
+      height: 62px;
+
+      img {
+        top: -25px; // move image up by 60px to hide the top part
+        width: 112px; // match original image size
+        height: 112px; // keep original image height
+      }
+    }
+
     .nav-right {
       .desktop-links,
       .auth-links {
@@ -188,6 +210,17 @@ $highlight-color: #2a85f1;
   }
 
   @media (max-width: 412px) {
+    .logo-crop {
+      width: 92px;
+      height: 32px;
+
+      img {
+        top: -30px; // move image up by 60px to hide the top part
+        width: 92px; // match original image size
+        height: 92px; // keep original image height
+      }
+    }
+
     .nav-right {
       .tablet-auth {
         display: none;
@@ -208,5 +241,17 @@ $highlight-color: #2a85f1;
         padding: 0.4rem 0.5rem;
       }
     }
+  }
+}
+
+// Responsive Styles
+@media (max-width: 768px) {
+  .navbar {
+    padding: 0.2rem 5%;
+  }
+}
+@media (max-width: 412px) {
+  .navbar {
+    padding: 0 5%;
   }
 }
