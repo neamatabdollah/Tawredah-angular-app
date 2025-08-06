@@ -1,0 +1,42 @@
+:host {
+    ::ng-deep .p-card {
+        box-shadow: none !important;
+    }
+
+
+    ::ng-deep .p-card-body {
+        padding: 0;
+    }
+
+
+
+
+    .login-card {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 164px;
+        padding: 1.5rem 1rem 1rem;
+        border: 1px solid #dcdee2;
+        border-radius: 0.5rem;
+    }
+
+
+    .login-card:hover {
+     background-color: #e2e2e2c2;
+    }
+
+
+    .login-card-img {
+        width: 4.75rem;
+        height: 4.75rem;
+        border-radius: 50%;
+    }
+
+
+    h3 {
+        margin-top: 1rem;
+        font-size: 1rem;
+    }
+}
