@@ -12,6 +12,7 @@ $highlight-color: #2a85f1;
   justify-content: space-between;
   align-items: center;
   padding: 1rem 5%;
+
   background-color: $light-bg;
   position: relative;
   z-index: 1000;
@@ -29,6 +30,7 @@ $highlight-color: #2a85f1;
       width: 192px; // match original image size
       height: 192px; // keep original image height
     }
+
   }
 
   .nav-right {
@@ -255,3 +257,4 @@ $highlight-color: #2a85f1;
     padding: 0 5%;
   }
 }
+
