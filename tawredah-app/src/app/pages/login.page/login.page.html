@@ -17,17 +17,18 @@
         </div>
 
         <div>
-            <p-floatlabel variant="on" class="">
-            <input pInputText autocomplete="off" pSize="large" name="password" formControlName="password" />
-            <label for="password">Password</label>
-        </p-floatlabel>
-        @if (loginForm.get('password')?.touched &&loginForm.get('password')?.errors) {
+            <p-floatlabel variant="on">
+                <p-password [inputStyle]="{'border':'0'}" name="password" formControlName="password"
+                    [toggleMask]="true" />
+                <label for="password">Password</label>
+            </p-floatlabel>
+            @if (loginForm.get('password')?.touched &&loginForm.get('password')?.errors) {
             @if (loginForm.get('password')?.getError('required')) {
             <small class="text-red-600">Enter your password</small>
             }
             }
         </div>
-        
+
         <div>
             <a>Forgot password?</a>
         </div>

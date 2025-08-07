@@ -4,9 +4,11 @@ import { FloatLabelModule } from 'primeng/floatlabel';
 import { FormBuilder, FormGroup, Validators ,FormsModule} from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule } from '@angular/forms';
+import { PasswordModule } from 'primeng/password';
+
 @Component({
   selector: 'app-login.page',
-  imports: [InputTextModule,FloatLabelModule,CommonModule,ReactiveFormsModule,FormsModule],
+  imports: [InputTextModule,FloatLabelModule,CommonModule,ReactiveFormsModule,FormsModule,PasswordModule],
   templateUrl: './login.page.html',
   styleUrl: './login.page.css'
 })
