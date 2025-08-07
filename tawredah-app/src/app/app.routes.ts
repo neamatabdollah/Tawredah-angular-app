@@ -9,6 +9,10 @@ export const routes: Routes = [
         component: LandingPage,
         pathMatch: 'full',
     },
+    {
+        path: 'home',
+        loadComponent: () => import('./pages/home.page/home.page').then((m) => m.HomePage)
+    },
 
     // Auth layout group
     {
@@ -22,7 +26,7 @@ export const routes: Routes = [
             },
             {
                 path: 'register',
-                loadComponent:()=> import('./pages/register.page/register.page').then((m)=> m.RegisterPage)
+                loadComponent: () => import('./pages/register.page/register.page').then((m) => m.RegisterPage)
             },
         ],
     },
