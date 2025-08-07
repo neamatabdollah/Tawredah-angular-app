@@ -6,7 +6,7 @@
     --brand-secondary-color-hover: #00A58F;
     --brand-higlight-color: #FBBF24;
     --brand-secondary-option-color: #ecb425;
-    
+
     /* Text */
     --primary-color: #2E2E2E;
     --secondary-color: #6B7280;
@@ -46,7 +46,7 @@
 :root.my-add-dark {
     /* Text */
     --primary-color: #F5F5F5;
-    --secondary-color: #9CA3AF;
+    --secondary-color: #b9c0cb;
     --black-color: #FFFFFF;
 
     /* Text Dark */

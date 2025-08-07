@@ -5,22 +5,28 @@
   <div class="hero-content">
     <h1 class="hero-title">Tawredah</h1>
     <p class="hero-subtitle">Together, for a better experience</p>
-    <button class="btn explore-btn">Explore</button>
+    <button class="explore-btn">Explore</button>
   </div>
 </section>
 
 <!-- Landing content container -->
 <div class="landing-container p-4">
   <!-- About Section -->
-  <section class="about-section mb-6">
-    <h2 class="section-title">What is Tawredah?</h2>
-    <p class="section-text">
+  <section
+    class="about-section mb-6"
+    data-aos="fade-right"
+    data-aos-duration="1000"
+  >
+    <h2 class="section-title" data-aos="fade-up" data-aos-delay="200">
+      What is Tawredah?
+    </h2>
+    <p class="section-text" data-aos="fade-up" data-aos-delay="400">
       Tawredah is a fast, secure, and reliable B2B e-commerce platform that
       connects suppliers with retailers across Egypt. It offers a seamless
       online chatting experience with real-time inventory, competitive pricing,
       and nationwide delivery.
     </p>
-    <p-divider></p-divider>
+    <!-- <p-divider></p-divider> -->
   </section>
 
   <!-- How it Works Section -->
@@ -28,7 +34,7 @@
     <h2 class="section-title">How does Tawredah work?</h2>
 
     <div class="grid">
-      <div class="col-12 md:col-4">
+      <div class="col-12 md:col-4" data-aos="fade-up" data-aos-delay="0">
         <p-card header="1. Reverse & Order" class="h-full">
           <p class="section-text">
             Retailer replies a third target of demand provided in order to enter
@@ -36,7 +42,7 @@
           </p>
         </p-card>
       </div>
-      <div class="col-12 md:col-4">
+      <div class="col-12 md:col-4" data-aos="fade-up" data-aos-delay="150">
         <p-card header="2. Supplier Confirmation" class="h-full">
           <p class="section-text">
             Tawredah demands your order with similar brand options who require
@@ -44,7 +50,7 @@
           </p>
         </p-card>
       </div>
-      <div class="col-12 md:col-4">
+      <div class="col-12 md:col-4" data-aos="fade-up" data-aos-delay="300">
         <p-card header="3. Fast Delivery to Your Store" class="h-full">
           <p class="section-text">
             Order the delivered charity for your store or entertainment quality
@@ -55,3 +61,82 @@
     </div>
   </section>
 </div>
+
+<!-- Why Tawredah Section -->
+<section class="why-tawredah-section landing-container">
+  <h2 class="section-title">Why Tawredah?</h2>
+  <div class="features-grid">
+    <div class="feature-item" data-aos="zoom-in" data-aos-delay="0">
+      <i class="pi pi-users feature-icon"></i>
+      <div>
+        <p class="feature-text">Verified Suppliers</p>
+        <p>
+          We work only with trusted, vetted wholesalers to ensure quality and
+          reliability.
+        </p>
+      </div>
+    </div>
+    <div class="feature-item" data-aos="fade-up" data-aos-delay="100">
+      <i class="pi pi-shopping-cart feature-icon"></i>
+      <div>
+        <p class="feature-text">Bulk Ordering Made Easy</p>
+        <p>
+          Order large quantities with confidence through a smooth, user-friendly
+          interface.
+        </p>
+      </div>
+    </div>
+    <div class="feature-item" data-aos="zoom-in" data-aos-delay="200">
+      <i class="pi pi-wallet feature-icon"></i>
+      <div>
+        <p class="feature-text">Competitive Wholesale Prices</p>
+        <p>
+          Get the best value with prices optimized for retail business margins.
+        </p>
+      </div>
+    </div>
+    <div class="feature-item" data-aos="zoom-in" data-aos-delay="300">
+      <i class="pi pi-clock feature-icon"></i>
+      <div>
+        <p class="feature-text">Real-Time Inventory</p>
+        <p>See what’s available instantly — no surprises, no delays.</p>
+      </div>
+    </div>
+    <div class="feature-item" data-aos="zoom-in" data-aos-delay="400">
+      <i class="pi pi-truck feature-icon"></i>
+      <div>
+        <p class="feature-text">Nationwide Delivery</p>
+        <p>
+          Receive your orders anywhere in Egypt with fast and secure shipping.
+        </p>
+      </div>
+    </div>
+    <div class="feature-item" data-aos="zoom-in" data-aos-delay="500">
+      <i class="pi pi-headphones feature-icon"></i>
+      <div>
+        <p class="feature-text">Business Support</p>
+        <p>
+          Dedicated support team to assist you every step of the way — before
+          and after your purchase.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials Section -->
+<app-testimoinals-component></app-testimoinals-component>
+
+<!-- Call To Action Section -->
+<section class="cta-section">
+  <div class="cta-overlay"></div>
+
+  <div class="cta-content">
+    <h2 class="cta-text">Ready to join thousands of satisfied clients?</h2>
+    <div class="cta-buttons">
+      <!-- <img src="/landing/explore-section.png" alt=""> -->
+      <button class="explore-btn">Explore</button>
+      <button class="register-btn">Register</button>
+    </div>
+  </div>
+</section>
