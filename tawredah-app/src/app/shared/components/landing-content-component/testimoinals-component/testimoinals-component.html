@@ -1,65 +1,24 @@
-<section class="testimonials-section">
-  <h2 class="section-title">Testimonials</h2>
-  <div class="testimonial-wrapper">
-    <button class="scroll-btn left-btn" (click)="scrollLeft()">
+<section class="testimonials-section" data-aos="fade-up">
+  <h2 class="section-title" data-aos="fade-up" data-aos-delay="100">
+    Testimonials
+  </h2>
+  <div class="testimonial-wrapper" data-aos="zoom-in" data-aos-delay="200">
+    <button
+      class="scroll-btn left-btn"
+      (click)="scrollLeft()"
+      data-aos="fade-right"
+      data-aos-delay="300"
+    >
       <i class="pi pi-chevron-left"></i>
     </button>
 
     <div class="testimonial-scroll-container" #scrollContainer>
-      <!-- first card -->
-      <div class="testimonial-card">
-        <div class="avatar-circle"></div>
-        <p class="testimonial-author">
-          Ahmed R., Grocery Store Owner <span>⭐ 5.0</span>
-        </p>
-        <p class="testimonial-text">
-          Tawredah has completely changed how we stock our store. The prices are
-          great, delivery is always on time, and the ordering process is super
-          easy. Highly recommend it for any business owner.
-        </p>
-      </div>
-
-      <!-- second card -->
-      <div class="testimonial-card">
-        <div class="avatar-circle"></div>
-        <p class="testimonial-author">
-          Ahmed R., Grocery Store Owner <span>⭐ 5.0</span>
-        </p>
-        <p class="testimonial-text">
-          Tawredah has completely changed how we stock our store. The prices are
-          great, delivery is always on time, and the ordering process is super
-          easy. Highly recommend it for any business owner.
-        </p>
-      </div>
-
-      <!-- third card -->
-      <div class="testimonial-card">
-        <div class="avatar-circle"></div>
-        <p class="testimonial-author">
-          Ahmed R., Grocery Store Owner <span>⭐ 5.0</span>
-        </p>
-        <p class="testimonial-text">
-          Tawredah has completely changed how we stock our store. The prices are
-          great, delivery is always on time, and the ordering process is super
-          easy. Highly recommend it for any business owner.
-        </p>
-      </div>
-
-      <!-- fourth card -->
-      <div class="testimonial-card">
-        <div class="avatar-circle"></div>
-        <p class="testimonial-author">
-          Ahmed R., Grocery Store Owner <span>⭐ 5.0</span>
-        </p>
-        <p class="testimonial-text">
-          Tawredah has completely changed how we stock our store. The prices are
-          great, delivery is always on time, and the ordering process is super
-          easy. Highly recommend it for any business owner.
-        </p>
-      </div>
-
-      <!-- fifth card -->
-      <div class="testimonial-card">
+      <div
+        class="testimonial-card"
+        *ngFor="let card of [1, 2, 3, 4, 5]; let i = index"
+        [attr.data-aos]="'fade-up'"
+        [attr.data-aos-delay]="100 * i"
+      >
         <div class="avatar-circle"></div>
         <p class="testimonial-author">
           Ahmed R., Grocery Store Owner <span>⭐ 5.0</span>
@@ -72,7 +31,12 @@
       </div>
     </div>
 
-    <button class="scroll-btn right-btn" (click)="scrollRight()">
+    <button
+      class="scroll-btn right-btn"
+      (click)="scrollRight()"
+      data-aos="fade-left"
+      data-aos-delay="300"
+    >
       <i class="pi pi-chevron-right"></i>
     </button>
   </div>

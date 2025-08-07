@@ -1,8 +1,9 @@
+import { CommonModule } from '@angular/common';
 import { Component, ElementRef, ViewChild, AfterViewInit } from '@angular/core';
 
 @Component({
   selector: 'app-testimoinals-component',
-  imports: [],
+  imports: [CommonModule],
   templateUrl: './testimoinals-component.html',
   styleUrl: './testimoinals-component.scss',
 })

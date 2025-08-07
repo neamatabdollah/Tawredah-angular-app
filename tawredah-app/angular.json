@@ -25,8 +25,12 @@
               }
             ],
             "styles": [
+              "node_modules/aos/dist/aos.css",
               "src/styles.css",
               "node_modules/primeicons/primeicons.css"
+            ],
+            "scripts": [
+              "node_modules/aos/dist/aos.js"
             ]
           },
           "configurations": {
