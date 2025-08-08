@@ -1,0 +1,57 @@
+<div class="grid">
+  <div class="col-12 lg:col-6 w-full">
+    <div class="mb-4 p-2">
+      <p-card class="product-card-list hover-trigger">
+        <div class="flex gap-3 h-full">
+          <div class="image-wrapper-list">
+            <img alt="Card" class="product-image h-full w-full"
+              src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=800&h=600&fit=crop" />
+          </div>
+
+          <div class="flex flex-column flex-grow-1 p-3">
+
+            <div class="flex justify-content-between align-items-center mb-2">
+              <span style="color: var(--primary-color)">Product 1</span>
+              <div class="flex align-items-center gap-1">
+                <i class="pi pi-star-fill text-sm" style="color: var(--brand-higlight-color)"></i>
+                <span class="text-sm" style="color: var(--primary-color)">4.9</span>
+                <span class="text-xs" style="color: var(--secondary-color)">(1000+)</span>
+              </div>
+            </div>
+
+            <div class="flex align-items-center mb-2">
+              <span class="subtitle" style="color: var(--secondary-color)">Factory</span>
+            </div>
+
+            <!--
+            <div class="description-container mb-3" style="color: var(--secondary-color)">
+              <p class="description-text m-0 line-height-3 text-sm">
+                This is a sample product description that should be limited to two lines.
+                If the text is longer than two lines, it will be truncated with an ellipsis.
+              </p>
+            </div> -->
+
+            <div class="flex justify-content-between align-items-end mt-3">
+              <div class="flex align-items-center gap-2">
+                <span class="font-bold" style="color: var(--brand-primary-color)">399 EGP</span>
+                <span class="line-through" style="color: var(--secondary-color)">499 EGP</span>
+              </div>
+            </div>
+
+            <div class="footer flex gap-4 mt-3 justify-content-between">
+              <p-button label="View Details" class="w-9" styleClass="w-full details-btn"> </p-button>
+              <div class="flex gap-2">
+                <p-button icon="pi pi-shopping-cart" [variant]="'text'" [style]="{ color: 'var(--primary-color)' }"
+                  [rounded]="true">
+                </p-button>
+                <p-button icon="pi pi-heart" [variant]="'text'" [style]="{ color: 'var(--background-error)' }"
+                  [rounded]="true">
+                </p-button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </p-card>
+    </div>
+  </div>
+</div>
