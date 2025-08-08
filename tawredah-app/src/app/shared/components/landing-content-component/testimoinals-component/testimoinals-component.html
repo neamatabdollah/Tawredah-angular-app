@@ -13,9 +13,9 @@
     </button>
 
     <div class="testimonial-scroll-container" #scrollContainer>
+      @for (card of [1, 2, 3, 4, 5]; track card; let i = $index) {
       <div
         class="testimonial-card"
-        *ngFor="let card of [1, 2, 3, 4, 5]; let i = index"
         [attr.data-aos]="'fade-up'"
         [attr.data-aos-delay]="100 * i"
       >
@@ -29,6 +29,7 @@
           easy. Highly recommend it for any business owner.
         </p>
       </div>
+      }
     </div>
 
     <button
