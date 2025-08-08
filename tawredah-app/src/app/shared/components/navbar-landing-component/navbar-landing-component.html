@@ -14,7 +14,7 @@
     @if (!isTabletOrMobile) {
     <div class="desktop-links">
       @for (item of mainNavItems; track item.link) {
-      <a [routerLink]="item.link" class="nav-link">
+      <a [routerLink]="item.link" class="nav-link {{ item.icon }}">
         {{ item.name }}
       </a>
       }
@@ -24,8 +24,10 @@
     <!-- Login/Register Links (Desktop) -->
     @if (!isTabletOrMobile) {
     <div class="auth-links">
-      <a [routerLink]="'/login'" class="auth-link">Login</a>
-      <a [routerLink]="'/register'" class="auth-link">Register</a>
+      <a [routerLink]="'/login'" class="pi pi-sign-in auth-link"> Login</a>
+      <a [routerLink]="'/register'" class="auth-link pi pi-user-plus">
+        Register</a
+      >
     </div>
     }
 
@@ -37,8 +39,10 @@
     <!-- Tablet Auth Links -->
     @if (isTablet) {
     <div class="tablet-auth">
-      <a [routerLink]="'/login'" class="auth-link">Login</a>
-      <a [routerLink]="'/register'" class="auth-link">Register</a>
+      <a [routerLink]="'/login'" class="auth-link pi pi-sign-in"> Login</a>
+      <a [routerLink]="'/register'" class="auth-link pi pi-user-plus">
+        Register</a
+      >
     </div>
     }
 
@@ -53,7 +57,11 @@
   @if (menuOpen && isTabletOrMobile) {
   <div class="dropdown-menu">
     @for (item of isMobile ? allNavItems : mainNavItems; track item.link) {
-    <a [routerLink]="item.link" class="dropdown-link" (click)="toggleMenu()">
+    <a
+      [routerLink]="item.link"
+      class="dropdown-link {{ item.icon }}"
+      (click)="toggleMenu()"
+    >
       {{ item.name }}
     </a>
     }

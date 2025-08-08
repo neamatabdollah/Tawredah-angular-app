@@ -5,9 +5,10 @@ import { NavbarLandingComponent } from "../../shared/components/navbar-landing-c
 import { ProductCardComponent } from "../../shared/components/product-card/product-card.component";
 import { FooterComponent } from "../../shared/components/footer-component/footer-component";
 import { BaseIcon } from "primeng/icons/baseicon";
+import { NavbarGeneralComponent } from "../../shared/components/navbar-general-component/navbar-general-component";
 @Component({
   selector: 'app-home.page',
-  imports: [CarouselModule, GalleriaModule, NavbarLandingComponent, ProductCardComponent, FooterComponent, BaseIcon],
+  imports: [CarouselModule, GalleriaModule, NavbarGeneralComponent, ProductCardComponent, FooterComponent, BaseIcon, NavbarGeneralComponent],
   templateUrl: './home.page.html',
   styleUrl: './home.page.css'
 })
