@@ -100,6 +100,10 @@ $footer-heading: #1a73e8;
         }
       }
     }
+
+    .footer-rights-mobile{
+      display: none;
+    }
   }
 
   // Tablet (≤768px): Logo full width, others in 2 columns
