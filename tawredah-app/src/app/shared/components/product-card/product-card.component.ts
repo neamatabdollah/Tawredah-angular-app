@@ -16,8 +16,4 @@ import { RippleModule } from 'primeng/ripple';
   templateUrl: './product-card.component.html',
   styleUrls: ['./product-card.component.css'],
 })
-export class ProductCardComponent {
-  isGroupBuy = false;
-  targetQty = 1000;
-  currentPercentage = 80;
-}
+export class ProductCardComponent {}
