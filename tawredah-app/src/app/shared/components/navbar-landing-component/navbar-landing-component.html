@@ -5,28 +5,29 @@
       <div class="logo-crop">
         <img src="logoEnBlue/android-chrome-192x192.png" alt="Tawredah Logo" />
       </div>
-
     </a>
   </div>
 
   <!-- Right: Desktop & Tablet Menu -->
   <div class="nav-right">
     <!-- Desktop Links (Home, About, Products, Contact) -->
-    <div class="desktop-links" *ngIf="!isTabletOrMobile">
-      <a
-        *ngFor="let item of mainNavItems"
-        [routerLink]="item.link"
-        class="nav-link"
-      >
+    @if (!isTabletOrMobile) {
+    <div class="desktop-links">
+      @for (item of mainNavItems; track item.link) {
+      <a [routerLink]="item.link" class="nav-link">
         {{ item.name }}
       </a>
+      }
     </div>
+    }
 
     <!-- Login/Register Links (Desktop) -->
-    <div class="auth-links" *ngIf="!isTabletOrMobile">
+    @if (!isTabletOrMobile) {
+    <div class="auth-links">
       <a [routerLink]="'/login'" class="auth-link">Login</a>
       <a [routerLink]="'/register'" class="auth-link">Register</a>
     </div>
+    }
 
     <!-- Theme Toggle (All sizes) -->
     <button class="theme-btn" (click)="toggleTheme()">
@@ -34,26 +35,28 @@
     </button>
 
     <!-- Tablet Auth Links -->
-    <div class="tablet-auth" *ngIf="isTablet">
+    @if (isTablet) {
+    <div class="tablet-auth">
       <a [routerLink]="'/login'" class="auth-link">Login</a>
       <a [routerLink]="'/register'" class="auth-link">Register</a>
     </div>
+    }
 
     <!-- Mobile Menu Button -->
-    <button class="menu-btn" *ngIf="isTabletOrMobile" (click)="toggleMenu()">
-      <i class="pi pi-bars"></i>
-    </button>
+    @if (isTabletOrMobile) {
+    <button class="menu-btn" (click)="toggleMenu()">
+      <i class="pi pi-bars"></i></button
+    >}
   </div>
 
   <!-- Mobile & Tablet Dropdown Menu -->
-  <div class="dropdown-menu" *ngIf="menuOpen && isTabletOrMobile">
-    <a
-      *ngFor="let item of isMobile ? allNavItems : mainNavItems"
-      [routerLink]="item.link"
-      class="dropdown-link"
-      (click)="toggleMenu()"
-    >
+  @if (menuOpen && isTabletOrMobile) {
+  <div class="dropdown-menu">
+    @for (item of isMobile ? allNavItems : mainNavItems; track item.link) {
+    <a [routerLink]="item.link" class="dropdown-link" (click)="toggleMenu()">
       {{ item.name }}
     </a>
+    }
   </div>
+  }
 </nav>
