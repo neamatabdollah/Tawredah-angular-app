@@ -11,7 +11,7 @@ $highlight-color: var(--brand-primary-color-hover);
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 1rem 5%;
+  padding: 0.1rem 5%;
   background-color: $light-bg;
   position: relative;
   z-index: 1000;
@@ -114,7 +114,7 @@ $highlight-color: var(--brand-primary-color-hover);
     left: 75%;
     right: 0;
     background-color: $light-bg;
-    padding: 1rem;
+    padding: 0.5rem;
     display: flex;
     flex-direction: column;
     gap: 0.35rem;
@@ -130,6 +130,53 @@ $highlight-color: var(--brand-primary-color-hover);
 
       &:hover {
         background-color: $primary-hover;
+        // padding: 0.75rem 0.8rem;
+      }
+    }
+  }
+
+  .user-menu,
+  .tablet-user-menu {
+    position: relative;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+
+    .user-name {
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .dropdown-menu-user {
+      position: absolute;
+      top: 230%;
+      left: 5%;
+      // right: 0;
+      background: $light-bg;
+      padding: 1rem;
+      border-radius: 0 0 0.5rem 0.5rem;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      min-width: 150px;
+      gap: 0.35rem;
+      z-index: 10;
+
+      a {
+        padding: 0.75rem 1rem;
+        border-radius: 4px;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        text-decoration: none;
+        color: $dark-text;
+        transition: background-color 0.3s;
+
+        &:hover {
+          background-color: $primary-hover;
+        }
       }
     }
   }
@@ -183,10 +230,37 @@ $highlight-color: var(--brand-primary-color-hover);
         color: $light-text;
       }
     }
+
+    .user-menu,
+    .tablet-user-menu {
+      .dropdown-menu-user {
+        background-color: $dark-bg;
+        a {
+          color: $light-text;
+        }
+      }
+    }
   }
 
   // Responsive Styles
   @media (max-width: 768px) {
+    .user-menu,
+    .tablet-user-menu {
+      .dropdown-menu-user {
+        top: 200%;
+        left: auto;
+        right: 0;
+        padding: 0.4rem;
+        border-radius: 0 0 0.5rem 0.5rem;
+        min-width: 140px;
+
+        a {
+          padding: 0.6rem 0.8rem;
+          font-size: 0.9rem;
+        }
+      }
+    }
+
     .logo-crop {
       width: 112px;
       height: 62px;
@@ -220,9 +294,10 @@ $highlight-color: var(--brand-primary-color-hover);
     .dropdown-menu {
       left: 75%;
       right: 5px;
-      padding: 4px !important;
+      padding: 3px !important;
       border: none;
       border-radius: 0 0 10px 10px;
+      font-size: 0.9rem;
     }
     .desktop-render {
       display: none;
@@ -237,15 +312,17 @@ $highlight-color: var(--brand-primary-color-hover);
       text-align: left;
       transition: background-color 0.3s;
       cursor: pointer;
+      font-size: 0.9rem;
 
       i {
-        font-size: 1rem;
+        font-size: 0.9rem;
         text-align: left;
       }
       &:hover {
         background-color: $dark-link-hover;
       }
     }
+
     &.dark {
       .theme-btn-item {
         color: $light-text;
@@ -261,6 +338,31 @@ $highlight-color: var(--brand-primary-color-hover);
   }
 
   @media (max-width: 412px) {
+    // .user-menu,
+    // .tablet-user-menu {
+    //   gap: 0.3rem;
+
+    //   .user-name {
+    //     font-size: 0.8rem;
+    //   }
+
+    //   .dropdown-menu-user {
+    //     top: 180%;
+    //     right: 0;
+    //     padding: 0.3rem;
+    //     min-width: 120px;
+
+    //     a {
+    //       padding: 0.4rem 0.6rem;
+    //       font-size: 0.75rem;
+
+    //       i {
+    //         font-size: 0.8rem;
+    //       }
+    //     }
+    //   }
+    // }
+
     .logo-crop {
       width: 92px;
       height: 32px;
@@ -285,13 +387,35 @@ $highlight-color: var(--brand-primary-color-hover);
 
     .dropdown-menu {
       .dropdown-link {
-        padding: 0.4rem 0.5rem !important;
+        padding: 0.3rem 0.5rem !important;
         font-size: 0.5rem;
+        i {
+          font-size: 0.5rem;
+        }
+        // &:hover {
+        //   font-size: 0.45rem;
+        // }
       }
     }
+
+    .dropdown-menu-user {
+      // background: $light-bg !important;
+
+      a {
+        padding: 0.4rem 0.5rem !important;
+        font-size: 0.5rem;
+        color: $dark-text;
+
+        i {
+          font-size: 0.5rem;
+        }
+      }
+    }
+
     .theme-btn-item {
       padding: 0.2rem 0.5rem !important;
-      margin-top: -5px;
+      // margin-top: -5px;
+      font-size: 0.5rem;
 
       i {
         font-size: 0.5rem;

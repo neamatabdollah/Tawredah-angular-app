@@ -31,7 +31,7 @@ export class NavbarGeneralComponent {
       link: '/notifications',
       icon: 'pi pi-bell',
     },
-    { name: '', menuName: 'Settings', link: '/settings', icon: 'pi pi-cog' },
+    // { name: '', menuName: 'Settings', link: '/settings', icon: 'pi pi-cog' },
     { name: 'Login', menuName: 'Login', link: '/login', icon: 'pi pi-sign-in' },
     {
       name: 'Register',
@@ -49,6 +49,22 @@ export class NavbarGeneralComponent {
 
   get isTabletOrMobile(): boolean {
     return this.isTablet || this.isMobile;
+  }
+
+  get filteredMobileNavItems() {
+    if (this.isTabletOrMobile && this.isLoggedIn) {
+      // Remove login & register, add profile
+      return [
+        ...this.mainNavItems,
+        {
+          name: 'Profile',
+          menuName: 'Profile',
+          link: '/profile',
+          icon: 'pi pi-user',
+        },
+      ];
+    }
+    return this.allNavItems;
   }
 
   toggleTheme() {
@@ -80,5 +96,27 @@ export class NavbarGeneralComponent {
 
   ngOnInit() {
     this.onResize();
+  }
+
+  //Login and logout toggle
+  isLoggedIn = true; // Set from AuthService
+  userName = 'Neamat'; // Set from AuthService
+  isDropdownOpen = false;
+
+  toggleDropdown(event: Event) {
+    event.stopPropagation();
+    this.isDropdownOpen = !this.isDropdownOpen;
+  }
+
+  logout() {
+    // AuthService logout logic
+    this.isLoggedIn = false;
+    this.isDropdownOpen = false;
+  }
+
+  // Close dropdown on outside click
+  @HostListener('document:click', ['$event'])
+  onClickOutside(event: Event) {
+    this.isDropdownOpen = false;
   }
 }
