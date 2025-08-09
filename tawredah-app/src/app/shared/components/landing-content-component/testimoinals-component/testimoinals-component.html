@@ -13,20 +13,20 @@
     </button>
 
     <div class="testimonial-scroll-container" #scrollContainer>
-      @for (card of [1, 2, 3, 4, 5]; track card; let i = $index) {
+      @for (card of testData; track card; let i = $index) {
       <div
         class="testimonial-card"
         [attr.data-aos]="'fade-up'"
         [attr.data-aos-delay]="100 * i"
       >
-        <div class="avatar-circle"></div>
+        <div class="avatar-circle">
+          <img [src]="card.img" alt="{{ card.name }} photo" />
+        </div>
         <p class="testimonial-author">
-          Ahmed R., Grocery Store Owner <span>⭐ 5.0</span>
+          {{ card.name }} <span>⭐ {{ card.rate }}</span>
         </p>
         <p class="testimonial-text">
-          Tawredah has completely changed how we stock our store. The prices are
-          great, delivery is always on time, and the ordering process is super
-          easy. Highly recommend it for any business owner.
+          {{ card.review }}
         </p>
       </div>
       }

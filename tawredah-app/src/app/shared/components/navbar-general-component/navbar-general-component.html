@@ -14,9 +14,11 @@
     @if (!isTabletOrMobile) {
     <div class="desktop-links">
       @for (item of mainNavItems; track item.link) {
-      <a [routerLink]="item.link" class="nav-link {{ item.icon }}">
+      <a [routerLink]="item.link" class="nav-link">
+        <i class="{{ item.icon }}"></i>
         {{ item.menuName }}
-        <!-- {{ item.name }}  -->  <!-- to render icons only -->
+        <!-- {{ item.name }}  -->
+        <!-- to render icons only -->
       </a>
       }
     </div>
@@ -28,24 +30,50 @@
     </button>
 
     <!-- Login/Register Links (Desktop) -->
-    @if (!isTabletOrMobile) {
+    @if (!isTabletOrMobile) { @if (!isLoggedIn) {
     <div class="auth-links">
-      <a [routerLink]="'/login'" class="auth-link pi pi-sign-in"> Login</a>
-      <a [routerLink]="'/register'" class="auth-link pi pi-user-plus">
-        Register</a
+      <a [routerLink]="'/login'" class="auth-link"
+        ><i class="pi pi-sign-in"></i> Login</a
+      >
+      <a [routerLink]="'/register'" class="auth-link"
+        ><i class="pi pi-user-plus"></i> Register</a
       >
     </div>
-    }
+    } @else {
+    <div class="user-menu" (click)="toggleDropdown($event)">
+      <span class="user-name">Hello, {{ userName }} </span>
+      <i class="pi pi-chevron-down"></i>
+      @if (isDropdownOpen) {
+      <div class="dropdown-menu-user">
+        <a [routerLink]="'/profile'"><i class="pi pi-user"></i> Profile</a>
+        <a (click)="logout()"><i class="pi pi-sign-out"></i> Logout</a>
+      </div>
+      }
+    </div>
+    } }
 
     <!-- Tablet Auth Links -->
-    @if (isTablet) {
+    @if (isTablet) { @if (!isLoggedIn) {
     <div class="tablet-auth">
-      <a [routerLink]="'/login'" class="auth-link pi pi-sign-in"> Login</a>
-      <a [routerLink]="'/register'" class="auth-link pi pi-user-plus">
-        Register</a
+      <a [routerLink]="'/login'" class="auth-link"
+        ><i class="pi pi-sign-in"></i> Login</a
+      >
+      <a [routerLink]="'/register'" class="auth-link"
+        ><i class="pi pi-user-plus"></i> Register</a
       >
     </div>
-    }
+    } @else {
+    <div class="tablet-user-menu" (click)="toggleDropdown($event)">
+      <span class="user-name">Hello, {{ userName }}</span>
+      <i class="pi pi-chevron-down"></i>
+      @if (isDropdownOpen) {
+      <div class="dropdown-menu-user">
+        <a [routerLink]="'/profile'"><i class="pi pi-user"></i> Profile</a>
+        <a (click)="logout()"><i class="pi pi-sign-out"></i> Logout</a>
+      </div>
+      }
+    </div>
+    }}
 
     <!-- Mobile Menu Button -->
     @if (isTabletOrMobile) {
@@ -57,18 +85,21 @@
   <!-- Mobile & Tablet Dropdown Menu -->
   @if (menuOpen && isTabletOrMobile) {
   <div class="dropdown-menu">
-    @for (item of isMobile ? allNavItems : mainNavItems; track item.link) {
-    <a
-      [routerLink]="item.link"
-      class="dropdown-link {{ item.icon }}"
-      (click)="toggleMenu()"
-    >
+    @for (item of filteredMobileNavItems; track item.link) {
+    <a [routerLink]="item.link" class="dropdown-link" (click)="toggleMenu()">
+      <i class="{{ item.icon }}"></i>
       {{ item.menuName }}
     </a>
-
     }
+    <!-- Logout button for logged-in users -->
+    @if (isMobile && isLoggedIn) {
+    <a class="dropdown-link" (click)="logout(); toggleMenu()">
+      <i class="pi pi-sign-out"></i> Logout
+    </a>
+    }
+
     <button class="theme-btn-item" (click)="toggleTheme()">
-      <i class="pi" [ngClass]="isDarkMode ? 'pi-sun' : 'pi-moon'"> Theme</i>
+      <i class="pi" [ngClass]="isDarkMode ? 'pi-sun' : 'pi-moon'"></i> Theme
     </button>
   </div>
   }
