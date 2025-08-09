@@ -30,7 +30,6 @@ $highlight-color: var(--brand-primary-color-hover);
       width: 192px; // match original image size
       height: 192px; // keep original image height
     }
-
   }
 
   .nav-right {
@@ -151,7 +150,7 @@ $highlight-color: var(--brand-primary-color-hover);
       .auth-links,
       .tablet-auth {
         .auth-link {
-          color: $highlight-color;
+          // color: $highlight-color;
 
           &:hover {
             background-color: $dark-link-hover;
@@ -209,6 +208,14 @@ $highlight-color: var(--brand-primary-color-hover);
         display: block;
       }
     }
+
+    .dropdown-menu {
+      left: 75%;
+      right: 5px;
+      padding: 4px !important;
+      border: none;
+      border-radius: 0 0 10px 10px;
+    }
   }
 
   @media (max-width: 412px) {
@@ -235,12 +242,9 @@ $highlight-color: var(--brand-primary-color-hover);
     }
 
     .dropdown-menu {
-      left: 65%;
-      right: 5px;
-      padding: 4px;
-
       .dropdown-link {
-        padding: 0.4rem 0.5rem;
+        padding: 0.4rem 0.5rem !important;
+        font-size: 0.5rem;
       }
     }
   }
@@ -257,4 +261,3 @@ $highlight-color: var(--brand-primary-color-hover);
     padding: 0 5%;
   }
 }
-

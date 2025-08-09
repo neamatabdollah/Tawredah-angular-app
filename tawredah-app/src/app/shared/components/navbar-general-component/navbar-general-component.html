@@ -1,0 +1,75 @@
+<nav class="navbar-general" [ngClass]="{ dark: isDarkMode }">
+  <!-- Left: Logo -->
+  <div class="logo">
+    <a routerLink="/">
+      <div class="logo-crop">
+        <img src="logoEnBlue/android-chrome-192x192.png" alt="Tawredah Logo" />
+      </div>
+    </a>
+  </div>
+
+  <!-- Right: Desktop & Tablet Menu -->
+  <div class="nav-right">
+    <!-- Desktop Links (Home, About, Products, Contact) -->
+    @if (!isTabletOrMobile) {
+    <div class="desktop-links">
+      @for (item of mainNavItems; track item.link) {
+      <a [routerLink]="item.link" class="nav-link {{ item.icon }}">
+        {{ item.menuName }}
+        <!-- {{ item.name }}  -->  <!-- to render icons only -->
+      </a>
+      }
+    </div>
+    }
+
+    <!-- Theme Toggle (All sizes) -->
+    <button class="theme-btn desktop-render" (click)="toggleTheme()">
+      <i class="pi" [ngClass]="isDarkMode ? 'pi-sun' : 'pi-moon'"></i>
+    </button>
+
+    <!-- Login/Register Links (Desktop) -->
+    @if (!isTabletOrMobile) {
+    <div class="auth-links">
+      <a [routerLink]="'/login'" class="auth-link pi pi-sign-in"> Login</a>
+      <a [routerLink]="'/register'" class="auth-link pi pi-user-plus">
+        Register</a
+      >
+    </div>
+    }
+
+    <!-- Tablet Auth Links -->
+    @if (isTablet) {
+    <div class="tablet-auth">
+      <a [routerLink]="'/login'" class="auth-link pi pi-sign-in"> Login</a>
+      <a [routerLink]="'/register'" class="auth-link pi pi-user-plus">
+        Register</a
+      >
+    </div>
+    }
+
+    <!-- Mobile Menu Button -->
+    @if (isTabletOrMobile) {
+    <button class="menu-btn" (click)="toggleMenu()">
+      <i class="pi pi-bars"></i></button
+    >}
+  </div>
+
+  <!-- Mobile & Tablet Dropdown Menu -->
+  @if (menuOpen && isTabletOrMobile) {
+  <div class="dropdown-menu">
+    @for (item of isMobile ? allNavItems : mainNavItems; track item.link) {
+    <a
+      [routerLink]="item.link"
+      class="dropdown-link {{ item.icon }}"
+      (click)="toggleMenu()"
+    >
+      {{ item.menuName }}
+    </a>
+
+    }
+    <button class="theme-btn-item" (click)="toggleTheme()">
+      <i class="pi" [ngClass]="isDarkMode ? 'pi-sun' : 'pi-moon'"> Theme</i>
+    </button>
+  </div>
+  }
+</nav>
