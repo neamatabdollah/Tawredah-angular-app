@@ -3,31 +3,66 @@ import { AuthLayout } from './layout/auth.layout/auth.layout';
 import { LandingPage } from './pages/landing.page/landing.page';
 
 export const routes: Routes = [
-    // Landing page at the empty path
-    {
-        path: '',
-        component: LandingPage,
-        pathMatch: 'full',
-    },
-    {
-        path: 'home',
-        loadComponent: () => import('./pages/home.page/home.page').then((m) => m.HomePage)
-    },
-
-    // Auth layout group
-    {
-        path: "",
-        component: AuthLayout,
-        children: [
-            {
-                path: 'login',
-                loadComponent: () =>
-                    import('./pages/login.page/login.page').then((m) => m.LoginPage),
-            },
-            {
-                path: 'register',
-                loadComponent: () => import('./pages/register.page/register.page').then((m) => m.RegisterPage)
-            },
-        ],
-    },
+  // Landing page at the empty path
+  {
+    path: '',
+    component: LandingPage,
+    pathMatch: 'full',
+  },
+  {
+    path: 'home',
+    loadComponent: () =>
+      import('./pages/home.page/home.page').then((m) => m.HomePage),
+  },
+  {
+    path: 'cart',
+    loadComponent: () =>
+      import('./pages/cart.page/cart.page').then((m) => m.CartPage),
+  },
+  {
+    path: 'notifications',
+    loadComponent: () =>
+      import('./pages/notifications.page/notifications.page').then(
+        (m) => m.NotificationsPage
+      ),
+  },
+  {
+    path: 'about',
+    loadComponent: () =>
+      import('./pages/about-us.page/about-us.page').then((m) => m.AboutUsPage),
+  },
+  {
+    path: 'contact',
+    loadComponent: () =>
+      import('./pages/contact.page/contact.page').then((m) => m.ContactPage),
+  },
+  {
+    path: 'wishlist',
+    loadComponent: () =>
+      import('./pages/wishlist.page/wishlist.page').then((m) => m.WishlistPage),
+  },
+  // Auth layout group
+  {
+    path: '',
+    component: AuthLayout,
+    children: [
+      {
+        path: 'login',
+        loadComponent: () =>
+          import('./pages/login.page/login.page').then((m) => m.LoginPage),
+      },
+      {
+        path: 'register',
+        loadComponent: () =>
+          import('./pages/register.page/register.page').then(
+            (m) => m.RegisterPage
+          ),
+      },
+    ],
+  },
+  {
+    path: '*',
+    loadComponent: () =>
+      import('./pages/not-found.page/not-found.page').then((m) => m.NotFoundPage),
+  },
 ];
