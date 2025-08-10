@@ -1,23 +1,23 @@
-<section class="home-page w-full">
-    <app-navbar-general-component/>
-    <p-galleria [value]="images" [showIndicators]="true" [showIndicatorsOnItem]="true" [showThumbnails]="false"
-        [showItemNavigators]="true" [circular]="true" [autoPlay]="true" [containerStyle]="{ 'width': '100%' }">
-        <ng-template pTemplate="item" let-item>
-            <img [src]="item.itemImageSrc" style="width: 100%; display: block;" />
+<section class="home-page w-full" data-aos="fade-right" data-aos-delay="200">
+    <app-navbar-general-component />
+    <p-galleria [value]="images"  [showIndicatorsOnItem]="true" [showThumbnails]="false"
+        [showItemNavigators]="true" [circular]="true" [autoPlay]="true" [containerStyle]="{ 'width': '100%'   }"
+        class="galleria">
+        <ng-template pTemplate="item" let-item class="galleria-container">
+            <img [src]="item.itemImageSrc" style="width: 100%; display: block; height: 70vh;" />
         </ng-template>
     </p-galleria>
 
-    <div class="conainer pt-7">
-        <div class="trending-product">
-            <div class="flex justify-content-between align-items-center">
-                <h2>Trending Products</h2>
+    <div class="container pt-7" >
+        <div class="trending-product" data-aos="fade-in" data-aos-delay="100">
+            <div class="flex justify-content-between align-items-center" >
+                <h2 data-aos="fade-up" data-aos-delay="100">Trending Products</h2>
                 <a>View all ></a>
             </div>
             <div class="trending-card-container ">
                 <div class="trending-card-container">
-                    <p-carousel [value]="images" [numVisible]="4" [numScroll]="1" [circular]="true"
-                        [autoplayInterval]="3000">
-                        <ng-template  pTemplate="item">
+                    <p-carousel [value]="images" [numVisible]="4" [numScroll]="1" [circular]="true">
+                        <ng-template pTemplate="item" >
                             <app-product-card />
                         </ng-template>
                     </p-carousel>
@@ -27,16 +27,15 @@
         </div>
 
 
-        <div class="requested-product pt-5">
+        <div class="requested-product pt-5"  data-aos="fade-in" data-aos-delay="100">
             <div class="flex justify-content-between align-items-center">
-                <h2>Requested Products</h2>
+                <h2 data-aos="fade-up" data-aos-delay="100">Requested Products</h2>
                 <a>View all ></a>
             </div>
             <div class="requested-card-container ">
                 <div class="requested-card-container">
-                    <p-carousel [value]="images" [numVisible]="4" [numScroll]="1" [circular]="true"
-                        [autoplayInterval]="3000">
-                        <ng-template  pTemplate="item">
+                    <p-carousel [value]="images" [numVisible]="4" [numScroll]="1" [circular]="true">
+                        <ng-template pTemplate="item">
                             <app-product-card />
                         </ng-template>
                     </p-carousel>
@@ -46,16 +45,60 @@
         </div>
     </div>
 
-    <div class="requset-product py-5 mt-5 bg-gray-200 px-8 flex justify-content-between align-items-center">
+    <div class="requset-product py-7 mt-5  px-8 flex justify-content-between align-items-center" data-aos="zoom-in" data-aos-delay="0">
         <div>
-            <h2>Can’t find the product you want?</h2>
-            <h2>Submit a request for a product with ease! </h2>
+            <h2 data-aos="fade-in" data-aos-delay="300">Can’t find the product you want?</h2>
+            <h2 data-aos="fade-out" data-aos-delay="300">Submit a request for a product with ease! </h2>
         </div>
         <div>
             <button class="btn btn-primary py-3">Request Product Form</button>
         </div>
+    </div>
 
+    <div class="container" data-aos="zoom-in" data-aos-delay="100">
+        <h2 class="text-center py-7" data-aos="zoom-in" data-aos-delay="100">Latest News and offers</h2>
+        <div class="flex justify-content-between align-items-center flex-wrap  ">
+            <div class="md:col-4 sm:col-12 text-center" data-aos="zoom-out" data-aos-delay="100">
+                <img src="/home/Rectangle 211.png" alt="">
+            </div>
+            <div class="md:col-8 sm:col-12 p-3" data-aos="zoom-out" data-aos-delay="100">
+                <h3>Tawredah Launches New Features to Transform the Egyptian Ecommerce Experience</h3>
+                <time>Cairo, Egypt — August 8, 2025</time>
+                <p class="pt-5">Tawredah, Egypt’s emerging ecommerce platform, has announced a major update to its
+                    digital
+                    marketplace, aiming to revolutionize how local businesses and consumers connect online.
 
+                </p>
+                <p>The platform now offers faster logistics, smarter inventory matching, and a seamless checkout
+                    experience for both B2B and B2C users.
+                </p>
+                <p>"Tawredah is more than just a marketplace — it’s a movement towards smarter, safer, and faster
+                    commerce in Egypt," said CEO.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="container py-7" data-aos="zoom-in" data-aos-delay="100">
+        <div class="flex justify-content-between align-items-center flex-wrap  ">
+            <div class="md:col-8 sm:col-12 p-3 Deals-caption" data-aos="zoom-in" data-aos-delay="100">
+                <h3>Tawredah Unveils Massive Black Friday Deals Across Egypt.
+                </h3>
+                <time>Cairo, Egypt — August 8, 2025</time>
+                <p class="pt-5">Tawredah, Egypt’s rising ecommerce platform, has officially launched its Black Friday
+                    Mega Sale, offering massive discounts across thousands of products from trusted local suppliers. The
+                    week-long event, running from November 22 to November 29, features deals of up to 70% off on
+                    electronics, household essentials, fashion, groceries, and more.
+                </p>
+
+                <p>"We’re excited to bring Black Friday to a whole new level in Egypt," said CEO of Tawredah. "Our goal
+                    is to support local vendors while giving shoppers unbeatable value and convenience, especially as
+                    prices continue to rise in traditional retail channels."</p>
+            </div>
+            <div class="md:col-4 sm:col-12 text-center " data-aos="zoom-out" data-aos-delay="100">
+                <img src="/home/Rectangle 212.png" alt="">
+            </div>
+
+        </div>
     </div>
     <app-footer-component />
 </section>

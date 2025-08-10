@@ -21,6 +21,5 @@ export class HomePage {
     { itemImageSrc: 'landing/herofo.jpg', alt: 'Second Image' },
     { itemImageSrc: 'landing/hero.jpg', alt: 'Third Image' },
     { itemImageSrc: 'landing/hero.jpg', alt: 'Third Image' }
-
   ];
 }
