@@ -10,12 +10,12 @@ import AOS from 'aos';
   templateUrl: './landing-content-component.html',
   styleUrl: './landing-content-component.scss',
 })
-export class LandingContentComponent implements OnInit {
-  ngOnInit(): void {
-    AOS.init({
-      duration: 1000, // animation duration (in ms)
-      once: true, // whether animation should happen only once
-      easing: 'ease-in-out',
-    });
-  }
+export class LandingContentComponent {
+  // ngOnInit(): void {
+  //   AOS.init({
+  //     duration: 1000, // animation duration (in ms)
+  //     once: true, // whether animation should happen only once
+  //     easing: 'ease-in-out',
+  //   });
+  // }
 }
