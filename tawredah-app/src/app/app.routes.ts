@@ -61,7 +61,7 @@ export const routes: Routes = [
     ],
   },
   {
-    path: '*',
+    path: '**',
     loadComponent: () =>
       import('./pages/not-found.page/not-found.page').then((m) => m.NotFoundPage),
   },
