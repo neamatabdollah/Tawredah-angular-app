@@ -1,4 +1,15 @@
-.conainer{
+.container{
     width: 90%;
     margin: auto;
 }
+.requset-product{
+    background-image: url(/home/Rectangle\ 86.png);
+    background-size: cover;
+}
+
+@media (max-width:768px) {
+    .Deals-caption{
+    order: 1;
+}
+}
+
