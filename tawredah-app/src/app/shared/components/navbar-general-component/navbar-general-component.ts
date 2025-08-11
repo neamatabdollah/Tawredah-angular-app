@@ -23,7 +23,7 @@ export class NavbarGeneralComponent {
     //   link: '/services',
     //   icon: 'pi pi-info-circle',
     // },
-    { name: '', menuName: 'Wishlist', link: '/withlist', icon: 'pi pi-heart' },
+    { name: '', menuName: 'Wishlist', link: '/wishlist', icon: 'pi pi-heart' },
     { name: '', menuName: 'Cart', link: '/cart', icon: 'pi pi-shopping-cart' },
     {
       name: '',

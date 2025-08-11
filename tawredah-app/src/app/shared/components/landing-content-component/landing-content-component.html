@@ -5,7 +5,13 @@
   <div class="hero-content">
     <h1 class="hero-title">Tawredah</h1>
     <p class="hero-subtitle">Together, for a better experience</p>
-    <button class="explore-btn">Explore</button>
+    <button
+      class="explore-btn"
+      [routerLink]="['/home']"
+      routerLinkActive="router-link-active"
+    >
+      Explore
+    </button>
   </div>
 </section>
 
@@ -135,8 +141,14 @@
     <h2 class="cta-text">Ready to join thousands of satisfied clients?</h2>
     <div class="cta-buttons">
       <!-- <img src="/landing/explore-section.png" alt=""> -->
-      <button class="explore-btn">Explore</button>
-      <button class="register-btn">Register</button>
+      <button
+        class="explore-btn"
+        [routerLink]="['/home']"
+        routerLinkActive="router-link-active"
+      >
+        Explore
+      </button>
+      <button class="register-btn" [routerLink]="['/register']" routerLinkActive="router-link-active">Register</button>
     </div>
   </div>
 </section>
