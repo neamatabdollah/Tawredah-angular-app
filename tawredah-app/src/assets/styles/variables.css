@@ -1,81 +1,89 @@
 :root {
-    /* Main Colors */
-    --brand-primary-color: #1A73E8;
-    --brand-primary-color-hover: #1558B0;
-    --brand-secondary-color: #00BFA6;
-    --brand-secondary-color-hover: #00A58F;
-    --brand-higlight-color: #FBBF24;
-    --brand-secondary-option-color: #ecb425;
+  /* Main Colors */
+  --brand-primary-color: #1A73E8;
+  --brand-primary-color-hover: #1558B0;
+  --brand-secondary-color: #00BFA6;
+  --brand-secondary-color-hover: #00A58F;
+  --brand-higlight-color: #FBBF24;
+  --brand-secondary-option-color: #ecb425;
 
-    /* Text */
-    --primary-color: #2E2E2E;
-    --secondary-color: #6B7280;
-    --black-color: #000000;
+  /* Text */
+  --primary-color: #2E2E2E;
+  --secondary-color: #6B7280;
+  --black-color: #000000;
 
-    /* Text Dark */
-    --primary-color-dark: #FFFFFF;
+  /* Text Dark */
+  --primary-color-dark: #FFFFFF;
 
-    /* Button */
-    --secondary-btn: #00BFA6;
-    --secondary-btn-hover: #00A58F;
+  /* Button */
+  --secondary-btn: #00BFA6;
+  --secondary-btn-hover: #00A58F;
 
-    /* Background */
-    --background-primary: #F5F7FA;
-    --background-content: #FFFFFF;
-    --background-footer: #1F2937;
+  /* Background */
+  --background-primary: #F5F7FA;
+  --background-content: #FFFFFF;
+  --background-footer: #1F2937;
 
-    /* Messeages/Alerts Bg */
-    --background-success: #22C55E;
-    --background-error: #EF4444;
+  /* Messeages/Alerts Bg */
+  --background-success: #22C55E;
+  --background-error: #EF4444;
 
-    /* Logo Color Main */
-    --color-logo: #1A73E8;
+  /* Logo Color Main */
+  --color-logo: #1A73E8;
 
-    /* Higlighting/Dots/Details */
-    --color-highlight: #FBBF24;
+  /* hover */
+  --primary-hover: rgba(26, 115, 232, 0.1);
 
-    /* Secondary Option */
-    --color-secondary-option: #00BFA6;
 
-    /* Font */
-    --font-family: 'poppins', sans-serif;
-    --font-size: 16px;
-    --line-height: 1.3;
+  /* Higlighting/Dots/Details */
+  --color-highlight: #FBBF24;
+
+  /* Secondary Option */
+  --color-secondary-option: #00BFA6;
+
+  /* Font */
+  --font-family: 'poppins', sans-serif;
+  --font-size: 16px;
+  --line-height: 1.3;
 }
 
 :root.my-add-dark {
-    /* Text */
-    --primary-color: #F5F5F5;
-    --secondary-color: #b9c0cb;
-    --black-color: #FFFFFF;
+  /* Text */
+  --primary-color: #F5F5F5;
+  --secondary-color: #b9c0cb;
+  --black-color: #FFFFFF;
 
-    /* Text Dark */
-    --primary-color-dark: #000000;
+  /* Text Dark */
+  --primary-color-dark: #000000;
 
-    /* Button */
-    --secondary-btn: #00BFA6;
-    --secondary-btn-hover: #00A58F;
+  /* Button */
+  --secondary-btn: #00BFA6;
+  --secondary-btn-hover: #00A58F;
 
-    /* Background */
-    --background-primary: #121212;
-    --background-content: #1E1E1E;
-    --background-footer: #0F172A;
+  /* Background */
+  --background-primary: #121212;
+  --background-content: #1E1E1E;
+  --background-footer: #0F172A;
 
-    /* Messages/Alerts Bg */
-    --background-success: #15803D;
-    --background-error: #B91C1C;
+  /* Messages/Alerts Bg */
+  --background-success: #15803D;
+  --background-error: #B91C1C;
 
-    /* Logo Color Main */
-    --color-logo: #1A73E8;
+  /* Logo Color Main */
+  --color-logo: #1A73E8;
 
-    /* Highlighting/Dots/Details */
-    --color-highlight: #FBBF24;
+  /* hover */
+  --primary-hover: rgba(5, 59, 125, 0.1);
 
-    /* Secondary Option */
-    --color-secondary-option: #00BFA6;
 
-    /* Font */
-    --font-family: 'poppins', sans-serif;
-    --font-size: 16px;
-    --line-height: 1.3;
+  /* Highlighting/Dots/Details */
+  --color-highlight: #FBBF24;
+
+  /* Secondary Option */
+  --color-secondary-option: #00BFA6;
+
+  /* Font */
+  --font-family: 'poppins', sans-serif;
+  --font-size: 16px;
+  --line-height: 1.3;
 }
