@@ -4,7 +4,7 @@ import { Component } from '@angular/core';
   selector: 'app-checkout.page',
   imports: [],
   templateUrl: './checkout.page.html',
-  styleUrl: './checkout.page.css'
+  styleUrl: './checkout.page.scss'
 })
 export class CheckoutPage {
 
