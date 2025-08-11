@@ -14,7 +14,6 @@ import { ProductCardComponent } from '../../shared/components/product-card/produ
     FormsModule,
     ButtonModule,
     NavbarGeneralComponent,
-    ProductCardComponent,
   ],
   templateUrl: './wishlist.page.html',
   styleUrl: './wishlist.page.scss',
@@ -30,21 +29,23 @@ export class WishlistPage {
       : [
           {
             id: 1,
-            name: 'Premium Office Chair',
-            price: 2500,
-            image: 'home/Rectangle 211.png',
+            name: 'Small Shipping Boxes',
+            price: 30,
+            image: 'https://m.media-amazon.com/images/I/71JH1di0GvL.jpg',
           },
           {
             id: 2,
-            name: 'Ergonomic Desk',
-            price: 4000,
-            image: 'home/Rectangle 211.png',
+            name: 'Ceramic Scented Candle Cup',
+            price: 150,
+            image:
+              'https://image.made-in-china.com/2f0j00wuWqcByMiKbS/Creative-Ceramic-Scented-Candle-Cups.jpg',
           },
           {
             id: 3,
-            name: 'Wireless Keyboard & Mouse Set',
-            price: 750,
-            image: 'home/Rectangle 211.png',
+            name: 'Flower Candle Cup',
+            price: 200,
+            image:
+              'https://i.pinimg.com/736x/5c/06/a6/5c06a60d96cb578b270fb0b1a9ca37f5.jpg',
           },
         ];
   }

@@ -45,8 +45,11 @@
       .item-image {
         flex: 0 0 120px;
         img {
-          width: 100%;
-          height: auto;
+          // width: 100%;
+          width: 120px;
+          height: 120px;
+          object-fit: cover;
+          // height: auto;
           border-radius: 8px;
         }
       }
@@ -136,6 +139,10 @@
 
       .item-image {
         flex: none;
+        img {
+          width: 220px !important;
+          height: 220px !important;
+        }
       }
       .item-details {
         width: 80%;
