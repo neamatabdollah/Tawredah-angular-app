@@ -15,6 +15,11 @@ export const routes: Routes = [
       import('./pages/home.page/home.page').then((m) => m.HomePage),
   },
   {
+    path:'profile',
+    loadComponent:()=>
+      import('./pages/profile.page/profile-page/profile-page').then((m)=>m.ProfilePage)
+  },
+  {
     path: 'cart',
     loadComponent: () =>
       import('./pages/cart.page/cart.page').then((m) => m.CartPage),
