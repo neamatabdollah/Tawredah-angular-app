@@ -1,0 +1,89 @@
+<app-navbar-general-component />
+<div class="account-container px-8">
+    <div class="left-column pt-5">
+        <h3 class="section-title underline">My Account</h3>
+        <div class="profile-section  ">
+            <div class="">
+                <img [src]="user.avatar" alt="avatar" class="avatar-img" />
+            </div>
+            <div class="user-details">
+                <h4>{{ user.name }}</h4>
+                <p><strong>Email:</strong> {{ user.email }}</p>
+                <p><strong>Personal Phone:</strong> {{ user.phone }}</p>
+                <button pButton label="Reset Password" class="p-button-primary"></button>
+            </div>
+            <i class="pi pi-pencil edit-icon"></i>
+        </div>
+
+        <div class="business-section">
+            <h3 class="section-title">
+                Business Info.
+                <i class="pi pi-pencil edit-icon"></i>
+            </h3>
+            <p><strong>Business Name:</strong> {{ business.name }}</p>
+            <p><strong>Business Phone:</strong> {{ business.phone }}</p>
+        </div>
+    </div>
+
+    <p-divider layout="vertical"></p-divider>
+
+    <div class="right-column pt-5">
+        <h3 class="section-title">Payment methods</h3>
+        @for (card of paymentMethods; track $index ;let i =$index) {
+        <div class="payment-card">
+            <div class="card-icon"></div>
+            @if (!(editingSection=== 'payment' && editPaymentIndex ===i)) {
+            <div class="card-info">
+                {{ card.type }} ... {{ card.last4 }}
+                <small>Expires {{ card.expiry }}</small>
+            </div>
+            }
+
+            @if (editingSection === 'payment' && editPaymentIndex === i) {
+            <div class="edit-fields">
+                <input pInputText [(ngModel)]="editPayment.type" placeholder="Type" />
+                <input pInputText [(ngModel)]="editPayment.last4" placeholder="Last 4 digits" />
+                <input pInputText [(ngModel)]="editPayment.expiry" placeholder="Expiry" />
+            </div>
+            }
+
+            <i class="pi pi-pencil edit-icon" (click)="onEditPayment(i)"></i>
+            <i class="pi pi-trash delete-icon"></i>
+        </div>
+        }
+        @if (editingSection !== 'payment') {
+        <button pButton label="Add" class="p-button-outlined"></button>
+        }
+        @if (editingSection === 'payment') {
+        <button pButton label="Update" class="p-button-primary" (click)="updatePayment()"></button>
+        }
+
+
+        <h3 class="section-title mt-4">Business Address</h3>
+        @for (addr of addresses; track $index ;let i =$index) {
+        <div class="address-card flex justify-content-between align-items-center ">
+            @if (!(editingSection === 'address' && editAddressIndex === i)) {
+            <div>
+                <span>{{ addr }}</span>
+            </div>
+            }
+            @if (editingSection === 'address' && editAddressIndex === i) {
+            <input pInputText [(ngModel)]="editAddress" placeholder="Address" />
+            }
+            <div class="flex align-items-center gap-2">
+                <i class="pi pi-pencil edit-icon" (click)="onEditAddress(i)"></i>
+                <i class="pi pi-trash delete-icon"></i>
+            </div>
+
+        </div>
+        }
+        @if (editingSection !== 'address') {
+        <button  pButton label="Add" class="p-button-outlined"></button>
+        }
+        @if (editingSection === 'address') {
+            <button pButton label="Update" class="p-button-primary"
+            (click)="updateAddress()"></button>
+        }
+        
+    </div>
+</div>
