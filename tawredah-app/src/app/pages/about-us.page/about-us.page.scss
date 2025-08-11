@@ -1,0 +1,189 @@
+.about-us {
+  padding: 4rem 5%;
+  background: var(--background-primary);
+  // max-width: 90%;
+  margin: auto;
+
+  .hero {
+    display: flex;
+    align-items: center;
+    gap: 3rem;
+    flex-wrap: wrap;
+    margin-bottom: 4rem;
+
+    .text {
+      flex: 1;
+      h1 {
+        font-size: clamp(2rem, 4vw, 3rem);
+        font-weight: 700;
+        margin-bottom: 1rem;
+        color: var(--primary-color);
+      }
+      p {
+        font-size: clamp(1rem, 1.8vw, 1.2rem);
+        line-height: 1.6;
+        color: var(--secondary-color);
+      }
+    }
+
+    .image {
+      flex: 1;
+      display: flex;
+      justify-content: flex-end; // pushes image to right
+      img {
+        width: 100%;
+        max-width: 500px;
+        border-radius: 1rem;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      }
+    }
+  }
+
+  .mission,
+  .why-choose {
+    margin-top: 4rem;
+    text-align: center;
+
+    h2 {
+      font-size: clamp(1.8rem, 3vw, 2.5rem);
+      margin-bottom: 1rem;
+      color: var(--primary-color);
+    }
+
+    p {
+      font-size: clamp(1rem, 1.5vw, 1.1rem);
+      max-width: 700px;
+      margin: auto;
+      color: var(--secondary-color);
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      max-width: 600px;
+      margin: auto;
+      li {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        font-size: clamp(0.95rem, 1.5vw, 1.05rem);
+        margin-bottom: 0.6rem;
+        color: var(--secondary-color);
+        i {
+          color: var(--brand-primary-color);
+          font-size: 1.2rem;
+        }
+      }
+    }
+  }
+
+  .stats {
+    margin-top: 5rem;
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+    flex-wrap: wrap;
+
+    .stat {
+      background: var(--background-content);
+      padding: 1.5rem 2rem;
+      border-radius: 1rem;
+      text-align: center;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      transition: transform 0.3s ease;
+
+      &:hover {
+        transform: translateY(-4px);
+      }
+
+      h3 {
+        font-size: clamp(1.5rem, 3vw, 2rem);
+        font-weight: bold;
+        color: var(--primary-color);
+      }
+      p {
+        font-size: clamp(0.9rem, 1.4vw, 1rem);
+        color: var(--secondary-color);
+      }
+    }
+  }
+
+  .team {
+    margin-top: 5rem;
+    text-align: center;
+
+    h2 {
+      font-size: clamp(1.8rem, 3vw, 2.5rem);
+      margin-bottom: 2rem;
+      color: var(--primary-color);
+    }
+
+    .team-list {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      justify-content: center;
+
+      .member {
+        background: var(--background-content);
+        border-radius: 1rem;
+        padding: 1.5rem;
+        width: 220px;
+        transition: transform 0.3s, box-shadow 0.3s;
+        cursor: pointer;
+
+        &:hover {
+          transform: translateY(-6px);
+          box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .icon {
+          font-size: 3rem;
+          color: var(--brand-primary-color);
+          margin-bottom: 0.8rem;
+        }
+        h4 {
+          margin: 0.5rem 0;
+          font-size: clamp(1rem, 1.5vw, 1.1rem);
+          font-weight: 600;
+          color: var(--primary-color);
+        }
+        p {
+          font-size: clamp(0.85rem, 1.3vw, 0.95rem);
+          color: var(--secondary-color);
+        }
+      }
+    }
+  }
+
+  /* Tablet */
+  @media (max-width: 992px) {
+    padding: 3rem 1.5rem;
+    .stats {
+      gap: 2rem;
+    }
+  }
+
+  /* Mobile */
+  @media (max-width: 768px) {
+    padding: 2rem 1rem;
+
+    .hero {
+      flex-direction: column;
+      text-align: center;
+    }
+    .team .team-list {
+      gap: 1rem;
+    }
+  }
+
+  /* Extra small devices */
+  @media (max-width: 480px) {
+    .stats {
+      gap: 1rem;
+    }
+    .member {
+      width: 100% !important;
+    }
+  }
+}
