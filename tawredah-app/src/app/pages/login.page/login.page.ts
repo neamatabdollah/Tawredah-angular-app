@@ -1,33 +1,120 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { InputTextModule } from 'primeng/inputtext';
 import { FloatLabelModule } from 'primeng/floatlabel';
-import { FormBuilder, FormGroup, Validators ,FormsModule} from '@angular/forms';
+import { FormBuilder, FormGroup, Validators, FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule } from '@angular/forms';
 import { PasswordModule } from 'primeng/password';
-
+import { ButtonModule } from 'primeng/button';
+import { DividerModule } from 'primeng/divider';
+import { AuthService } from '../../core/services/auth.service';
+import { Router } from '@angular/router';
+import { Tooltip } from 'primeng/tooltip';
+import { AnimateOnScrollModule } from 'primeng/animateonscroll';
+import { UserStore } from '../../core/store/user.store';
+import { MessageService } from 'primeng/api';
+import { Toast } from 'primeng/toast';
+import { AuthErrorCodes } from '@angular/fire/auth';
+import { IUser } from '../../core/models/user';
+import { LoginStore } from '../../core/store/login.store';
 @Component({
   selector: 'app-login.page',
-  imports: [InputTextModule,FloatLabelModule,CommonModule,ReactiveFormsModule,FormsModule,PasswordModule],
+  imports: [InputTextModule, FloatLabelModule, CommonModule, ReactiveFormsModule, FormsModule, Tooltip, PasswordModule, ButtonModule, DividerModule, AnimateOnScrollModule, Toast],
   templateUrl: './login.page.html',
-  styleUrl: './login.page.css'
+  styleUrl: './login.page.css',
+  providers: [MessageService]
 })
+
 export class LoginPage {
-fb=inject(FormBuilder);
-loginForm!:FormGroup;
+  fb = inject(FormBuilder);
+  private _router = inject(Router);
+  private _authService = inject(AuthService);
+  private _userStore = inject(UserStore);
+  private _messageService = inject(MessageService)
+  private _loginStore = inject(LoginStore)
+  // emailForgetPass = signal<string>('');
 
-ngOnInit(){
-this.loginForm= this.fb.group({
-email:['',[Validators.required,Validators.email]],
-password:['',[Validators.required]],
-})
-}
+  loginForm!: FormGroup;
 
-submit(){
-if (this.loginForm.valid) {
-      console.log(this.loginForm.value);
+  ngOnInit() {
+    this.loginForm = this.fb.group({
+      email: ['', [Validators.required, Validators.email]],
+      forgetPass: [''],
+      password: ['', [Validators.required]],
+    })
+  }
+
+  goToHome() {
+    this._router.navigate(['/home']);
+  }
+
+  goToRegister() {
+    this._router.navigate(['/register']);
+  }
+
+  forgetPassReveal() {
+    const input = document.querySelector('.forget-pass-input') as HTMLInputElement;
+    if (input) {
+      input.style.display = input.style.display === 'block' ? 'none' : 'block';
+    }
+  }
+
+  forgetPass() {
+    this._authService.forgotPassword(this.loginForm.value.forgetPass).then(res => {
+      this.showContrast('Info', 'If this email is correct, check your inbox!');
+      const input = document.querySelector('.forget-pass-input') as HTMLInputElement;
+      if (input) {
+        input.style.display = input.style.display === 'block' ? 'none' : 'block';
+        this.loginForm.get("forgetPass")?.setValue("");
+      }
+    }).catch(err => {
+      this.showContrast('Error', 'Something went wrong!')
+    });
+  }
+
+  signInWithGoogle() {
+    this._authService.signInWithGoogle()
+  }
+
+  signInWithFacebook() {
+    this._authService.signInWithFacebook()
+  }
+
+  submit() {
+    if (this.loginForm.valid) {
+      this._authService.login(this.loginForm.value.email, this.loginForm.value.password)
+        .then(res => {
+          this._loginStore.getLoggedAccount(this.loginForm.value.email)
+          this.showContrast("Success", "Login Successfully")
+          console.log(this._loginStore.loggedAccount());
+          
+        })
+        .catch(err => {
+          if (err instanceof Error) {
+            if (err.message.includes(AuthErrorCodes.INVALID_EMAIL)) {
+              this.showContrast("Error", 'Invalid email address.');
+            }
+            else if (err.message.includes('Auth/invalid-credential')) {
+              this.showContrast("Error", 'Invalid Email or Password.');
+            }
+            else if (err.message.includes(AuthErrorCodes.WEAK_PASSWORD)) {
+              this.showContrast("Error", 'Password is too weak.');
+            }
+            else if (err.message.includes(AuthErrorCodes.EMAIL_EXISTS)) {
+              this.showContrast("Error", 'Email already exists.');
+            }
+            else {
+              this.showContrast("Error", 'An unexpected error occurred. Please try again.');
+            }
+          }
+          this.showContrast("Error", 'Error signing in');
+        });
     } else {
       this.loginForm.markAllAsTouched();
-    }  
-}
+    }
+  }
+
+  showContrast(summary: string, detail: string) {
+    this._messageService.add({ severity: 'secondary', summary, detail });
+  }
 }

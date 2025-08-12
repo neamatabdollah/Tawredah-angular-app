@@ -1,9 +1,11 @@
-<div class="login-page border-round-2xl ">
-    <h2 class="text-center mb-7">Login</h2>
-    <form class="flex flex-column gap-4 " [formGroup]="loginForm" (ngSubmit)="submit()">
+<div class="login-page border-round-2xl">
+    <i class="pi pi-home absolute navigator-btn" (click)="goToHome()" pTooltip="Back to home"></i>
+    <h2 class="text-center mb-5">Login</h2>
+    <form class="flex flex-column gap-4 w-20rem" [formGroup]="loginForm" (ngSubmit)="submit()">
         <div>
             <p-floatlabel variant="on" class="">
-                <input pInputText autocomplete="off" pSize="large" name="email" formControlName="email" />
+                <input pInputText autocomplete="off" pSize="large" name="email" formControlName="email"
+                    class="login-input" />
                 <label for="email">Enter your email</label>
             </p-floatlabel>
             @if (loginForm.get('email')?.touched && loginForm.get('email')?.errors) {
@@ -18,8 +20,8 @@
 
         <div>
             <p-floatlabel variant="on">
-                <p-password [inputStyle]="{'border':'0'}" name="password" formControlName="password"
-                    [toggleMask]="true" />
+                <p-password [inputStyle]="{'border':'0'}" name="password" formControlName="password" [toggleMask]="true"
+                    class="login-input" />
                 <label for="password">Password</label>
             </p-floatlabel>
             @if (loginForm.get('password')?.touched &&loginForm.get('password')?.errors) {
@@ -29,17 +31,39 @@
             }
         </div>
 
-        <div>
-            <a>Forgot password?</a>
+        <div class="forgot-pass">
+            <a pButton class="forget-pass-btn" (click)="forgetPassReveal()">Forgot
+                password?</a>
+            <div class="forget-pass-input border-1 border-300 mt-3">
+                <div class="p-3">
+                    <p-floatlabel variant="on">
+                        <input pInputText autocomplete="off" pSize="large" name="emailForgetPass" class="login-input"
+                            formControlName="forgetPass" />
+                        <label for="emailForgetPass()">Enter your email</label>
+                    </p-floatlabel>
+                    <div class="w-full ">
+                        <p-button label="Done" [raised]="true" [style]="{'width': '100%', 'height': '40px'}"
+                            type="button" (onClick)="forgetPass()" />
+                    </div>
+                </div>
+            </div>
         </div>
 
-        <button type="submit" class="btn btn-primary py-3">Login</button>
+        <div class="w-full ">
+            <p-button label="Login" type="submit" [raised]="true" [style]="{'width': '100%', 'height': '40px'}" />
+        </div>
     </form>
-    <div class="flex flex-column justify-content-center align-items-center  mt-5">
+    <div class="flex flex-column justify-content-center align-items-center mt-3">
         <p class="text-center">or continue with</p>
         <div class="login-icons">
-            <i class="pi pi-google"></i>
-            <i class="pi pi-facebook primary-color"></i>
+            <i class="pi pi-google" (click)="signInWithGoogle()"></i>
+            <p-divider layout="vertical" class="h-2rem" />
+            <i class="pi pi-facebook primary-color" (click)="signInWithFacebook()"></i>
         </div>
+        <p-divider layout="horizontal" class="h-2rem" />
+        <p class="text-center" (click)="goToRegister()">or create a new <b>sign-up</b></p>
+    </div>
+    <div class="card flex justify-center gap-2">
+        <p-toast />
     </div>
 </div>

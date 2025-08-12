@@ -1,20 +1,21 @@
 export interface IUser {
-    id:string;
+    id: string;
     firstName: string;
-    lsatName: string;
+    lastName: string;
     businessName: string;
     email: string;
-    password: string;
-    businessPhone: string;
-    personalPhone: string;
-    address: [{ government: '' },
-        { city: '' },
-        { street: '' },
-        { bulding: '' }];
-    avatarUrl: string;
-    role:'user' | 'supplier';
-    token: false;
-    verified: false;
-    subscribe?: false;
-    products:[{}];
+    businessPhoneNumber: string;
+    personalPhoneNumber: string;
+    address: [
+        {
+            government: '',
+            city: '',
+            street: '',
+            building: ''
+        }
+    ];
+    avatarUrl?: string;
+    role: 'user' | 'factory';
+    subscribe?: boolean;
+    products: [{}];
 }
