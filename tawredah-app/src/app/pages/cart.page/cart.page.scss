@@ -24,13 +24,13 @@
     display: flex;
     // gap: 1.5rem;
     // margin: auto;
-    justify-content: space-between;
+    justify-content: space-around;
     align-items: flex-start;
 
     .cart-items {
       display: flex;
       flex-direction: column;
-      width: 50%;
+      width: 40%;
       // flex-wrap: wrap;
       gap: 1rem;
       margin-bottom: 3rem;
@@ -243,7 +243,7 @@
         }
 
         .checkout-btn {
-          // width: 100%;
+          width: 100%;
           border: none;
           padding: 1rem 1.5rem;
           font-size: 1.5rem;
@@ -255,6 +255,7 @@
           margin-top: 1rem;
           background-color: var(--brand-primary-color);
           color: #fff;
+
           &:hover {
             background-color: var(--brand-primary-color-hover);
           }
@@ -266,17 +267,170 @@
 
 /* Responsive */
 @media (max-width: 768px) {
-  .cart-items {
-    .cart-item {
-      flex-direction: column;
-      text-align: center;
+  .cart {
+    padding: 2rem 3%;
 
-      .item-image {
-        flex: none;
+    .cart-header {
+      h1 {
+        font-size: 2rem !important;
+      }
+      p {
+        font-size: 1.2rem;
+      }
+    }
+    .cart-data {
+      flex-direction: column;
+      align-items: center;
+      gap: 2rem;
+      width: 70%;
+      margin: auto;
+
+      .cart-items {
+        // width: 60%;
+        width: 100%;
+        // align-items: center;
+
+        .cart-item {
+          flex-direction: row;
+          align-items: center;
+          text-align: left;
+
+          .item-image {
+            flex: 0 0 100px;
+            margin-left: 25px;
+
+            img {
+              width: 100px;
+              height: 100px;
+            }
+          }
+
+          .item-details {
+            h3 {
+              font-size: 1.1rem;
+            }
+            .price {
+              font-size: 0.95rem;
+            }
+            .actions {
+              margin-left: 20px;
+            }
+          }
+        }
       }
 
-      .actions {
-        justify-content: center;
+      .cart-summary-shipping {
+        width: 100%;
+      }
+    }
+  }
+}
+
+@media (max-width: 412px) {
+  .cart {
+    padding: 1.5rem 2%;
+
+    .cart-header {
+      h1 {
+        font-size: 1.5rem;
+      }
+      p {
+        font-size: 0.9rem;
+      }
+    }
+
+    .cart-data {
+      gap: 0.2rem;
+      width: 90%;
+
+      .cart-items {
+        gap: 0.8rem;
+
+        .cart-item {
+          flex-direction: column;
+          text-align: center;
+          align-items: center;
+          padding: 1rem;
+          gap: 1rem;
+          width: 80%;
+          margin: auto;
+
+          .item-image {
+            margin-left: 0;
+
+            img {
+              width: 180px;
+              height: 180px;
+              // margin: auto;
+              // max-height: 180px;
+            }
+          }
+
+          .item-details {
+            h3 {
+              font-size: 1rem;
+            }
+            .price {
+              font-size: 0.9rem;
+            }
+            .quantity {
+              .q-btn {
+                width: 28px;
+                height: 28px;
+              }
+            }
+            .actions {
+              margin-left: 0;
+              .remove-btn {
+                padding: 0.4rem 0.6rem;
+                font-size: 0.8rem;
+              }
+            }
+          }
+        }
+      }
+
+      .cart-summary-shipping {
+        .shipping-box {
+          padding: 1rem;
+
+          h3 {
+            font-size: 1.1rem;
+          }
+
+          .shipping-option {
+            padding: 0.6rem 0.8rem;
+            .option-details {
+              .option-main {
+                font-size: 0.9rem;
+              }
+              .option-sub {
+                font-size: 0.75rem;
+              }
+            }
+          }
+        }
+
+        .cart-summary {
+          padding: 1.5rem;
+
+          h2 {
+            font-size: 1.5rem;
+          }
+
+          .summary-item {
+            font-size: 0.9rem;
+
+            &.total {
+              font-size: 1.1rem;
+            }
+          }
+
+          .checkout-btn {
+            font-size: 1.2rem;
+            padding: 0.8rem 1rem;
+          }
+        }
       }
     }
   }
