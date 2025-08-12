@@ -1,0 +1,155 @@
+.contact-us {
+  padding: 3rem 5%;
+  // background: var(--background-primary);
+  color: var(--secondary-color);
+  max-width: 1200px;
+  margin: auto;
+
+  .hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    flex-wrap: wrap;
+
+    .text {
+      flex: 1 1 50%;
+      h1 {
+        font-size: clamp(2rem, 4vw, 3rem);
+        margin-bottom: 1rem;
+        color: var(--primary-color);
+        font-weight: 700;
+      }
+      p {
+        font-size: clamp(1rem, 1.8vw, 1.2rem);
+        line-height: 1.6;
+        max-width: 500px;
+      }
+    }
+
+    .image {
+      flex: 1 1 45%;
+      display: flex;
+      justify-content: flex-end;
+      img {
+        max-width: 100%;
+        border-radius: 1rem;
+        max-width: 500px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      }
+    }
+  }
+
+  .contact-info {
+    margin-top: 5rem;
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+    flex-wrap: wrap;
+
+    .info-item {
+      background: var(--background-content);
+      padding: 1.5rem 2rem;
+      border-radius: 1rem;
+      text-align: center;
+      width: 250px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      transition: transform 0.3s ease;
+
+      &:hover {
+        transform: translateY(-4px);
+      }
+
+      i {
+        font-size: 1.8rem;
+        color: var(--brand-primary-color);
+        margin-bottom: 1rem;
+      }
+
+      h3 {
+        font-size: 1.2rem;
+        color: var(--primary-color);
+        margin-bottom: 0.75rem;
+      }
+
+      p {
+        font-size: 0.95rem;
+        color: var(--secondary-color);
+      }
+    }
+  }
+
+  .contact-form-section {
+    margin-top: 4rem;
+    text-align: center;
+
+    h2 {
+      color: var(--primary-color);
+      margin-bottom: 1.5rem;
+    }
+
+    form {
+      max-width: 600px;
+      margin: auto;
+
+      .form-group {
+        margin-bottom: 1rem;
+
+        input,
+        textarea {
+          width: 100%;
+          padding: 0.8rem;
+          border: 1px solid #ddd;
+          border-radius: 0.5rem;
+          font-size: 1rem;
+          outline: none;
+          transition: border-color 0.3s ease;
+
+          &:focus {
+            border-color: var(--primary-color);
+          }
+        }
+      }
+
+      button {
+        padding: 0.8rem 1.5rem;
+        background: var(--brand-primary-color);
+        color: var(--primary-color-dark);
+        border: none;
+        border-radius: 0.5rem;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: background 0.3s ease;
+
+        &:hover {
+          background: var(--primary-color);
+        }
+
+        &:disabled {
+          background: var(--secondary-color);
+          cursor: not-allowed;
+        }
+      }
+    }
+  }
+
+  @media (max-width: 992px) {
+    .hero {
+      flex-direction: column;
+      text-align: center;
+      .image {
+        justify-content: center;
+      }
+    }
+  }
+
+  @media (max-width: 600px) {
+    padding: 2rem 1rem;
+    .contact-info {
+      gap: 1rem;
+      .info-item {
+        width: 100%;
+      }
+    }
+  }
+}

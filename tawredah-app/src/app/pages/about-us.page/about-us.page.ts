@@ -3,10 +3,11 @@ import { Component } from '@angular/core';
 import { NavbarGeneralComponent } from '../../shared/components/navbar-general-component/navbar-general-component';
 import { RouterModule } from '@angular/router';
 import { CardModule } from 'primeng/card';
+import { NavbarLandingComponent } from '../../shared/components/navbar-landing-component/navbar-landing-component';
 
 @Component({
   selector: 'app-about-us.page',
-  imports: [CardModule, NavbarGeneralComponent, RouterModule, CommonModule],
+  imports: [CardModule, NavbarLandingComponent, RouterModule, CommonModule],
   templateUrl: './about-us.page.html',
   styleUrl: './about-us.page.scss',
 })
