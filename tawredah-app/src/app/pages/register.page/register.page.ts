@@ -1,12 +1,18 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { FloatLabelModule } from 'primeng/floatlabel';
 import { InputTextModule } from 'primeng/inputtext';
-import { FormBuilder, FormGroup, FormsModule, Validators ,ReactiveFormsModule } from '@angular/forms';
+import { FormBuilder, FormGroup, FormsModule, Validators, ReactiveFormsModule } from '@angular/forms';
 import { PasswordModule } from 'primeng/password';
-import "primeicons/primeicons.css";
 import { confirmPasswordValidator } from './validators';
-
-
+import { ButtonModule } from 'primeng/button';
+import { Router, RouterModule } from '@angular/router';
+import { Tooltip } from 'primeng/tooltip';
+import { AuthService } from '../../core/services/auth.service';
+import { MessageService } from 'primeng/api';
+import { Toast } from 'primeng/toast';
+import { AuthErrorCodes } from '@angular/fire/auth';
+import { UserStore } from '../../core/store/user.store';
+import { IUser } from '../../core/models/user';
 
 @Component({
   selector: 'app-register.page',
@@ -18,12 +24,28 @@ import { confirmPasswordValidator } from './validators';
     FloatLabelModule,
     FormsModule,
     PasswordModule,
-    ReactiveFormsModule
-  ]
+    ReactiveFormsModule,
+    ButtonModule,
+    Tooltip,
+    Toast,
+    RouterModule
+  ],
+  providers: [MessageService]
 })
 export class RegisterPage {
   fb = inject(FormBuilder);
+  isRoleChosen = signal(false);
+  isLoading = signal(false);
+  private _router = inject(Router);
+  private _authService = inject(AuthService);
+  private _messageService = inject(MessageService);
+  private _userStore = inject(UserStore)
   registerForm!: FormGroup;
+  visible: boolean = false;
+  canDeActivate = signal<boolean>(false);
+
+  onUserConfirmed: () => void = () => { };
+  onUserCancelled: () => void = () => { };
 
   ngOnInit() {
     this.registerForm = this.fb.group({
@@ -35,22 +57,114 @@ export class RegisterPage {
       confirmPassword: ['', [Validators.required]],
       businessName: ['', [Validators.required]],
       businessPhoneNumber: ['', [Validators.required, Validators.pattern(/^01[0125][0-9]{8}$/)]],
-      governorate: ['', [Validators.required]],
-      city: ['', [Validators.required]],
-      street: ['', [Validators.required]],
-      building: ['', [Validators.required]]
+      address: this.fb.group({
+        government: ['', [Validators.required]],
+        city: ['', [Validators.required]],
+        street: ['', [Validators.required]],
+        building: ['', [Validators.required]]
+      }),
     },
-      { validators:confirmPasswordValidator( 'password' , 'confirmPassword' ) }
+      { validators: confirmPasswordValidator('password', 'confirmPassword') }
     );
+  }
 
+  ngDoCheck() {
+    if (this.registerForm.touched && !this.registerForm.valid) {
+      this.canDeActivate.set(true)
+    }
+  }
+
+  goToHome() {
+    this._router.navigate(['/home']);
+  }
+
+  goToLogin() {
+    this._router.navigate(['/login']);
+  }
+
+  async goToRolePage() {
+    this.registerForm.reset();
+    this.canDeActivate.set(false);
+    this.isRoleChosen.set(false);
   }
 
   submit() {
     if (this.registerForm.valid) {
-      console.log(this.registerForm.value);
+      this.isLoading.set(true);
+      const userData = {
+        ...this.registerForm.value,
+        avatarUrl: '',
+        subscribe: false,
+        products: [{}],
+        password: ''
+      } as IUser
+
+      this._authService.register(this.registerForm.value.email, this.registerForm.value.password)
+        .then(res => {
+          this.canDeActivate.set(false)
+          this.showContrast('Success', "Registration Successfully");
+          this._authService.sendEmailForVerification(res.user)
+          this._userStore.createItem(userData)
+            .then(() => {
+              this.showContrast('Info', "Verification email sent.");
+              setTimeout(() => {
+                this.registerForm.reset();
+                this._router.navigate(['/login']);
+              }, 1500);
+            })
+            .catch(err => {
+              this.showContrast('Error', "Something went wrong. Not able to send email to you.");
+              this.isLoading.set(false);
+            });
+        })
+        .catch(err => {
+          this.isLoading.set(false);
+          if (err.message.includes(AuthErrorCodes.EMAIL_EXISTS)) {
+            this.showContrast('Error', "Email already exists.");
+          } else {
+            this.showContrast('Error', err.message);
+          }
+        });
     } else {
-      this.registerForm.markAllAsTouched();
+      this.showContrast('Error', 'Form is invalid');
     }
+  }
+
+  userRole(role: string) {
+    this.isRoleChosen.set(true);
+    this.registerForm.addControl('role', this.fb.control(role, Validators.required));
+    this.registerForm.get('role')?.setValue(role);
+  }
+
+  showContrast(summary: string, detail: string) {
+    this._messageService.add({ severity: 'secondary', summary, detail });
+  }
+
+  showConfirm(resolve: (result: boolean) => boolean) {
+    if (!this.visible) {
+      this._messageService.add({
+        key: 'confirm',
+        sticky: true,
+        severity: 'secondary',
+        styleClass: 'backdrop-blur-lg rounded-2xl',
+      });
+      this.visible = true;
+
+      this.onUserConfirmed = () => {
+        this.onClose();
+        resolve(true);
+      };
+
+      this.onUserCancelled = () => {
+        this.onClose();
+        resolve(false);
+      };
+    }
+  }
+
+  onClose() {
+    this.visible = false;
+    this._messageService.clear('confirm');
   }
 }
 

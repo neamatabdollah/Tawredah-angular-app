@@ -1,6 +1,7 @@
 import { Routes } from '@angular/router';
 import { AuthLayout } from './layout/auth.layout/auth.layout';
 import { LandingPage } from './pages/landing.page/landing.page';
+import { formDeactivationGuard } from './core/guards/form-deactivation.guard';
 
 export const routes: Routes = [
   // Landing page at the empty path
@@ -57,7 +58,7 @@ export const routes: Routes = [
           import('./pages/login.page/login.page').then((m) => m.LoginPage),
       },
       {
-        path: 'register',
+        path: 'register', canDeactivate: [formDeactivationGuard],
         loadComponent: () =>
           import('./pages/register.page/register.page').then(
             (m) => m.RegisterPage

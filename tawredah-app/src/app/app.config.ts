@@ -3,8 +3,7 @@ import {
   provideBrowserGlobalErrorListeners,
   provideZoneChangeDetection,
 } from '@angular/core';
-import { provideRouter } from '@angular/router';
-
+import { provideRouter, withComponentInputBinding } from '@angular/router';
 import { routes } from './app.routes';
 import { initializeApp, provideFirebaseApp } from '@angular/fire/app';
 import { getAuth, provideAuth } from '@angular/fire/auth';
@@ -17,6 +16,7 @@ import { provideHttpClient } from '@angular/common/http';
 
 import Material from '@primeuix/themes/material';
 import { provideStore } from '@ngrx/store';
+import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -31,7 +31,7 @@ export const appConfig: ApplicationConfig = {
     //   fallbackLang: 'ar',
     //   lang: 'ar'
     // }),
-    provideRouter(routes),
+    provideRouter(routes, withComponentInputBinding()),
     provideFirebaseApp(() =>
       initializeApp({
         projectId: 'iti-grad-backend',
@@ -78,5 +78,6 @@ export const appConfig: ApplicationConfig = {
       },
     }),
     provideStore(),
+    provideAnimationsAsync()
   ],
 };
