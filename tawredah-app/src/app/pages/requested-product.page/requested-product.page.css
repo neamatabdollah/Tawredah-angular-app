@@ -1,0 +1,21 @@
+body{
+    background-color: var(--background-primary);
+}
+.container{
+    width: 90%;
+    margin: auto;
+}
+.request-box{
+    background-color: var(--background-content);
+    width: 90%;
+    margin: auto;
+    border: 1px solid var(--secondary-color);
+    border-radius: 1rem;
+}
+h3,h2{
+    margin: 0;
+}
+.requset-product{
+    background-image: url(/home/Rectangle\ 86.png);
+    background-size: cover;
+}

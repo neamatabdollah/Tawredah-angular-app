@@ -1,0 +1,6 @@
+.requestCard{
+    /* border: 1px solid #ccc; */
+    border-radius: 0.5rem;
+    padding: 1rem;
+    box-shadow: 1px 1px 5px rgba(0, 0, 0, 0.1);
+}

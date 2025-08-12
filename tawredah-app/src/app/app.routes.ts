@@ -16,9 +16,9 @@ export const routes: Routes = [
       import('./pages/home.page/home.page').then((m) => m.HomePage),
   },
   {
-    path:'profile',
-    loadComponent:()=>
-      import('./pages/profile.page/profile-page/profile-page').then((m)=>m.ProfilePage)
+    path: 'profile',
+    loadComponent: () =>
+      import('./pages/profile.page/profile-page/profile-page').then((m) => m.ProfilePage)
   },
   {
     path: 'cart',
@@ -46,6 +46,20 @@ export const routes: Routes = [
     path: 'wishlist',
     loadComponent: () =>
       import('./pages/wishlist.page/wishlist.page').then((m) => m.WishlistPage),
+  },
+  {
+    path: 'requested-products',
+    loadComponent: () =>
+      import('./pages/requested-product.page/requested-product.page').then(
+        (m) => m.RequestedProductsPage
+      ),
+  },
+    {
+    path: 'requested-products-form',
+    loadComponent: () =>
+      import('./pages/requested-product-form.page/requested-product-form.page').then(
+        (m) => m.RequestedProductFormPage
+      ),
   },
   // Auth layout group
   {
