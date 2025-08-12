@@ -68,11 +68,11 @@ export class NavbarGeneralComponent {
   }
 
   toggleTheme() {
-    this.isDarkMode = !this.isDarkMode;
-    const navbar = document.querySelector('.navbar');
-    if (navbar) {
-      navbar.classList.toggle('dark', this.isDarkMode);
-    }
+    // this.isDarkMode = !this.isDarkMode;
+    // const navbar = document.querySelector('.navbar');
+    // if (navbar) {
+    //   navbar.classList.toggle('dark', this.isDarkMode);
+    // }
 
     const element = document.querySelector('html');
     if (element) {

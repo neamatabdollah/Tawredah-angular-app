@@ -1,1 +1,58 @@
-<p>about-us.page works!</p>
+<app-navbar-general-component></app-navbar-general-component>
+
+<section class="about-us">
+  <!-- Hero -->
+  <div class="hero">
+    <div class="text">
+      <h1>About Tawredah</h1>
+      <p>
+        Tawredah is your trusted B2B wholesale platform, connecting businesses
+        with reliable suppliers. We simplify ordering, reduce costs, and ensure
+        timely deliveries.
+      </p>
+    </div>
+    <div class="image">
+      <img src="landing/herof.jpg" alt="About Tawredah" />
+    </div>
+  </div>
+
+  <!-- Mission -->
+  <div class="mission">
+    <h2>Our Mission</h2>
+    <p>
+      Our mission is to empower businesses by providing them with the best
+      prices, reliable delivery, and a seamless online ordering experience.
+    </p>
+  </div>
+
+  <!-- Why Choose Us -->
+  <div class="why-choose">
+    <h2>Why Choose Tawredah?</h2>
+    <ul>
+      <li><i class="pi pi-check-circle"></i> Competitive wholesale prices</li>
+      <li><i class="pi pi-check-circle"></i> Fast & reliable delivery</li>
+      <li><i class="pi pi-check-circle"></i> Easy-to-use ordering platform</li>
+      <li><i class="pi pi-check-circle"></i> Dedicated customer support</li>
+    </ul>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats">
+    <div class="stat" *ngFor="let s of stats">
+      <h3>{{ s.number }}</h3>
+      <p>{{ s.label }}</p>
+    </div>
+  </div>
+
+  <!-- Our Team -->
+  <div class="team">
+    <h2>Meet Our Team</h2>
+    <div class="team-list">
+      <div class="member" *ngFor="let m of team">
+        <div class="icon"><i class="{{ m.icon }}"></i></div>
+        <h4>{{ m.name }}</h4>
+        <p>{{ m.role }}</p>
+      </div>
+    </div>
+  </div>
+</section>

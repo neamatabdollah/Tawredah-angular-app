@@ -1,18 +1,9 @@
-$light-bg: rgb(243, 244, 246);
-$dark-bg: var(--background-content);
-$primary-color: var(--brand-primary-color);
-$primary-hover: rgba(26, 115, 232, 0.1);
-$dark-link-hover: rgba(5, 59, 125, 0.1);
-$dark-text: var(--primary-color);
-$light-text: #e4e4e4;
-$highlight-color: var(--brand-primary-color-hover);
-
 .navbar-general {
   display: flex;
   justify-content: space-between;
   align-items: center;
   padding: 0.1rem 5%;
-  background-color: $light-bg;
+  background-color: var(--background-primary);
   position: relative;
   z-index: 1000;
 
@@ -41,7 +32,7 @@ $highlight-color: var(--brand-primary-color-hover);
       gap: 0.3rem;
 
       .nav-link {
-        color: $dark-text;
+        color: var(--primary-color);
         text-decoration: none;
         font-weight: 500;
         padding: 1rem 1rem;
@@ -50,13 +41,13 @@ $highlight-color: var(--brand-primary-color-hover);
         transition: color 0.3s;
 
         &:hover {
-          color: $primary-color;
-          background-color: $primary-hover;
+          color: var(--brand-primary-color);
+          background-color: var(--primary-hover);
         }
 
         &:focus {
-          background-color: $primary-color;
-          color: $light-bg;
+          background-color: var(--brand-primary-color);
+          color: var(--background-primary);
         }
       }
     }
@@ -67,7 +58,7 @@ $highlight-color: var(--brand-primary-color-hover);
       gap: 0.2rem;
 
       .auth-link {
-        color: $primary-color;
+        color: var(--brand-primary-color);
         text-decoration: none;
         font-weight: 600;
         padding: 0.7rem 1rem;
@@ -75,7 +66,7 @@ $highlight-color: var(--brand-primary-color-hover);
         transition: background-color 0.3s;
 
         &:hover {
-          background-color: $primary-hover;
+          background-color: var(--primary-hover);
         }
       }
     }
@@ -85,7 +76,7 @@ $highlight-color: var(--brand-primary-color-hover);
       border: none;
       font-size: 1.2rem;
       cursor: pointer;
-      color: $dark-text;
+      color: var(--primary-color);
       // padding: 0.5rem;
       padding: 0;
       width: 2.5rem;
@@ -94,7 +85,7 @@ $highlight-color: var(--brand-primary-color-hover);
       transition: background-color 0.3s;
 
       &:hover {
-        background-color: $primary-hover;
+        background-color: var(--primary-hover);
       }
     }
 
@@ -104,7 +95,7 @@ $highlight-color: var(--brand-primary-color-hover);
       border: none;
       font-size: 1.2rem;
       cursor: pointer;
-      color: $dark-text;
+      color: var(--primary-color);
     }
   }
 
@@ -113,7 +104,7 @@ $highlight-color: var(--brand-primary-color-hover);
     top: 100%;
     left: 75%;
     right: 0;
-    background-color: $light-bg;
+    background-color: var(--background-primary);
     padding: 0.5rem;
     display: flex;
     flex-direction: column;
@@ -122,14 +113,14 @@ $highlight-color: var(--brand-primary-color-hover);
     z-index: 999;
 
     .dropdown-link {
-      color: $dark-text;
+      color: var(--primary-color);
       text-decoration: none;
       padding: 0.75rem 1rem;
       border-radius: 4px;
       transition: background-color 0.3s;
 
       &:hover {
-        background-color: $primary-hover;
+        background-color: var(--primary-hover);
         // padding: 0.75rem 0.8rem;
       }
     }
@@ -153,7 +144,7 @@ $highlight-color: var(--brand-primary-color-hover);
       top: 230%;
       left: 5%;
       // right: 0;
-      background: $light-bg;
+      background-color: var(--background-primary);
       padding: 1rem;
       border-radius: 0 0 0.5rem 0.5rem;
       box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
@@ -171,72 +162,11 @@ $highlight-color: var(--brand-primary-color-hover);
         align-items: center;
         gap: 0.5rem;
         text-decoration: none;
-        color: $dark-text;
+        color: var(--primary-color);
         transition: background-color 0.3s;
 
         &:hover {
-          background-color: $primary-hover;
-        }
-      }
-    }
-  }
-
-  &.dark {
-    background-color: $dark-bg;
-
-    .nav-right {
-      .desktop-links {
-        .nav-link {
-          color: $light-text;
-
-          &:hover {
-            color: $highlight-color;
-            background-color: $light-text;
-          }
-        }
-      }
-
-      .auth-links,
-      .tablet-auth {
-        .auth-link {
-          // color: $highlight-color;
-          // color: $primary-color;
-
-          &:hover {
-            background-color: $dark-link-hover;
-            color: $light-bg;
-          }
-        }
-      }
-
-      .theme-btn {
-        color: $light-text;
-
-        &:hover {
-          color: $highlight-color;
-          background-color: $light-text;
-        }
-      }
-
-      .menu-btn {
-        color: $light-text;
-      }
-    }
-
-    .dropdown-menu {
-      background-color: $dark-bg;
-
-      .dropdown-link {
-        color: $light-text;
-      }
-    }
-
-    .user-menu,
-    .tablet-user-menu {
-      .dropdown-menu-user {
-        background-color: $dark-bg;
-        a {
-          color: $light-text;
+          background-color: var(--primary-hover);
         }
       }
     }
@@ -281,7 +211,7 @@ $highlight-color: var(--brand-primary-color-hover);
       .tablet-auth {
         display: flex;
         .auth-link {
-          color: $dark-text;
+          color: var(--primary-color);
           font-weight: 500;
         }
       }
@@ -303,12 +233,12 @@ $highlight-color: var(--brand-primary-color-hover);
       display: none;
     }
     .theme-btn-item {
-      color: $dark-text;
+      color: var(--primary-color);
       text-decoration: none;
       padding: 0.75rem 1rem !important;
       border: none;
       border-radius: 4px;
-      background-color: $light-bg;
+      background-color: var(--background-primary);
       text-align: left;
       transition: background-color 0.3s;
       cursor: pointer;
@@ -319,50 +249,12 @@ $highlight-color: var(--brand-primary-color-hover);
         text-align: left;
       }
       &:hover {
-        background-color: $dark-link-hover;
-      }
-    }
-
-    &.dark {
-      .theme-btn-item {
-        color: $light-text;
-        background-color: $dark-bg;
-        transition: background-color 0.3s !important;
-
-        &:hover {
-          color: $light-bg;
-          background-color: $primary-hover;
-        }
+        background-color: var(--primary-hover);
       }
     }
   }
 
   @media (max-width: 412px) {
-    // .user-menu,
-    // .tablet-user-menu {
-    //   gap: 0.3rem;
-
-    //   .user-name {
-    //     font-size: 0.8rem;
-    //   }
-
-    //   .dropdown-menu-user {
-    //     top: 180%;
-    //     right: 0;
-    //     padding: 0.3rem;
-    //     min-width: 120px;
-
-    //     a {
-    //       padding: 0.4rem 0.6rem;
-    //       font-size: 0.75rem;
-
-    //       i {
-    //         font-size: 0.8rem;
-    //       }
-    //     }
-    //   }
-    // }
-
     .logo-crop {
       width: 92px;
       height: 32px;
@@ -399,12 +291,10 @@ $highlight-color: var(--brand-primary-color-hover);
     }
 
     .dropdown-menu-user {
-      // background: $light-bg !important;
-
       a {
         padding: 0.4rem 0.5rem !important;
         font-size: 0.5rem;
-        color: $dark-text;
+        color: var(--primary-color);
 
         i {
           font-size: 0.5rem;
@@ -422,7 +312,7 @@ $highlight-color: var(--brand-primary-color-hover);
       }
 
       &:hover {
-        background-color: $primary-hover;
+        background-color: var(--primary-hover);
       }
     }
   }
