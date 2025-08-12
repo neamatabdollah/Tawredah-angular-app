@@ -8,44 +8,47 @@
   </div>
 
   <!-- Wishlist Items -->
+  @if (wishlistItems.length > 0) {
   <div class="wishlist-items">
-    @if (wishlistItems.length > 0) {
-      @for (item of wishlistItems; track item.id) {
-        <div class="wishlist-item" data-aos="fade-up" [attr.data-aos-delay]="$index * 100">
-          <div class="item-image">
-            <img [src]="item.image" [alt]="item.name" />
-          </div>
-          <div class="item-details">
-            <h3>{{ item.name }}</h3>
-            <p class="price">{{ item.price | currency:'EGP' }}</p>
-            <div class="actions">
-              <button
-                pButton
-                type="button"
-                label="Add to Cart"
-                icon="pi pi-shopping-cart"
-                class="add-btn"
-                (click)="addToCart(item)"
-              ></button>
-              <button
-                pButton
-                type="button"
-                label="Remove"
-                icon="pi pi-trash"
-                class=" remove-btn"
-                (click)="removeFromWishlist(item.id)"
-              ></button>
-            </div>
-          </div>
-        </div>
-      }
-    } @else {
-      <div class="empty-wishlist" data-aos="fade-up" data-aos-delay="200">
-        <i class="pi pi-heart"></i>
-        <p>Your wishlist is empty. Start adding products you like!</p>
+    @for (item of wishlistItems; track item.id) {
+    <div
+      class="wishlist-item"
+      data-aos="fade-up"
+      [attr.data-aos-delay]="$index * 100"
+    >
+      <div class="item-image">
+        <img [src]="item.image" [alt]="item.name" />
       </div>
+      <div class="item-details">
+        <h3>{{ item.name }}</h3>
+        <p class="price">{{ item.price | currency : "EGP" }}</p>
+        <div class="actions">
+          <button
+            pButton
+            type="button"
+            label="Add to Cart"
+            icon="pi pi-shopping-cart"
+            class="add-btn"
+            (click)="addToCart(item)"
+          ></button>
+          <button
+            pButton
+            type="button"
+            label="Remove"
+            icon="pi pi-trash"
+            class="remove-btn"
+            (click)="removeFromWishlist(item.id)"
+          ></button>
+        </div>
+      </div>
+    </div>
+
     }
   </div>
+  } @else {
+  <div class="empty-wishlist" data-aos="fade-up" data-aos-delay="200">
+    <i class="pi pi-heart"></i>
+    <p>Your wishlist is empty. Start adding products you like!</p>
+  </div>
+  }
 </section>
-
-
