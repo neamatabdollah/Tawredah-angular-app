@@ -25,6 +25,7 @@
     display: flex;
     flex-wrap: wrap;
     gap: 1rem;
+    margin: auto;
 
     .wishlist-item {
       display: flex;
@@ -101,16 +102,17 @@
         }
       }
     }
+  }
 
-    .empty-wishlist {
-      text-align: center;
-      color: var(--secondary-color);
+  .empty-wishlist {
+    text-align: center;
+    color: var(--secondary-color);
 
-      i {
-        font-size: 3rem;
-        color: var(--secondary-color);
-        margin-bottom: 1rem;
-      }
+    i {
+      font-size: 3rem;
+      color: var(--brand-primary-color);
+      margin-bottom: 1rem;
+      margin-top: 1rem;
     }
   }
 }
@@ -165,12 +167,11 @@
           }
         }
       }
-
-      .empty-wishlist {
-        i {
-          font-size: 2rem;
-        }
-      }
+    }
+  }
+  .empty-wishlist {
+    i {
+      font-size: 2rem;
     }
   }
 }
@@ -193,12 +194,11 @@
     .wishlist-item {
       padding: 1rem !important;
       width: 90% !important;
-
-      .empty-wishlist {
-        i {
-          font-size: 1.5rem;
-        }
-      }
+    }
+  }
+  .empty-wishlist {
+    i {
+      font-size: 1.5rem !important;
     }
   }
 }

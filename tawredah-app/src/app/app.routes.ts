@@ -18,7 +18,9 @@ export const routes: Routes = [
   {
     path: 'profile',
     loadComponent: () =>
-      import('./pages/profile.page/profile-page/profile-page').then((m) => m.ProfilePage)
+      import('./pages/profile.page/profile-page/profile-page').then(
+        (m) => m.ProfilePage
+      ),
   },
   {
     path: 'cart',
@@ -46,6 +48,11 @@ export const routes: Routes = [
     path: 'wishlist',
     loadComponent: () =>
       import('./pages/wishlist.page/wishlist.page').then((m) => m.WishlistPage),
+  },
+  {
+    path: 'checkout',
+    loadComponent: () =>
+      import('./pages/checkout.page/checkout.page').then((m) => m.CheckoutPage),
   },
   {
     path: 'requested-products',
@@ -83,6 +90,8 @@ export const routes: Routes = [
   {
     path: '**',
     loadComponent: () =>
-      import('./pages/not-found.page/not-found.page').then((m) => m.NotFoundPage),
+      import('./pages/not-found.page/not-found.page').then(
+        (m) => m.NotFoundPage
+      ),
   },
 ];

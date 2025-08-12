@@ -1,1 +1,135 @@
-<p>cart.page works!</p>
+<app-navbar-general-component></app-navbar-general-component>
+
+<section class="cart">
+  <!-- Page Title -->
+  <div class="cart-header" data-aos="fade-down" data-aos-duration="800">
+    <h1>My Cart</h1>
+    <p>Review your selected products and proceed to checkout.</p>
+  </div>
+
+  <!-- Cart Items -->
+  <div class="cart-data">
+    <div class="cart-items">
+      @for (item of cartItems; track item.id) {
+      <div
+        class="cart-item"
+        data-aos="fade-up"
+        [attr.data-aos-delay]="$index * 100"
+      >
+        <div class="item-image">
+          <img [src]="item.image" [alt]="item.name" />
+        </div>
+        <div class="item-details">
+          <h3>{{ item.name }}</h3>
+          <p class="price">
+            {{ item.price * item.quantity | currency : "EGP" }}
+          </p>
+          <div class="quantity">
+            <button class="q-btn" (click)="decreaseQuantity(item)">-</button>
+            <span>{{ item.quantity }}</span>
+            <button class="q-btn" (click)="increaseQuantity(item)">+</button>
+            <div class="actions">
+              <button
+                pButton
+                type="button"
+                label="Remove"
+                icon="pi pi-trash"
+                class="p-button-danger remove-btn"
+                (click)="removeFromCart(item.id)"
+              ></button>
+            </div>
+          </div>
+        </div>
+      </div>
+      }
+    </div>
+    <!-- Cart Summary -->
+    <div class="cart-summary-shipping" data-aos="fade-up" data-aos-delay="300">
+      <!-- Cart Shipping Options -->
+      <div class="shipping-box" data-aos="fade-up" data-aos-delay="200">
+        <h3>Choose Shipping</h3>
+
+        <div class="shipping-option">
+          <label>
+            <input type="radio" name="shipping" value="ShipFast" />
+            <div class="option-details">
+              <div class="option-main">
+                <span class="company">ShipFast Couriers</span>
+                <span class="price">$60.00</span>
+              </div>
+              <div class="option-sub">
+                <span class="stars">⭐⭐⭐⭐☆ 4.0</span>
+                <div class="days-badge">
+                  <span class="time">1–2 days</span>
+                  <span class="badge fastest">Fastest</span>
+                </div>
+              </div>
+            </div>
+          </label>
+        </div>
+
+        <div class="shipping-option">
+          <label>
+            <input type="radio" name="shipping" value="EcoShip" checked />
+            <div class="option-details">
+              <div class="option-main">
+                <span class="company">EcoShip Logistics</span>
+                <span class="price">$50.00</span>
+              </div>
+              <div class="option-sub">
+                <span class="stars">⭐⭐⭐⭐⭐ 4.5</span>
+                <div class="days-badge">
+                  <span class="time">3–5 days</span>
+                  <span class="badge cheapest">Cheapest</span>
+                </div>
+              </div>
+            </div>
+          </label>
+        </div>
+
+        <div class="shipping-option">
+          <label>
+            <input type="radio" name="shipping" value="SwiftPost" />
+            <div class="option-details">
+              <div class="option-main">
+                <span class="company">SwiftPost</span>
+                <span class="price">$55.00</span>
+              </div>
+              <div class="option-sub">
+                <span class="stars">⭐⭐⭐☆☆ 3.0</span>
+                <div class="days-badge">
+                  <span class="time">2–4 days</span>
+                </div>
+              </div>
+            </div>
+          </label>
+        </div>
+      </div>
+      <!-- Cart Summary -->
+      <div class="cart-summary" data-aos="fade-up" data-aos-delay="300">
+        <h2>Order Summary</h2>
+        <div class="summary-item">
+          <span>Subtotal</span>
+          <span>{{ getSubtotal() | currency : "EGP" }}</span>
+        </div>
+        <div class="summary-item">
+          <span>Shipping</span>
+          <span>{{ shippingCost | currency : "EGP" }}</span>
+        </div>
+        <div class="summary-item total">
+          <span>Total</span>
+          <span>{{ getTotal() | currency : "EGP" }}</span>
+        </div>
+        <button
+          pButton
+          type="button"
+          label="Checkout"
+          icon="pi pi-credit-card"
+          class="checkout-btn"
+          [routerLink]="['/checkout']"
+          routerLinkActive="router-link-active"
+        ></button>
+      </div>
+    </div>
+  </div>
+</section>
