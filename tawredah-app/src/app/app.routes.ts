@@ -53,6 +53,13 @@ export const routes: Routes = [
         (m) => m.RequestedProductsPage
       ),
   },
+    {
+    path: 'requested-products-form',
+    loadComponent: () =>
+      import('./pages/requested-product-form.page/requested-product-form.page').then(
+        (m) => m.RequestedProductFormPage
+      ),
+  },
   // Auth layout group
   {
     path: '',

@@ -11,6 +11,7 @@ import { getAuth, provideAuth } from '@angular/fire/auth';
 import { getFirestore, provideFirestore } from '@angular/fire/firestore';
 import { providePrimeNG } from 'primeng/config';
 import { definePreset } from '@primeuix/themes';
+import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
 // import { provideTranslateService, provideTranslateLoader } from "@ngx-translate/core";
 // import { provideTranslateHttpLoader } from "@ngx-translate/http-loader";
 import { provideHttpClient } from '@angular/common/http';
@@ -23,6 +24,7 @@ export const appConfig: ApplicationConfig = {
     provideBrowserGlobalErrorListeners(),
     provideZoneChangeDetection({ eventCoalescing: true }),
     provideHttpClient(),
+    provideAnimationsAsync(),
     // provideTranslateService({
     //   loader: provideTranslateHttpLoader({
     //     prefix: '/assets/i18n/',
