@@ -3,7 +3,7 @@
 <section class="contact-us">
   <!-- Hero -->
   <div class="hero">
-    <div class="text" data-aos="fade-right" data-aos-duration="1000">
+    <div class="text">
       <h1>Contact Us</h1>
       <p>
         Have questions or need assistance? Our team is here to help you with
@@ -17,17 +17,17 @@
 
   <!-- Contact Info -->
   <div class="contact-info">
-    <div class="info-item" data-aos="zoom-in" data-aos-delay="100">
+    <div class="info-item">
       <i class="pi pi-envelope"></i>
       <h3>Email Us</h3>
       <p>tawredah@gmail.com</p>
     </div>
-    <div class="info-item" data-aos="zoom-in" data-aos-delay="200">
+    <div class="info-item">
       <i class="pi pi-phone"></i>
       <h3>Call Us</h3>
       <p>+20 100 000 0000</p>
     </div>
-    <div class="info-item" data-aos="zoom-in" data-aos-delay="300">
+    <div class="info-item">
       <i class="pi pi-map-marker"></i>
       <h3>Visit Us</h3>
       <p>Smouha, Alexandria, Egypt</p>
@@ -35,10 +35,10 @@
   </div>
 
   <!-- Contact Form -->
-  <div class="contact-form-section" data-aos="fade-up" data-aos-delay="200">
+  <div class="contact-form-section">
     <h2>Send Us a Message</h2>
     <form (ngSubmit)="submitForm()" #contactForm="ngForm">
-      <div class="form-group" data-aos="fade-up" data-aos-delay="300">
+      <div class="form-group">
         <input
           type="text"
           name="name"
@@ -47,7 +47,7 @@
           [(ngModel)]="formData.name"
         />
       </div>
-      <div class="form-group" data-aos="fade-up" data-aos-delay="400">
+      <div class="form-group">
         <input
           type="email"
           name="email"
@@ -56,7 +56,7 @@
           [(ngModel)]="formData.email"
         />
       </div>
-      <div class="form-group" data-aos="fade-up" data-aos-delay="500">
+      <div class="form-group">
         <textarea
           name="message"
           placeholder="Your Message"

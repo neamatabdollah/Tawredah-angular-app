@@ -21,16 +21,18 @@
   }
 
   .wishlist-items {
-    margin-top: 5rem;
+    // margin-top: 5rem;
     display: flex;
     flex-wrap: wrap;
-    gap: 1rem;
+    width: 80%;
     margin: auto;
+    gap: 1rem;
+    justify-content: space-between;
 
     .wishlist-item {
       display: flex;
-      width: 35%;
-      margin: auto;
+      // width: 35%;
+      // margin: auto;
       gap: 1.5rem;
       padding: 1.5rem;
       border-radius: 1rem;

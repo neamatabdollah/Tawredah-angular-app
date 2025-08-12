@@ -1,7 +1,7 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { AuthService } from './core/services/auth';
-import { ProductsService } from './core/services/products';
+import { AuthService } from './core/services/auth.service';
+import { ProductsService } from './core/services/products.service';
 import AOS from 'aos';
 
 @Component({

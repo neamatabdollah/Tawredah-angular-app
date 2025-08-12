@@ -2,7 +2,7 @@
 
 <section class="cart">
   <!-- Page Title -->
-  <div class="cart-header" data-aos="fade-down" data-aos-duration="800">
+  <div class="cart-header">
     <h1>My Cart</h1>
     <p>Review your selected products and proceed to checkout.</p>
   </div>
@@ -13,8 +13,6 @@
       @for (item of cartItems; track item.id) {
       <div
         class="cart-item"
-        data-aos="fade-up"
-        [attr.data-aos-delay]="$index * 100"
       >
         <div class="item-image">
           <img [src]="item.image" [alt]="item.name" />
@@ -44,9 +42,9 @@
       }
     </div>
     <!-- Cart Summary -->
-    <div class="cart-summary-shipping" data-aos="fade-up" data-aos-delay="300">
+    <div class="cart-summary-shipping">
       <!-- Cart Shipping Options -->
-      <div class="shipping-box" data-aos="fade-up" data-aos-delay="200">
+      <div class="shipping-box">
         <h3>Choose Shipping</h3>
 
         <div class="shipping-option">
@@ -106,7 +104,7 @@
         </div>
       </div>
       <!-- Cart Summary -->
-      <div class="cart-summary" data-aos="fade-up" data-aos-delay="300">
+      <div class="cart-summary">
         <h2>Order Summary</h2>
         <div class="summary-item">
           <span>Subtotal</span>
