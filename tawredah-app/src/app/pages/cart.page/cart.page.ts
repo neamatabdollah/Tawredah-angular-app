@@ -44,8 +44,37 @@ export class CartPage {
     },
   ];
 
-  shipping = 150;
+  // shipping = 150;
 
+  // Shipping options data
+  shippingOptions = [
+    {
+      id: 'ShipFast',
+      name: 'ShipFast Couriers',
+      price: 60,
+      rating: 4.0,
+      time: '1–2 days',
+      badge: 'Fastest',
+    },
+    {
+      id: 'EcoShip',
+      name: 'EcoShip Logistics',
+      price: 50,
+      rating: 4.5,
+      time: '3–5 days',
+      badge: 'Cheapest',
+    },
+    {
+      id: 'SwiftPost',
+      name: 'SwiftPost',
+      price: 55,
+      rating: 3.0,
+      time: '2–4 days',
+      badge: '',
+    },
+  ];
+
+  selectedShipping = this.shippingOptions[1];
   ngOnInit(): void {}
 
   increaseQuantity(item: any): void {
@@ -63,7 +92,7 @@ export class CartPage {
   }
 
   get shippingCost(): number {
-    return this.cartItems.length > 0 ? 150 : 0;
+    return this.cartItems.length > 0 ? this.selectedShipping.price : 0;
   }
 
   getSubtotal(): number {
@@ -75,8 +104,12 @@ export class CartPage {
 
   getTotal(): number {
     // If cart is empty, shipping is 0
-    const subtotal = this.getSubtotal();
-    const shippingCost = subtotal > 0 ? this.shipping : 0;
-    return subtotal + shippingCost;
+    // const subtotal = this.getSubtotal();
+    // const shippingCost = subtotal > 0 ? this.shipping : 0;
+    // return subtotal + shippingCost;
+    return this.getSubtotal() + this.shippingCost;
+  }
+  onShippingChange(option: any) {
+    this.selectedShipping = option;
   }
 }
