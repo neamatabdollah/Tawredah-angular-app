@@ -2,7 +2,7 @@
 
 <section class="wishlist">
   <!-- Page Title -->
-  <div class="wishlist-header">
+  <div class="wishlist-header" data-aos="fade-down" data-aos-duration="800">
     <h1>My Wishlist</h1>
     <p>Keep track of products you love and order them when ready.</p>
   </div>
@@ -13,6 +13,8 @@
     @for (item of wishlistItems; track item.id) {
     <div
       class="wishlist-item"
+      data-aos="fade-up"
+      [attr.data-aos-delay]="$index * 100"
     >
       <div class="item-image">
         <img [src]="item.image" [alt]="item.name" />
