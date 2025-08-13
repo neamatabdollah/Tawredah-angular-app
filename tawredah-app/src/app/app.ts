@@ -1,8 +1,8 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import AOS from 'aos';
 import { AuthService } from './core/services/auth.service';
 import { ProductsService } from './core/services/products.service';
-import AOS from 'aos';
 
 @Component({
   standalone: true,
