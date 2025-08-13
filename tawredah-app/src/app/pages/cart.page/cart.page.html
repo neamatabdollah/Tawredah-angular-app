@@ -10,8 +10,8 @@
   <!-- Cart Items -->
   <div class="cart-data">
     <div class="cart-items">
-      @for (item of cartItems; track item.id) {
-      <div class="cart-item">
+      @for (item of cartItems; track item.id; let i = $index) {
+      <div class="cart-item" [attr.id]="'cart-item-' + item.id">
         <div class="item-image">
           <img [src]="item.image" [alt]="item.name" />
         </div>
@@ -28,7 +28,7 @@
               <button
                 pButton
                 type="button"
-                label="Remove"
+                label=""
                 icon="pi pi-trash"
                 class="p-button-danger remove-btn"
                 (click)="removeFromCart(item.id)"

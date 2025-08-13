@@ -88,7 +88,14 @@ export class CartPage {
   }
 
   removeFromCart(itemId: number): void {
-    this.cartItems = this.cartItems.filter((item) => item.id !== itemId);
+    // this.cartItems = this.cartItems.filter((item) => item.id !== itemId);
+    const element = document.getElementById(`cart-item-${itemId}`);
+    if (element) {
+      element.classList.add('removing'); // add fade-out class
+      setTimeout(() => {
+        this.cartItems = this.cartItems.filter((item) => item.id !== itemId);
+      }, 300);
+    }
   }
 
   get shippingCost(): number {
