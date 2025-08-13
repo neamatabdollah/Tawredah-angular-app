@@ -40,20 +40,45 @@ export class WishlistPage {
       image:
         'https://i.pinimg.com/736x/5c/06/a6/5c06a60d96cb578b270fb0b1a9ca37f5.jpg',
     },
+    {
+      id: 4,
+      name: 'Flower Candle Cup',
+      price: 200,
+      image:
+        'https://i.pinimg.com/736x/5c/06/a6/5c06a60d96cb578b270fb0b1a9ca37f5.jpg',
+    },
+    {
+      id: 5,
+      name: 'Flower Candle Cup',
+      price: 200,
+      image:
+        'https://i.pinimg.com/736x/5c/06/a6/5c06a60d96cb578b270fb0b1a9ca37f5.jpg',
+    },
   ];
 
   ngOnInit(): void {}
 
-  addToCart(item: any): void {
-    // Add to cart logic
-    console.log('Adding to cart:', item);
-    // Call CartService here
-  }
+  // addToCart(item: any): void {
+  //   // Add to cart logic
+  //   console.log('Adding to cart:', item);
+  //   // Call CartService here
+  // }
 
   removeFromWishlist(itemId: number): void {
-    this.wishlistItems = this.wishlistItems.filter(
-      (item) => item.id !== itemId
-    );
+    // this.wishlistItems = this.wishlistItems.filter(
+    //   (item) => item.id !== itemId
+    // );
+
+    const element = document.getElementById(`wishlist-item-${itemId}`);
+    if (element) {
+      element.classList.add('removing'); // add fade-out class
+      setTimeout(() => {
+        this.wishlistItems = this.wishlistItems.filter(
+          (item) => item.id !== itemId
+        );
+      }, 300); // wait for animation to finish before removing
+    }
+
     // localStorage.setItem('wishlist', JSON.stringify(this.wishlistItems));
 
     // If no items left, reset the initialized flag

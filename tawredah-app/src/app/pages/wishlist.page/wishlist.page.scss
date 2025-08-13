@@ -31,7 +31,7 @@
 
     .wishlist-item {
       display: flex;
-      // width: 35%;
+      width: 45%;
       // margin: auto;
       gap: 1.5rem;
       padding: 1.5rem;
@@ -39,10 +39,15 @@
       background: var(--background-content);
       box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
       align-items: center;
-      transition: transform 0.3s ease;
+      // transition: transform 0.3s ease;
+      transition: opacity 0.3s ease, transform 0.3s ease;
 
       &:hover {
         transform: translateY(-4px);
+      }
+      &.removing {
+        opacity: 0;
+        transform: translateY(-100px);
       }
 
       .item-image {

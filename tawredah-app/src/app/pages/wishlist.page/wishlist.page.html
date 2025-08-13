@@ -2,19 +2,26 @@
 
 <section class="wishlist">
   <!-- Page Title -->
-  <div class="wishlist-header" data-aos="fade-down" data-aos-duration="800">
+  <div class="wishlist-header">
     <h1>My Wishlist</h1>
     <p>Keep track of products you love and order them when ready.</p>
   </div>
 
   <!-- Wishlist Items -->
   @if (wishlistItems.length > 0) {
-  <div class="wishlist-items">
-    @for (item of wishlistItems; track item.id) {
+  <div
+    class="wishlist-items"
+    data-aos="fade-up"
+    data-aos-duration="1000"
+    data-aos-easing="ease-in-out"
+  >
+    @for (item of wishlistItems; track item. id; let i = $index) {
     <div
       class="wishlist-item"
+      [attr.id]="'wishlist-item-' + item.id"
       data-aos="fade-up"
-      [attr.data-aos-delay]="$index * 100"
+      data-aos-duration="1000"
+      data-aos-easing="ease-in-out"
     >
       <div class="item-image">
         <img [src]="item.image" [alt]="item.name" />
@@ -26,10 +33,10 @@
           <button
             pButton
             type="button"
-            label="Add to Cart"
-            icon="pi pi-shopping-cart"
+            label="View Details"
+            icon="pi pi-info-circle"
             class="add-btn"
-            (click)="addToCart(item)"
+            routerLink="/productDetails"
           ></button>
           <button
             pButton
