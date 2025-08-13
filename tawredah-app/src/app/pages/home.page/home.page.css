@@ -6,6 +6,9 @@
     background-image: url(/home/Rectangle\ 86.png);
     background-size: cover;
 }
+.requset-product h2{
+color:black;
+}
 
 @media (max-width:768px) {
     .Deals-caption{

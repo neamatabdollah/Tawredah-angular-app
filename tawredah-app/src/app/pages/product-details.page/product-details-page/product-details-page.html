@@ -10,7 +10,7 @@
                 <img [src]="item.thumbnailImageSrc" class="thumb-image px-3" />
             </ng-template>
         </p-galleria>
-        <div class="mt-5" >
+        <div class="mt-5">
             <h3>Manufacturer Information</h3>
             <div class="flex gap-5 align-items-center mt-3">
                 <div class="Manufacturer-img">
@@ -46,34 +46,62 @@
             <p-tag value="Trending"></p-tag>
             <p-tag value="Best Seller" severity="success"></p-tag>
         </div>
+        <div class="flex flex-column">
+            <p-select [options]="quantityOptions" [(ngModel)]="selectedQuantity" optionLabel="quantity" [filter]="true"
+                filterPlaceholder="Type in your quantity" class="quantity-dropdown">
+                <ng-template pTemplate="item" let-option>
+                    <div class="price-row">
+                        <div class="left-info">
+                            <span class="quantity">{{ option.quantity }}</span>
+                            <p-divider layout="vertical" type="solid"></p-divider>
+                            <span class="unit-price">{{ option.unitPrice | currency:'EUR':'symbol':'1.2-2'
+                                }}/piece</span>
+                        </div>
+                        <span class="total-price">{{ option.totalPrice | currency:'EUR':'symbol':'1.2-2' }}</span>
+                    </div>
+                </ng-template>
 
-        <div class="price-row flex align-items-center justify-content-between bg-white p-3 ">
-            <div class="flex align-items-center ">
-                <span>30 </span>
-                <p-divider layout="vertical" type="solid"></p-divider>
-                <span> 11.00$ / piece</span>
-            </div>
+                <ng-template pTemplate="selectedItem" let-option>
+                    <div class="price-row ">
+                        <div class="left-info">
+                            <span class="quantity">{{ option.quantity }}</span>
+                            <p-divider layout="vertical" type="solid"></p-divider>
+                            <span class="unit-price">{{ option.unitPrice | currency:'EUR':'symbol':'1.2-2'
+                                }}/piece</span>
+                        </div>
+                        <span class="total-price">{{ option.totalPrice | currency:'EUR':'symbol':'1.2-2' }}</span>
+                    </div>
+                </ng-template>
+            </p-select>
 
-            <span class="total-price">330.00$</span>
+            <small class="pt-2">Shipping and delivery not included.</small>
         </div>
 
-        <small>Shipping and delivery not included.</small>
 
         <div class="grid dropdowns mt-3">
             <div class="col-12 md:col-4">
-                <select class="custom-select" [(ngModel)]="selectedColor">
-                    <option *ngFor="let c of colors" [value]="c.value">{{ c.label }}</option>
-                </select>
+                <label>Color</label>
+                <p-select class="custom-select p-0" [(ngModel)]="selectedColor" [options]="colors">
+                    @for (c of colors; track $index) {
+                    <option>{{ c.label }}</option>
+                    }
+                </p-select>
             </div>
             <div class="col-12 md:col-4">
-                <select class="custom-select" [(ngModel)]="selectedSize">
-                    <option *ngFor="let s of sizes" [value]="s.value">{{ s.label }}</option>
-                </select>
+                <label>Size</label>
+                <p-select class="custom-select p-0" [(ngModel)]="selectedSize" [options]="sizes">
+                    @for (s of sizes; track $index) {
+                    <option>{{ s.label }}</option>
+                    }
+                </p-select>
             </div>
             <div class="col-12 md:col-4">
-                <select class="custom-select" [(ngModel)]="selectedExtra">
-                    <option *ngFor="let e of extras" [value]="e.value">{{ e.label }}</option>
-                </select>
+                <label>Extras</label>
+                <p-select class="custom-select p-0" [(ngModel)]="selectedExtra" [options]="extras">
+                    @for (e of extras; track $index) {
+                    <option>{{ e.label }}</option>
+                    }
+                </p-select>
             </div>
         </div>
 
@@ -118,8 +146,67 @@
             </div>
         </div>
     </div>
-
-    <div class="reviews">
+    <div class="extra pt-3 w-full">
+        <h3>Extra Information</h3>
+        <ul class="px-5">
+            <li>Extra Information on product 1 Extra Information on product 1Extra Information on product 1 Extra Information on product 1 Extra Information on product 1</li>
+            <li>Extra Information on product 2 Extra Information on product 1 Extra Information on product 1 Extra Information on product 1</li>
+            <li>Extra Information on product 2 Extra Information on product 1 Extra Information on product 1 Extra Information on product 1</li>
+        </ul>
     </div>
+
+
+<section class="reviews-section pt-5">
+  <h3 class="pb-3">Reviews</h3>
+
+  @for (review of displayedReviews; track $index) {
+<div class="review-card px-5 ">
+    <div class="avatar">
+        <img [src]="review.img" alt="">
+    </div>
+    <div class="review-content">
+      <div class="review-header">
+        <strong>{{ review.name }}</strong>
+        <span class="rating">
+          ⭐ {{ review.rating }} <span>{{ review.totalReviews }}</span>
+        </span>
+      </div>
+      <p>{{ review.comment }}</p>
+    </div>
+  </div>
+  }
+  
+
+  @if (reviews.length > 2) {
+  <div class="see-more-container">
+    <button 
+      pButton 
+      type="button" 
+      class="p-button-link" 
+      (click)="toggleShowAll()">
+      {{ showAll ? 'See less' : 'See more' }}
+      <span [ngClass]="{ 'pi pi-angle-up': showAll, 'pi pi-chevron-down': !showAll }"></span>
+    </button>
+  </div>
+}
+</section>
+</div>
+
+
+<div class="container">
+    <div class="similar-product pt-5" >
+            <div class="flex justify-content-between align-items-center">
+                <h2>Similar products</h2>
+            </div>
+            <div class=" ">
+                <div class="requested-card-container">
+                    <p-carousel [value]="images" [numVisible]="4" [numScroll]="1" [circular]="true" [responsiveOptions]="responsiveOptions">
+                        <ng-template pTemplate="item">
+                            <app-product-card />
+                        </ng-template>
+                    </p-carousel>
+                </div>
+            </div>
+        </div>
 </div>
 <app-footer-component />

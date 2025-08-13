@@ -1,7 +1,6 @@
 import { Component } from '@angular/core';
 import { CarouselModule } from 'primeng/carousel';
 import { GalleriaModule } from 'primeng/galleria';
-import { NavbarLandingComponent } from "../../shared/components/navbar-landing-component/navbar-landing-component";
 import { ProductCardComponent } from "../../shared/components/product-card/product-card.component";
 import { FooterComponent } from "../../shared/components/footer-component/footer-component";
 import { BaseIcon } from "primeng/icons/baseicon";
@@ -22,4 +21,27 @@ export class HomePage {
     { itemImageSrc: 'landing/hero.jpg', alt: 'Third Image' },
     { itemImageSrc: 'landing/hero.jpg', alt: 'Third Image' }
   ];
+
+
+responsiveOptions: any[] = [];
+
+ngOnInit() {
+  this.responsiveOptions = [
+    {
+      breakpoint: '1199px',
+      numVisible: 3,
+      numScroll: 1
+    },
+    {
+      breakpoint: '991px', 
+      numVisible: 2,
+      numScroll: 1
+    },
+    {
+      breakpoint: '767px', 
+      numVisible: 1,
+      numScroll: 1
+    }
+  ];
+}
 }
