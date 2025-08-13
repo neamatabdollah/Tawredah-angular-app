@@ -120,11 +120,11 @@
               font-weight: 600;
               border-radius: 10px;
               cursor: pointer;
-              color: white;
+              color: var(--background-error);
               transition: background-color 0.3s ease;
-              background-color: var(--background-error);
+              background-color: white;
               &:hover {
-                background-color: #aa1d1d;
+                color: #aa1d1d;
               }
             }
           }
@@ -319,7 +319,7 @@
               font-size: 0.95rem;
             }
             .actions {
-              margin-left: 20px;
+              margin-left: 45px;
             }
           }
         }
