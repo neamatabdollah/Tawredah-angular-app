@@ -1,0 +1,125 @@
+<app-navbar-general-component />
+<div class=" grid product-details-container  pt-5 m-0 ">
+    <div class="col-12 md:col-6">
+        <p-galleria [value]="images" [showThumbnails]="true" [thumbnailsPosition]="'bottom'"
+            [containerStyle]="{ 'max-width': '100%' }" [numVisible]="4">
+            <ng-template pTemplate="item" let-item>
+                <img [src]="item.itemImageSrc" class="main-image" />
+            </ng-template>
+            <ng-template pTemplate="thumbnail" let-item>
+                <img [src]="item.thumbnailImageSrc" class="thumb-image px-3" />
+            </ng-template>
+        </p-galleria>
+        <div class="mt-5" >
+            <h3>Manufacturer Information</h3>
+            <div class="flex gap-5 align-items-center mt-3">
+                <div class="Manufacturer-img">
+                    <img src="/favicon_io-icon/android-chrome-512x512.png" alt="">
+                </div>
+                <div>
+                    <h4>Borg el Arab Factory</h4>
+                    <p>Borg el arab , Alexandria</p>
+                </div>
+                <div class="rating flex align-items-center gap-2">
+                    <i class="pi pi-star-fill"></i>
+                    <span>4.9 (1000+)</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 md:col-6">
+        <h2 class="product-title">Glass set 12 pieces</h2>
+
+        <div class="rating flex align-items-center gap-2">
+            <i class="pi pi-star-fill"></i>
+            <span>4.9 (1000+)</span>
+        </div>
+
+        <p class="description">
+            Elevate your table setting with this elegant 6-piece glass set, crafted from high-quality,
+            lead-free glass. Each piece boasts a timeless silhouette that fits comfortably in your hand,
+            making every sip a pleasure.
+        </p>
+
+        <div class="flex gap-2 flex-wrap mb-3">
+            <p-tag value="Trending"></p-tag>
+            <p-tag value="Best Seller" severity="success"></p-tag>
+        </div>
+
+        <div class="price-row flex align-items-center justify-content-between bg-white p-3 ">
+            <div class="flex align-items-center ">
+                <span>30 </span>
+                <p-divider layout="vertical" type="solid"></p-divider>
+                <span> 11.00$ / piece</span>
+            </div>
+
+            <span class="total-price">330.00$</span>
+        </div>
+
+        <small>Shipping and delivery not included.</small>
+
+        <div class="grid dropdowns mt-3">
+            <div class="col-12 md:col-4">
+                <select class="custom-select" [(ngModel)]="selectedColor">
+                    <option *ngFor="let c of colors" [value]="c.value">{{ c.label }}</option>
+                </select>
+            </div>
+            <div class="col-12 md:col-4">
+                <select class="custom-select" [(ngModel)]="selectedSize">
+                    <option *ngFor="let s of sizes" [value]="s.value">{{ s.label }}</option>
+                </select>
+            </div>
+            <div class="col-12 md:col-4">
+                <select class="custom-select" [(ngModel)]="selectedExtra">
+                    <option *ngFor="let e of extras" [value]="e.value">{{ e.label }}</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="flex align-items-center mt-3 gap-2  ">
+            <div class="col-11 ">
+                <p-button label="Add to Cart" [style]="{'width':'100%'}" />
+            </div>
+            <div class="col-1">
+                <p-button icon="pi pi-heart" severity="secondary" text [style]="{'border':'0.25px solid gray'}" />
+            </div>
+        </div>
+        <hr class="my-3">
+        <h4 class="mt-4">Item Specs</h4>
+        <div class="specs grid">
+            <div class="col-12 md:col-6">
+                <div class="item-specs"><span>Category</span> <strong>Packaging</strong></div>
+            </div>
+            <div class="col-12 md:col-6">
+                <div class="item-specs"><span>Material</span> <strong>Glass</strong></div>
+            </div>
+            <div class="col-12 md:col-6">
+                <div class="item-specs"><span>Sub</span><strong></strong> <strong>Bottles</strong></div>
+            </div>
+            <div class="col-12 md:col-6">
+                <div class="item-specs"><span>No. of Pieces</span> <strong>12 Pieces</strong></div>
+            </div>
+        </div>
+
+        <h4 class="mt-4">Package Dimensions</h4>
+        <div class="specs grid">
+            <div class="col-6 md:col-4 ">
+                <div class="item-specs"><span>Length</span> <strong>15 cm</strong></div>
+            </div>
+            <div class="col-6 md:col-4 ">
+                <div class="item-specs"><span>Weight</span> <strong>1 KG</strong></div>
+            </div>
+            <div class="col-6 md:col-4 ">
+                <div class="item-specs"><span>Width</span> <strong>10 cm</strong></div>
+            </div>
+            <div class="col-6 md:col-12 ">
+                <div class="item-specs"><span>Height</span> <strong>20 cm</strong></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="reviews">
+    </div>
+</div>
+<app-footer-component />
