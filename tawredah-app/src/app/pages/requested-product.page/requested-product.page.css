@@ -19,3 +19,24 @@ h3,h2{
     background-image: url(/home/Rectangle\ 86.png);
     background-size: cover;
 }
+
+.icon-responsive {
+    font-size: 1.5rem; /* mobile */
+}
+
+@media (min-width: 768px) {
+    .icon-responsive {
+        font-size: 2.2rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .icon-responsive {
+        font-size: 3rem;
+    }
+}
+
+/* Extra small text utility for PrimeFlex */
+.text-2xs {
+    font-size: 0.65rem;
+}
