@@ -17,7 +17,6 @@ import { provideHttpClient } from '@angular/common/http';
 
 import Material from '@primeuix/themes/material';
 import { provideStore } from '@ngrx/store';
-import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
 
 export const appConfig: ApplicationConfig = {
   providers: [

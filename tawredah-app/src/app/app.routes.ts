@@ -16,6 +16,10 @@ export const routes: Routes = [
       import('./pages/home.page/home.page').then((m) => m.HomePage),
   },
   {
+    path:'productDetails',
+    loadComponent:()=> import ('./pages/product-details.page/product-details-page/product-details-page').then((m)=>m.ProductDetailsPage)
+  },
+  {
     path: 'profile',
     loadComponent: () =>
       import('./pages/profile.page/profile-page/profile-page').then(
