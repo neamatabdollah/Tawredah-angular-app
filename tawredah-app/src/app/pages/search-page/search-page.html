@@ -1,0 +1,33 @@
+<div class="flex flex-column min-h-screen">
+  <!-- Navbar -->
+  <app-navbar-general-component></app-navbar-general-component>
+
+  <!-- Main Content -->
+  <div class="flex flex-grow-1">
+    <!-- Fixed Sidebar - lg:col-3 for large screens, hidden on small -->
+    <div class="lg:col-3 md:col-4 h-screen sticky top-0 pt-3 pr-2 overflow-y-auto">
+      <app-sidebar-filter></app-sidebar-filter>
+    </div>
+
+    <!-- Content Area - lg:col-9 for large screens, full width on small -->
+    <div class="lg:col-9 md:col-8 p-3">
+      <!-- Search Section -->
+      <div class="mb-4">
+        <h1 class="text-2xl font-semibold mb-3">Search Products</h1>
+        <app-search-bar></app-search-bar>
+      </div>
+
+      <!-- Results Section -->
+      <div>
+        <div class="flex justify-content-between align-items-center mb-4">
+          <h2 class="text-xl">24 results found</h2>
+        </div>
+
+        <app-product-list [showHeader]="true" [showPromoBanner]="true"></app-product-list>
+
+      </div>
+    </div>
+  </div>
+  <!-- Footer -->
+  <app-footer-component></app-footer-component>
+</div>
