@@ -1,38 +1,39 @@
 import { effect, inject } from '@angular/core';
 import { patchState, signalStore, withHooks, withMethods, withState } from '@ngrx/signals';
-import { UserStore } from './user.store';
+import { UsersService } from '../services/user.service';
+// import { UserStore } from './user.store';
 
 const loggedAcc = {};
 export const LoginStore = signalStore(
     { providedIn: 'root' },
     withState({
         loggedAccount: loggedAcc,
+        isLogin: false
     }),
 
     withMethods((state) => {
-        const userStore = inject(UserStore)
+        const userService = inject(UsersService)
         return {
             async getLoggedAccount(email: string) {
-                const factories = userStore.factories();
-                const users = userStore.users();
-
-                if (factories?.length) {
-                    const factory = factories.find(fac => fac.email === email);
-                    if (factory) {
-                        patchState(state, { loggedAccount: factory });
+                userService.getUserByEmail(email).then(res => {
+                    if (res) {
+                        patchState(state, { loggedAccount: res });
                         return;
                     }
-                }
+                })
+            },
 
-                if (users?.length) {
-                    const user = users.find(u => u.email === email);
-                    if (user) {
-                        patchState(state, { loggedAccount: user });
-                        return;
-                    }
-                }
+            setLogIn() {
+                patchState(state, {
+                    isLogin: true
+                })
+            },
+
+            setLogOut() {
+                patchState(state, {
+                    isLogin: false
+                })
             }
-            
         };
     }),
 

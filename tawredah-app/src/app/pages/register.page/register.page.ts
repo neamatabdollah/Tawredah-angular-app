@@ -11,8 +11,9 @@ import { AuthService } from '../../core/services/auth.service';
 import { MessageService } from 'primeng/api';
 import { Toast } from 'primeng/toast';
 import { AuthErrorCodes } from '@angular/fire/auth';
-import { UserStore } from '../../core/store/user.store';
+// import { UserStore } from '../../core/store/user.store';
 import { IUser } from '../../core/models/user';
+import { UsersService } from '../../core/services/user.service';
 
 @Component({
   selector: 'app-register.page',
@@ -28,7 +29,7 @@ import { IUser } from '../../core/models/user';
     ButtonModule,
     Tooltip,
     Toast,
-    RouterModule
+    RouterModule,
   ],
   providers: [MessageService]
 })
@@ -39,7 +40,8 @@ export class RegisterPage {
   private _router = inject(Router);
   private _authService = inject(AuthService);
   private _messageService = inject(MessageService);
-  private _userStore = inject(UserStore)
+  // private _userStore = inject(UserStore)
+  private userService = inject(UsersService)
   registerForm!: FormGroup;
   visible: boolean = false;
   canDeActivate = signal<boolean>(false);
@@ -75,7 +77,7 @@ export class RegisterPage {
   }
 
   goToHome() {
-    this._router.navigate(['/home']);
+    this._router.navigate(['/']);
   }
 
   goToLogin() {
@@ -88,46 +90,83 @@ export class RegisterPage {
     this.isRoleChosen.set(false);
   }
 
-  submit() {
-    if (this.registerForm.valid) {
-      this.isLoading.set(true);
-      const userData = {
-        ...this.registerForm.value,
-        avatarUrl: '',
-        subscribe: false,
-        products: [{}],
-        password: ''
-      } as IUser
+  // submit() {
+  //   if (this.registerForm.valid) {
+  //     this._authService.register(this.registerForm.value.email, this.registerForm.value.password)
+  //       .then(res => {
+  //         this.canDeActivate.set(false)
+  //         this.showContrast('Success', "Registration Successfully");
+  //         this._authService.sendEmailForVerification(res.user)
+  //         this._userStore.createItem(userData)
+  //           .then(() => {
+  //             this.showContrast('Info', "Verification email sent.");
+  //             setTimeout(() => {
+  //               this.registerForm.reset();
+  //               this._router.navigate(['/login']);
+  //             }, 1500);
+  //           })
+  //           .catch(err => {
+  //             this.showContrast('Error', "Something went wrong. Not able to send email to you.");
+  //             this.isLoading.set(false);
+  //           });
+  //       })
+  //       .catch(err => {
+  //         this.isLoading.set(false);
+  //         if (err.message.includes(AuthErrorCodes.EMAIL_EXISTS)) {
+  //           this.showContrast('Error', "Email already exists.");
+  //         } else {
+  //           this.showContrast('Error', err.message);
+  //         }
+  //       });
 
-      this._authService.register(this.registerForm.value.email, this.registerForm.value.password)
-        .then(res => {
-          this.canDeActivate.set(false)
-          this.showContrast('Success', "Registration Successfully");
-          this._authService.sendEmailForVerification(res.user)
-          this._userStore.createItem(userData)
-            .then(() => {
-              this.showContrast('Info', "Verification email sent.");
-              setTimeout(() => {
-                this.registerForm.reset();
-                this._router.navigate(['/login']);
-              }, 1500);
-            })
-            .catch(err => {
-              this.showContrast('Error', "Something went wrong. Not able to send email to you.");
-              this.isLoading.set(false);
-            });
-        })
-        .catch(err => {
-          this.isLoading.set(false);
-          if (err.message.includes(AuthErrorCodes.EMAIL_EXISTS)) {
-            this.showContrast('Error', "Email already exists.");
-          } else {
-            this.showContrast('Error', err.message);
-          }
-        });
-    } else {
+  //   } else {
+  //     this.showContrast('Error', 'Form is invalid');
+  //   }
+  // }
+
+  async submit() {
+    if (this.registerForm.invalid) {
       this.showContrast('Error', 'Form is invalid');
+      this.registerForm.markAllAsTouched();
+      return;
     }
+    this.isLoading.set(true);
+    const formValue = this.registerForm.value;
+
+    const newUser = {
+      ...formValue,
+      avatarUrl: '/favicon_io-icon/android-chrome-512x512.png',
+      subscribe: false,
+      products: [{}],
+      password: '',
+      createdAt: new Date(),
+    };
+    this._authService.register(this.registerForm.value.email, this.registerForm.value.password)
+      .then(res => {
+        this.canDeActivate.set(false)
+        this.showContrast('Success', "Registration Successfully");
+        this._authService.sendEmailForVerification(res.user)
+        this.userService.create(newUser)
+          .then(() => {
+            this.showContrast('Info', "Verification email sent.");
+            setTimeout(() => {
+              this.registerForm.reset();
+              this._router.navigate(['/login']);
+            }, 1500);
+          })
+          .catch(err => {
+            this.showContrast('Error', "Something went wrong. Not able to send email to you.");
+            this.isLoading.set(false);
+          });
+      })
+      .catch(err => {
+        this.isLoading.set(false);
+        if (err.message.includes(AuthErrorCodes.EMAIL_EXISTS)) {
+          this.showContrast('Error', "Email already exists.");
+        } else {
+          this.showContrast('Error', err.message);
+        }
+      })
   }
 
   userRole(role: string) {

@@ -15,20 +15,20 @@ export class NavbarGeneralComponent {
   menuOpen = false;
 
   allNavItems = [
-    { name: '', menuName: 'Home', link: '/home', icon: 'pi pi-home' },
-    { name: '', menuName: 'Search', link: '/search', icon: 'pi pi-search' },
+    { name: '', menuName: 'Home', link: '/main', icon: 'pi pi-home' },
+    { name: '', menuName: 'Search', link: '/main/search', icon: 'pi pi-search' },
     // {
     //   name: 'Services',
     //   menuName: 'Services',
     //   link: '/services',
     //   icon: 'pi pi-info-circle',
     // },
-    { name: '', menuName: 'Wishlist', link: '/wishlist', icon: 'pi pi-heart' },
-    { name: '', menuName: 'Cart', link: '/cart', icon: 'pi pi-shopping-cart' },
+    { name: '', menuName: 'Wishlist', link: '/main/wishlist', icon: 'pi pi-heart' },
+    { name: '', menuName: 'Cart', link: '/main/cart', icon: 'pi pi-shopping-cart' },
     {
       name: '',
       menuName: 'Notifications',
-      link: '/notifications',
+      link: '/main/notifications',
       icon: 'pi pi-bell',
     },
     // { name: '', menuName: 'Settings', link: '/settings', icon: 'pi pi-cog' },

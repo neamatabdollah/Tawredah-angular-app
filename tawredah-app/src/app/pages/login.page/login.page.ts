@@ -11,7 +11,7 @@ import { AuthService } from '../../core/services/auth.service';
 import { Router } from '@angular/router';
 import { Tooltip } from 'primeng/tooltip';
 import { AnimateOnScrollModule } from 'primeng/animateonscroll';
-import { UserStore } from '../../core/store/user.store';
+// import { UserStore } from '../../core/store/user.store';
 import { MessageService } from 'primeng/api';
 import { Toast } from 'primeng/toast';
 import { AuthErrorCodes } from '@angular/fire/auth';
@@ -29,7 +29,7 @@ export class LoginPage {
   fb = inject(FormBuilder);
   private _router = inject(Router);
   private _authService = inject(AuthService);
-  private _userStore = inject(UserStore);
+  // private _userStore = inject(UserStore);
   private _messageService = inject(MessageService)
   private _loginStore = inject(LoginStore)
   // emailForgetPass = signal<string>('');
@@ -45,7 +45,7 @@ export class LoginPage {
   }
 
   goToHome() {
-    this._router.navigate(['/home']);
+    this._router.navigate(['/']);
   }
 
   goToRegister() {
@@ -86,8 +86,9 @@ export class LoginPage {
         .then(res => {
           this._loginStore.getLoggedAccount(this.loginForm.value.email)
           this.showContrast("Success", "Login Successfully")
-          console.log(this._loginStore.loggedAccount());
-          
+          localStorage.setItem("token", "true")
+          this._loginStore.setLogIn()
+          this._router.navigateByUrl('');
         })
         .catch(err => {
           if (err instanceof Error) {

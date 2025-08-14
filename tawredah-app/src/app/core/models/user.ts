@@ -6,14 +6,12 @@ export interface IUser {
     email: string;
     businessPhoneNumber: string;
     personalPhoneNumber: string;
-    address: [
-        {
-            government: '',
-            city: '',
-            street: '',
-            building: ''
-        }
-    ];
+    address: Array<{
+        government: string;
+        city: string;
+        street: string;
+        building: string;
+    }>;
     avatarUrl?: string;
     role: 'user' | 'factory';
     subscribe?: boolean;

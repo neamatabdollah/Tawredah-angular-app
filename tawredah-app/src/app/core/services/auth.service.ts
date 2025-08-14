@@ -1,7 +1,8 @@
 import { inject, Injectable } from '@angular/core';
 import { Auth, AuthErrorCodes, createUserWithEmailAndPassword, FacebookAuthProvider, GoogleAuthProvider, sendEmailVerification, sendPasswordResetEmail, signInWithEmailAndPassword, signInWithPopup, signOut } from '@angular/fire/auth';
 import { IUser } from '../models/user';
-import { UserStore } from '../store/user.store';
+import { UsersService } from './user.service';
+// import { UserStore } from '../store/user.store';
 
 @Injectable({
   providedIn: 'root'
@@ -10,7 +11,8 @@ export class AuthService {
   private _auth = inject(Auth);
   private _googleAuthProvider = new GoogleAuthProvider();
   private _facebookAuthProvider = new FacebookAuthProvider();
-  private _userStore = inject(UserStore);
+  private _usersService = inject(UsersService);
+  // private _userStore = inject(UserStore);
 
   async login(email: string, password: string) {
     return signInWithEmailAndPassword(this._auth, email, password)
@@ -71,10 +73,9 @@ export class AuthService {
           products: [{}]
         };
 
-
-        this._userStore.getAllUsers().subscribe(users => {
-          if (!users.some(u => u.email === userData.email)) {
-            this._userStore.createItem(userData);
+        this._usersService.list({ role: "user" }).then(res => {
+          if (!res.items.some(u => u.email === userData.email)) {
+            this._usersService.create(userData);
           }
         })
       })

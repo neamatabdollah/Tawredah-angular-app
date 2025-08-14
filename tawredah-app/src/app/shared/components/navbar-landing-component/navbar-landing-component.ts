@@ -15,7 +15,7 @@ export class NavbarLandingComponent {
   menuOpen = false;
 
   allNavItems = [
-    { name: 'Home', link: '/home', icon: 'pi pi-home' },
+    { name: 'Home', link: '/main', icon: 'pi pi-home' },
     { name: 'About', link: '/about', icon: 'pi pi-info-circle' },
     { name: 'Products', link: '/products', icon: 'pi pi-box' },
     { name: 'Contact', link: '/contact', icon: 'pi pi-phone' },

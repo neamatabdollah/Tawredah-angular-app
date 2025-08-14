@@ -2,8 +2,8 @@
 <i class="pi pi-home absolute navigator-btn" (click)="goToHome()" pTooltip="Back to home"></i>
 <div class="register-page border-round-2xl">
     @if (isLoading()) {
-    <div class="loading z-2">
-        <i class="pi pi-spin pi-spinner"></i>
+    <div class="loading-overlay">
+        <div class="spinner"></div>
     </div>
     }
     <div class="flex flex-column relative">
@@ -159,7 +159,8 @@
                                     class="col-12" />
                                 <label for="government">Government</label>
                             </p-floatlabel>
-                            @if (registerForm.get('address.government')?.touched && registerForm.get('address.government')?.errors) {
+                            @if (registerForm.get('address.government')?.touched &&
+                            registerForm.get('address.government')?.errors) {
                             <small>Government is required</small>
                             }
                         </div>
@@ -169,7 +170,8 @@
                                     class="col-12" />
                                 <label for="city">City</label>
                             </p-floatlabel>
-                            @if (registerForm.get('address.city')?.touched && registerForm.get('address.city')?.errors) {
+                            @if (registerForm.get('address.city')?.touched && registerForm.get('address.city')?.errors)
+                            {
                             <small>City is required</small>
                             }
                         </div>
@@ -182,7 +184,8 @@
                                     class="col-12" />
                                 <label for="street">Street</label>
                             </p-floatlabel>
-                            @if (registerForm.get('address.street')?.touched && registerForm.get('address.street')?.errors) {
+                            @if (registerForm.get('address.street')?.touched &&
+                            registerForm.get('address.street')?.errors) {
                             <small class="text-red-600">Street is required</small>
                             }
                         </div>
@@ -192,7 +195,8 @@
                                     class="col-12" />
                                 <label for="building">Building</label>
                             </p-floatlabel>
-                            @if (registerForm.get('address.building')?.touched && registerForm.get('address.building')?.errors) {
+                            @if (registerForm.get('address.building')?.touched &&
+                            registerForm.get('address.building')?.errors) {
                             <p class="text-red-600">Building is required</p>
                             }
                         </div>
