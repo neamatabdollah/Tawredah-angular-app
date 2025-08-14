@@ -47,21 +47,21 @@ $highlight-color: var(--brand-primary-color-hover);
       color: white;
       // margin-bottom: 90px;
     }
-    .explore-btn {
-      background-color: var(--brand-primary-color);
-      color: white;
-      border: none;
-      padding: 1.25rem 2rem;
-      font-size: 1.75rem;
-      font-weight: 600;
-      border-radius: 10px;
-      cursor: pointer;
-      transition: background-color 0.3s ease;
+    // .explore-btn {
+    //   background-color: var(--brand-primary-color);
+    //   color: white;
+    //   border: none;
+    //   padding: 1.25rem 2rem;
+    //   font-size: 1.75rem;
+    //   font-weight: 600;
+    //   border-radius: 10px;
+    //   cursor: pointer;
+    //   transition: background-color 0.3s ease;
 
-      &:hover {
-        background-color: $highlight-color;
-      }
-    }
+    //   &:hover {
+    //     background-color: $highlight-color;
+    //   }
+    // }
   }
 }
 
@@ -123,10 +123,10 @@ $highlight-color: var(--brand-primary-color-hover);
         font-size: 1.25rem;
       }
 
-      .explore-btn {
-        padding: 0.6rem 1.5rem;
-        font-size: 0.9rem;
-      }
+      // .explore-btn {
+      //   padding: 0.6rem 1.5rem;
+      //   font-size: 0.9rem;
+      // }
     }
   }
 
@@ -158,10 +158,10 @@ $highlight-color: var(--brand-primary-color-hover);
         font-size: 0.75rem;
       }
 
-      .explore-btn {
-        font-size: 0.75rem;
-        padding: 0.5rem 1rem;
-      }
+      // .explore-btn {
+      //   font-size: 0.75rem;
+      //   padding: 0.5rem 1rem;
+      // }
     }
   }
 
@@ -245,6 +245,7 @@ $highlight-color: var(--brand-primary-color-hover);
   .cta-text {
     font-size: 2.5rem;
     margin-bottom: 2.5rem;
+    color: #000000;
   }
 
   .cta-buttons {
@@ -252,33 +253,33 @@ $highlight-color: var(--brand-primary-color-hover);
     justify-content: center;
     gap: 1.5rem;
 
-    .explore-btn,
-    .register-btn {
-      border: none;
-      padding: 1.25rem 2rem;
-      border-radius: 10px;
-      cursor: pointer;
-      transition: background-color 0.3s ease;
-      font-size: 1.5rem;
-      font-weight: bold;
-    }
-    .explore-btn {
-      background-color: var(--brand-primary-color);
-      color: white;
+    // .explore-btn,
+    // .register-btn {
+    //   border: none;
+    //   padding: 1.25rem 2rem;
+    //   border-radius: 10px;
+    //   cursor: pointer;
+    //   transition: background-color 0.3s ease;
+    //   font-size: 1.5rem;
+    //   font-weight: bold;
+    // }
+    // .explore-btn {
+    //   background-color: var(--brand-primary-color);
+    //   color: white;
 
-      &:hover {
-        background-color: $highlight-color;
-      }
-    }
+    //   &:hover {
+    //     background-color: $highlight-color;
+    //   }
+    // }
 
-    .register-btn {
-      background: white;
-      color: var(--brand-primary-color);
+    // .register-btn {
+    //   background: white;
+    //   color: var(--brand-primary-color);
 
-      &:hover {
-        background: #f0f0f0;
-      }
-    }
+    //   &:hover {
+    //     background: #f0f0f0;
+    //   }
+    // }
   }
 }
 

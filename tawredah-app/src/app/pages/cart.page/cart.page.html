@@ -98,14 +98,13 @@
           <span>{{ getTotal() | currency : "EGP" }}</span>
         </div>
         <button
-          pButton
           type="button"
-          label="Checkout"
-          icon="pi pi-credit-card"
-          class="checkout-btn"
+          class="btn btn-primary checkout-btn"
           [routerLink]="['/checkout']"
           routerLinkActive="router-link-active"
-        ></button>
+        >
+          <i class="pi pi-credit-card"></i> Checkout
+        </button>
       </div>
     </div>
   </div>

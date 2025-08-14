@@ -250,20 +250,26 @@
 
         .checkout-btn {
           width: 100%;
-          border: none;
-          padding: 1rem 1.5rem;
-          font-size: 1.5rem;
-          // font-weight: bolder !important;
-          border-radius: 10px;
-          cursor: pointer;
-          color: white;
-          transition: background-color 0.3s ease;
-          margin-top: 1rem;
-          background-color: var(--brand-primary-color);
-          color: #fff;
+          padding-top: 1.2rem;
+          padding-bottom: 1.2rem;
+          // border: none;
+          // padding: 1rem 1.5rem;
+          // font-size: 1.5rem;
+          // // font-weight: bolder !important;
+          // border-radius: 10px;
+          // cursor: pointer;
+          // color: white;
+          // transition: background-color 0.3s ease;
+          // margin-top: 1rem;
+          // background-color: var(--brand-primary-color);
+          // color: #fff;
 
-          &:hover {
-            background-color: var(--brand-primary-color-hover);
+          // &:hover {
+          //   background-color: var(--brand-primary-color-hover);
+          // }
+          i {
+            font-size: 1.5rem;
+            margin-right: 5px;
           }
         }
       }
