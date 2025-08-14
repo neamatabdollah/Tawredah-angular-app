@@ -6,7 +6,7 @@
     <h1 class="hero-title">Tawredah</h1>
     <p class="hero-subtitle">Together, for a better experience</p>
     <button
-      class="explore-btn"
+      class="btn btn-primary explore-btn"
       [routerLink]="['/home']"
       routerLinkActive="router-link-active"
     >
@@ -142,13 +142,19 @@
     <div class="cta-buttons">
       <!-- <img src="/landing/explore-section.png" alt=""> -->
       <button
-        class="explore-btn"
+        class="btn btn-primary explore-btn"
         [routerLink]="['/home']"
         routerLinkActive="router-link-active"
       >
         Explore
       </button>
-      <button class="register-btn" [routerLink]="['/register']" routerLinkActive="router-link-active">Register</button>
+      <button
+        class="btn btn-secondary explore-btn"
+        [routerLink]="['/register']"
+        routerLinkActive="router-link-active"
+      >
+        Register
+      </button>
     </div>
   </div>
 </section>

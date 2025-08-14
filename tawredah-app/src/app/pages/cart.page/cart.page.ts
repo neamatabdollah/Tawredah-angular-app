@@ -4,6 +4,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ButtonModule } from 'primeng/button';
 import { RouterLink } from '@angular/router';
+import { CartService } from '../../shared/services/cart-service';
 
 @Component({
   selector: 'app-cart.page',
@@ -44,6 +45,8 @@ export class CartPage {
     },
   ];
 
+  constructor(private cartService: CartService) {}
+
   // shipping = 150;
 
   // Shipping options data
@@ -75,7 +78,11 @@ export class CartPage {
   ];
 
   selectedShipping = this.shippingOptions[1];
-  ngOnInit(): void {}
+  ngOnInit(): void {
+    // Push initial data to service
+    this.cartService.setCartItems(this.cartItems);
+    this.cartService.setShippingPrice(this.selectedShipping.price);
+  }
 
   increaseQuantity(item: any): void {
     item.quantity++;
@@ -94,7 +101,12 @@ export class CartPage {
       element.classList.add('removing'); // add fade-out class
       setTimeout(() => {
         this.cartItems = this.cartItems.filter((item) => item.id !== itemId);
+        this.cartService.setCartItems(this.cartItems);
       }, 300);
+    } else {
+      // In case no animation, still remove & update
+      this.cartItems = this.cartItems.filter((item) => item.id !== itemId);
+      this.cartService.setCartItems(this.cartItems); // ✅ update service
     }
   }
 
@@ -118,5 +130,15 @@ export class CartPage {
   }
   onShippingChange(option: any) {
     this.selectedShipping = option;
+    this.cartService.setShippingPrice(option.price);
+  }
+
+  updateQuantity(product: any, newQuantity: number) {
+    product.quantity = newQuantity;
+    this.cartService.setCartItems(this.cartItems); // updates observable
+  }
+
+  updateShipping(price: number) {
+    this.cartService.setShippingPrice(price);
   }
 }

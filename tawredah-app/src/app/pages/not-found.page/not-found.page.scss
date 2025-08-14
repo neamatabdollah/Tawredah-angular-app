@@ -81,10 +81,10 @@
       margin-bottom: 0.5rem;
     }
 
-    // .back-btn {
-    //   padding: 0.65rem 1rem;
-    //   font-size: 0.8rem;
-    // }
+    .back-btn {
+      padding: 0.55rem 1rem !important;
+      font-size: 0.9rem !important;
+    }
   }
 }
 @media (max-width: 412px) {
@@ -108,8 +108,8 @@
     }
 
     .back-btn {
-      padding: 0.5rem 1rem;
-      font-size: 0.6rem;
+      padding: 0.5rem 1rem !important;
+      font-size: 0.6rem !important;
     }
   }
 }

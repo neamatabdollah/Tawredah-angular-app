@@ -37,7 +37,7 @@ export class TestimoinalsComponent implements AfterViewInit {
       name: 'Moustafa Kh., Restaurant Manager',
       rate: '5.0',
       review:
-        "We’ve been using Tawredah for months now. Prices are competitive, and the bulk deals help us cut costs without compromising quality.",
+        'We’ve been using Tawredah for months now. Prices are competitive, and the bulk deals help us cut costs without compromising quality.',
     },
     {
       img: 'https://api.dicebear.com/9.x/adventurer/svg?seed=Aneka',
@@ -51,14 +51,14 @@ export class TestimoinalsComponent implements AfterViewInit {
       name: 'Mohamed A., Supermarket Owner',
       rate: '5.0',
       review:
-        "Tawredah’s variety and reliability have made a huge difference for my business. I can restock quickly and focus more on my customers.",
+        'Tawredah’s variety and reliability have made a huge difference for my business. I can restock quickly and focus more on my customers.',
     },
     {
       img: 'https://api.dicebear.com/9.x/big-smile/svg?seed=Felix',
-      name: 'Nour E., Bakery Owner',
+      name: 'Eiman H., Bakery Owner',
       rate: '4.7',
       review:
-        "The freshness of the products is outstanding. I trust Tawredah to deliver exactly what I need for my daily baking schedule.",
+        'The freshness of the products is outstanding. I trust Tawredah to deliver exactly what I need for my daily baking schedule.',
     },
   ];
 
