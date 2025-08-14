@@ -1,27 +1,21 @@
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { RouterLink } from '@angular/router';
 import { ButtonModule } from 'primeng/button';
 import { NavbarGeneralComponent } from '../../shared/components/navbar-general-component/navbar-general-component';
-
+import { CartService } from '../../shared/services/cart-service';
 @Component({
   selector: 'app-checkout.page',
-  imports: [
-    CommonModule,
-    FormsModule,
-    ButtonModule,
-    NavbarGeneralComponent,
-  ],
+  imports: [CommonModule, FormsModule, ButtonModule, NavbarGeneralComponent],
   templateUrl: './checkout.page.html',
   styleUrl: './checkout.page.scss',
 })
 export class CheckoutPage {
-  // Simulated cart data (could come from CartService)
-  cartTotal = 500;
-  shippingCost = 50;
+  cartItems: any[] = [];
+  shippingPrice: number = 0;
+  totalPrice: number = 0;
 
-  // Form model
+  // Shipping details
   shippingDetails = {
     name: '',
     address: '',
@@ -30,7 +24,8 @@ export class CheckoutPage {
     phone: '',
   };
 
-  paymentMethod = 'cod'; // 'cod' or 'card'
+  // Payment details
+  paymentMethod = 'cod';
   paymentDetails = {
     cardNumber: '',
     cardName: '',
@@ -38,17 +33,47 @@ export class CheckoutPage {
     cvv: '',
   };
 
+  constructor(private cartService: CartService) {}
+
+  ngOnInit(): void {
+    // Subscribe to cart items
+    this.cartService.cartItems$.subscribe((items) => {
+      this.cartItems = items;
+      this.calculateTotal();
+    });
+
+    // Subscribe to shipping price
+    this.cartService.shippingPrice$.subscribe((price) => {
+      this.shippingPrice = price;
+      this.calculateTotal();
+    });
+  }
+
+  getSubtotal(): number {
+    return this.cartItems.reduce(
+      (sum, item) => sum + item.price * item.quantity,
+      0
+    );
+  }
+
+  getTotal(): number {
+    return this.getSubtotal() + this.shippingPrice;
+  }
+
+  calculateTotal() {
+    this.totalPrice = this.getTotal();
+  }
+
   placeOrder() {
     console.log('Order placed:', {
       shippingDetails: this.shippingDetails,
       paymentMethod: this.paymentMethod,
       paymentDetails: this.paymentDetails,
-      total: this.cartTotal + this.shippingCost,
+      cartItems: this.cartItems,
+      total: this.getTotal(),
     });
-    alert('✅ Your order has been placed successfully!');
-  }
 
-  getTotal(): number {
-    return this.cartTotal + this.shippingCost;
+    alert('✅ Your order has been placed successfully!');
+    this.cartService.clearCart();
   }
 }

@@ -124,11 +124,11 @@
       <h2>Order Summary</h2>
       <div class="summary-item">
         <span>Subtotal</span>
-        <span>{{ cartTotal | currency : "EGP" }}</span>
+        <span>{{ getSubtotal() | currency : "EGP" }}</span>
       </div>
       <div class="summary-item">
         <span>Shipping</span>
-        <span>{{ shippingCost | currency : "EGP" }}</span>
+        <span>{{ shippingPrice  | currency : "EGP" }}</span>
       </div>
       <div class="summary-item total">
         <span>Total</span>
