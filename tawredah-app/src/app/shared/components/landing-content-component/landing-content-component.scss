@@ -107,77 +107,6 @@ $highlight-color: var(--brand-primary-color-hover);
   }
 }
 
-// Responsive styles (same breakpoints as navbar)
-@media (max-width: 768px) {
-  .hero-section {
-    height: 300px;
-
-    .hero-content {
-      padding: 1.5rem;
-
-      .hero-title {
-        font-size: 2rem !important;
-      }
-
-      .hero-subtitle {
-        font-size: 1.25rem;
-      }
-
-      // .explore-btn {
-      //   padding: 0.6rem 1.5rem;
-      //   font-size: 0.9rem;
-      // }
-    }
-  }
-
-  .landing-container {
-    padding: 1rem;
-
-    .section-title {
-      font-size: 1.5rem;
-    }
-
-    .section-text {
-      font-size: 1rem;
-    }
-  }
-}
-
-@media (max-width: 412px) {
-  .hero-section {
-    height: 200px;
-
-    .hero-content {
-      padding: 1rem;
-
-      .hero-title {
-        font-size: 1.5rem !important;
-      }
-
-      .hero-subtitle {
-        font-size: 0.75rem;
-      }
-
-      // .explore-btn {
-      //   font-size: 0.75rem;
-      //   padding: 0.5rem 1rem;
-      // }
-    }
-  }
-
-  .landing-container {
-    padding: 0.75rem;
-
-    .section-title {
-      font-size: 1rem;
-    }
-
-    .section-text {
-      font-size: 0.75rem;
-    }
-  }
-}
-
 .why-tawredah-section {
   max-width: 1200px !important;
   margin-top: 2rem;
@@ -329,6 +258,39 @@ $highlight-color: var(--brand-primary-color-hover);
       }
     }
   }
+
+  .hero-section {
+    height: 300px;
+
+    .hero-content {
+      padding: 1.5rem;
+
+      .hero-title {
+        font-size: 2rem !important;
+      }
+
+      .hero-subtitle {
+        font-size: 1.25rem;
+      }
+
+      .explore-btn {
+        padding: 0.6rem 1.5rem;
+        font-size: 0.9rem;
+      }
+    }
+  }
+
+  .landing-container {
+    padding: 1rem;
+
+    .section-title {
+      font-size: 1.5rem;
+    }
+
+    .section-text {
+      font-size: 1rem;
+    }
+  }
 }
 
 @media (max-width: 412px) {
@@ -379,4 +341,44 @@ $highlight-color: var(--brand-primary-color-hover);
       }
     }
   }
+
+  .hero-section {
+    height: 200px;
+
+    .hero-content {
+      padding: 1rem;
+
+      .hero-title {
+        font-size: 1.5rem !important;
+      }
+
+      .hero-subtitle {
+        font-size: 0.75rem;
+      }
+
+      .explore-btn {
+        font-size: 0.75rem;
+        padding: 0.5rem 1rem;
+      }
+    }
+  }
+
+  .landing-container {
+    padding: 0.75rem;
+
+    .section-title {
+      font-size: 1rem;
+    }
+
+    .section-text {
+      font-size: 0.75rem;
+    }
+  }
 }
+
+// Responsive styles (same breakpoints as navbar)
+// @media (max-width: 768px) {
+// }
+
+// @media (max-width: 412px) {
+// }
