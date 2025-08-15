@@ -88,7 +88,7 @@
     @for (item of filteredMobileNavItems; track item.link) {
     <a [routerLink]="item.link" class="dropdown-link" (click)="toggleMenu()">
       <i class="{{ item.icon }}"></i>
-      {{ item.menuName }}
+      {{ item.name }}
     </a>
     }
     <!-- Logout button for logged-in users -->

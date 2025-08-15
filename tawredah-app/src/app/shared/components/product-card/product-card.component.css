@@ -14,10 +14,6 @@
   object-position: center;
 }
 
-.product-card:hover {
-  transform: scale(1.05);
-  transition: transform 0.3s ease-in-out;
-}
 
 .description-text {
   display: -webkit-box;
@@ -27,22 +23,6 @@
   text-overflow: ellipsis;
 }
 
-.product-card .subtitle,
-.product-card ::ng-deep .p-card-content .description-container,
-.product-card ::ng-deep .p-card-footer {
-  opacity: 0;
-  max-height: 0;
-  overflow: hidden;
-  transition: opacity 0.3s ease-in-out, max-height 0.3s ease-in-out;
-}
-
-.product-card:hover .subtitle,
-.product-card:hover ::ng-deep .p-card-content .description-container,
-.product-card:hover ::ng-deep .p-card-footer {
-  /* display: block; */
-  opacity: 1;
-  max-height: 100px;
-}
 .product-card {
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
 }

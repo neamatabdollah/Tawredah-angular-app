@@ -19,6 +19,7 @@ import Material from '@primeuix/themes/material';
 import { provideStore } from '@ngrx/store';
 import { getStorage, provideStorage } from '@angular/fire/storage';
 
+
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),

@@ -1,0 +1,62 @@
+<div class="sidebar-filter-container">
+
+  <!-- Supplier Filter -->
+  <div class="filter-section">
+    <h3 class="filter-title">Supplier</h3>
+    <div class="checkbox-group">
+      @for (supplier of suppliers; track supplier.value) {
+      <div class="checkbox-item">
+        <p-checkbox name="supplier" [value]="supplier.value" [(ngModel)]="selectedSuppliers">
+        </p-checkbox>
+        <label>{{ supplier.label }}</label>
+      </div>
+      }
+    </div>
+  </div>
+
+  <!-- Category Filter -->
+  <div class="filter-section">
+    <h3 class="filter-title">Category</h3>
+    <div class="checkbox-group">
+      @for (category of categories; track category.value) {
+      <div class="checkbox-item">
+        <p-checkbox name="category" [value]="category.value" [(ngModel)]="selectedCategories">
+        </p-checkbox>
+        <label>{{ category.label }}</label>
+      </div>
+      }
+    </div>
+  </div>
+
+  <!-- MOQ Filter -->
+  <div class="filter-section">
+    <h3 class="filter-title">MOQ</h3>
+    <div class="checkbox-group">
+      @for (moq of moqs; track moq.value) {
+      <div class="checkbox-item">
+        <p-checkbox name="moq" [value]="moq.value" [(ngModel)]="selectedMoqs">
+        </p-checkbox>
+        <label>{{ moq.label }}</label>
+      </div>
+      }
+    </div>
+  </div>
+
+  <!-- Price Range Filter -->
+  <div class="filter-section">
+    <h3 class="filter-title">Price Range ($)</h3>
+    <div class="slider-container">
+      <p-slider [(ngModel)]="priceRange" [range]="true" [min]="minPrice" [max]="maxPrice" [step]="50">
+      </p-slider>
+      <div class="price-range-display">
+        {{ priceRange[0] | currency }} - {{ priceRange[1] | currency }}
+      </div>
+    </div>
+  </div>
+
+  <!-- Filter Actions -->
+  <div class="filter-actions">
+    <p-button label="Apply Filters" (onClick)="applyFilters()"></p-button>
+    <p-button label="Reset" styleClass="p-button-secondary" (onClick)="resetFilters()"></p-button>
+  </div>
+</div>

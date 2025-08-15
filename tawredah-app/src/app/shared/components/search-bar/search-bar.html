@@ -1,0 +1,13 @@
+<div class="card flex flex-col md:flex-row gap-4">
+  <p-inputgroup>
+    <p-button label="Sort by" (click)="menu.toggle($event)" />
+    <input pInputText placeholder="Search..." />
+    <p-inputgroup-addon>
+      <p-button icon="pi pi-search" severity="secondary" variant="text" />
+    </p-inputgroup-addon>
+  </p-inputgroup>
+  <p-menu #menu [model]="items" popup styleClass="!min-w-fit" />
+
+
+
+</div>

@@ -91,6 +91,7 @@ export const routes: Routes = [
           ),
       },
     ]
+
   },
 
 
@@ -105,7 +106,8 @@ export const routes: Routes = [
           import('./pages/login.page/login.page').then((m) => m.LoginPage),
       },
       {
-        path: 'register', canDeactivate: [formDeactivationGuard],
+        path: 'register',
+        canDeactivate: [formDeactivationGuard],
         loadComponent: () =>
           import('./pages/register.page/register.page').then(
             (m) => m.RegisterPage

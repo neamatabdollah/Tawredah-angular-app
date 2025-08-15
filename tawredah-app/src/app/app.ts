@@ -8,6 +8,7 @@ import { LoadingComponent } from "./shared/components/loading/loading.component"
 import { MessageService } from 'primeng/api';
 import { ToastModule } from 'primeng/toast';
 
+
 @Component({
   standalone: true,
   selector: 'app-root',

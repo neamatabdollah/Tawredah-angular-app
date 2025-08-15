@@ -1,0 +1,89 @@
+.sidebar-filter-container {
+  width: 280px;
+  padding: 1.5rem;
+  background-color: var(--surface-card);
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  font-family: var(--font-family);
+}
+
+.welcome-section {
+  margin-bottom: 1.5rem;
+
+  h3 {
+    color: var(--text-color);
+    font-size: 1.1rem;
+    font-weight: 500;
+    margin: 0;
+  }
+}
+
+.filter-section {
+  margin-bottom: 1.5rem;
+
+  .filter-title {
+    color: var(--text-color);
+    font-size: 1rem;
+    font-weight: 500;
+    margin-bottom: 0.75rem;
+  }
+}
+
+.checkbox-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.checkbox-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+
+  label {
+    color: var(--text-color-secondary);
+    font-size: 0.9rem;
+    cursor: pointer;
+  }
+}
+
+.slider-container {
+  padding: 0.5rem 0;
+
+  .price-range-display {
+    text-align: center;
+    margin-top: 0.5rem;
+    color: var(--text-color-secondary);
+    font-size: 0.9rem;
+  }
+}
+
+.filter-actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+
+  button {
+    flex: 1;
+  }
+}
+
+/* PrimeNG Overrides */
+::ng-deep .p-checkbox .p-checkbox-box {
+  width: 18px;
+  height: 18px;
+}
+
+::ng-deep .p-checkbox .p-checkbox-icon {
+  font-size: 12px;
+}
+
+::ng-deep .p-slider {
+  .p-slider-range {
+    background: var(--primary-color);
+  }
+
+  .p-slider-handle {
+    border: 2px solid var(--primary-color);
+  }
+}

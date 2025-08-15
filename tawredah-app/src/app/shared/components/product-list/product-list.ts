@@ -24,13 +24,6 @@ export class ProductListComponent {
   currentPage = signal(0);
   first = signal(0);
 
-  sortOptions = [
-    { label: 'Price: Low to High', value: 'low-high' },
-    { label: 'Price: High to Low', value: 'high-low' },
-    { label: 'Rating', value: 'rating' },
-    { label: 'Newest', value: 'newest' },
-  ];
-
   get visibleCards() {
     const start = this.currentPage() * this.rowsPerPage;
     const end = start + this.rowsPerPage;

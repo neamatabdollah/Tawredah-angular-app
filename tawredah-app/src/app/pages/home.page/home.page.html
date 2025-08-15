@@ -1,21 +1,26 @@
-<section class="home-page w-full" data-aos="fade-right" data-aos-delay="200">
-    <p-galleria [value]="images" [showIndicatorsOnItem]="true" [showThumbnails]="false" [showItemNavigators]="true"
-        [circular]="true" [autoPlay]="true" [containerStyle]="{ 'width': '100%'   }" class="galleria">
+
+<section class="home-page w-full">
+    <app-navbar-general-component />
+    <p-galleria [value]="images"  [showIndicatorsOnItem]="true" [showThumbnails]="false"
+        [showItemNavigators]="true" [circular]="true" [autoPlay]="true" [containerStyle]="{ 'width': '100%'   }"
+        class="galleria">
+
         <ng-template pTemplate="item" let-item class="galleria-container">
             <img [src]="item.itemImageSrc" style="width: 100%; display: block; height: 70vh;" />
         </ng-template>
     </p-galleria>
 
-    <div class="container pt-7">
-        <div class="trending-product" data-aos="fade-in" data-aos-delay="100">
-            <div class="flex justify-content-between align-items-center">
-                <h2 data-aos="fade-up" data-aos-delay="100">Trending Products</h2>
+  <h2 data-aos="fade-up" data-aos-delay="100">Trending Products</h2>
+    <div class="container pt-7" >
+        <div class="trending-product">
+            <div class="flex justify-content-between align-items-center" >
+                <h2>Trending Products</h2>
                 <a>View all ></a>
             </div>
             <div class="trending-card-container ">
                 <div class="trending-card-container">
-                    <p-carousel [value]="images" [numVisible]="4" [numScroll]="1" [circular]="true">
-                        <ng-template pTemplate="item">
+                    <p-carousel [value]="images" [numVisible]="4" [numScroll]="1" [circular]="true" [responsiveOptions]="responsiveOptions">
+                        <ng-template pTemplate="item" >
                             <app-product-card />
                         </ng-template>
                     </p-carousel>
@@ -27,18 +32,17 @@
 
         <div class="requested-product pt-5" data-aos="fade-in" data-aos-delay="100">
             <div class="flex justify-content-between align-items-center">
-                <h2 data-aos="fade-up" data-aos-delay="100">Requested Products</h2>
+                <h2>Requested Products</h2>
                 <a>View all ></a>
             </div>
             <div class="requested-card-container ">
                 <div class="requested-card-container">
-                    <p-carousel [value]="images" [numVisible]="4" [numScroll]="1" [circular]="true">
+                    <p-carousel [value]="images" [numVisible]="4" [numScroll]="1" [circular]="true" [responsiveOptions]="responsiveOptions">
                         <ng-template pTemplate="item">
                             <app-product-card />
                         </ng-template>
                     </p-carousel>
                 </div>
-
             </div>
         </div>
     </div>
