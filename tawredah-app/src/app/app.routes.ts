@@ -93,9 +93,15 @@ export const routes: Routes = [
     ]
 
   },
+    {
+    path: 'requested-products-details',
+    loadComponent: () =>
+      import(
+        './pages/requested-product-details.page/requested-product-details.page'
+      ).then((m) => m.RequestedProductDetailsPage),
+  },
+  // Auth layout group
 
-
-  // Auth layout
   {
     path: '',
     component: AuthLayout,
