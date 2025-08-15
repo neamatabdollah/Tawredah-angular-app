@@ -63,4 +63,24 @@ export class NavbarLandingComponent {
   ngOnInit() {
     this.onResize();
   }
+
+  // Close dropdown on outside click
+  @HostListener('document:click', ['$event'])
+  onClickOutside(event: Event) {
+    const target = event.target as HTMLElement;
+
+    if (this.menuOpen && this.isTabletOrMobile) {
+      const menuElement = document.querySelector('.dropdown-menu');
+      const toggleButton = document.querySelector('.menu-btn');
+
+      if (
+        menuElement &&
+        !menuElement.contains(target) &&
+        toggleButton &&
+        !toggleButton.contains(target)
+      ) {
+        this.menuOpen = false;
+      }
+    }
+  }
 }
