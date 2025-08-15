@@ -6,7 +6,6 @@ import { AvatarModule } from 'primeng/avatar';
 import { TagModule } from 'primeng/tag';
 import { IconFieldModule } from 'primeng/iconfield';
 import { InputTextModule } from 'primeng/inputtext';
-import { NavbarGeneralComponent } from "../../../shared/components/navbar-general-component/navbar-general-component";
 import { FormsModule } from '@angular/forms';
 
 @Component({
@@ -19,7 +18,6 @@ import { FormsModule } from '@angular/forms';
     TagModule,
     IconFieldModule,
     InputTextModule,
-    NavbarGeneralComponent,
     FormsModule
 ],
   templateUrl: './profile-page.html',

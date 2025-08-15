@@ -17,6 +17,8 @@ import { provideHttpClient } from '@angular/common/http';
 
 import Material from '@primeuix/themes/material';
 import { provideStore } from '@ngrx/store';
+import { getStorage, provideStorage } from '@angular/fire/storage';
+
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -79,6 +81,7 @@ export const appConfig: ApplicationConfig = {
       },
     }),
     provideStore(),
+    provideStorage(() => getStorage()),
     provideAnimationsAsync()
   ],
 };

@@ -15,6 +15,7 @@ export class NavbarGeneralComponent {
   menuOpen = false;
 
   allNavItems = [
+
     { name: 'Home', menuName: 'Home', link: '/home', icon: 'pi pi-home' },
     {
       name: 'Search',
@@ -28,6 +29,7 @@ export class NavbarGeneralComponent {
     //   link: '/services',
     //   icon: 'pi pi-info-circle',
     // },
+
     {
       name: 'Wishlist',
       menuName: 'Wishlist',
