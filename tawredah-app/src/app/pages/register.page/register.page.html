@@ -1,8 +1,8 @@
 @if (isRoleChosen()) {
 <i class="pi pi-home absolute navigator-btn" (click)="goToHome()" pTooltip="Back to home"></i>
-<div class="register-page border-round-2xl">
+<div class="register-page border-round-2xl flex">
     @if (isLoading()) {
-    <div class="loading-overlay">
+    <div class="loading-overlay z-4">
         <div class="spinner"></div>
     </div>
     }
@@ -229,10 +229,7 @@
             <p class="text-center" (click)="goToLogin()">or already have an account <b>sign-in</b></p>
         </form>
     </div>
-
-    <!-- <p-button type="button" (click)="showContrast()" label="Contrast" severity="contrast" /> -->
-
-    <div class="card flex justify-center gap-2">
+    <div class="card flex justify-center gap-2 z-5">
         <p-toast />
     </div>
 

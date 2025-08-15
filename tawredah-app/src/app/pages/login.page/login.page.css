@@ -85,10 +85,12 @@ small {
   border: 2px solid rgba(0, 0, 0, 0.1);
   padding: 0.5rem;
   border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.5);
 }
 
 .navigator-btn:hover {
   scale: 1.1;
+  background-color: rgba(255, 255, 255, 0.7);
 }
 
 b {

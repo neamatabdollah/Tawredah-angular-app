@@ -19,8 +19,8 @@ export class NavbarLandingComponent {
     { name: 'About', link: '/about', icon: 'pi pi-info-circle' },
     { name: 'Products', link: '/products', icon: 'pi pi-box' },
     { name: 'Contact', link: '/contact', icon: 'pi pi-phone' },
-    { name: 'Login', link: '/login', icon: 'pi pi-user' },
-    { name: 'Register', link: '/register', icon: 'pi pi-user-plus' },
+    // { name: 'Login', link: '/login', icon: 'pi pi-user' },
+    // { name: 'Register', link: '/register', icon: 'pi pi-user-plus' },
   ];
 
   get mainNavItems() {

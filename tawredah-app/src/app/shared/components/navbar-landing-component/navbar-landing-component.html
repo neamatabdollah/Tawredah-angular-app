@@ -23,16 +23,12 @@
     }
 
     <!-- Login/Register Links (Desktop) -->
-    @if (!isTabletOrMobile) {
+    <!-- @if (!isTabletOrMobile && !isLoggedIn) {
     <div class="auth-links">
-      <a [routerLink]="'/login'" class="auth-link"
-        ><i class="pi pi-sign-in"></i> Login</a
-      >
-      <a [routerLink]="'/register'" class="auth-link"
-        ><i class="pi pi-user-plus"></i> Register</a
-      >
+      <a [routerLink]="'/login'" class="auth-link"><i class="pi pi-sign-in"></i> Login</a>
+      <a [routerLink]="'/register'" class="auth-link"><i class="pi pi-user-plus"></i> Register</a>
     </div>
-    }
+    } -->
 
     <!-- Theme Toggle (All sizes) -->
     <button class="theme-btn" (click)="toggleTheme()">
@@ -40,30 +36,24 @@
     </button>
 
     <!-- Tablet Auth Links -->
-    @if (isTablet) {
+    <!-- @if (isTablet && !isLoggedIn) {
     <div class="tablet-auth">
-      <a [routerLink]="'/login'" class="auth-link"
-        ><i class="pi pi-sign-in"></i> Login</a
-      >
-      <a [routerLink]="'/register'" class="auth-link"
-        ><i class="pi pi-user-plus"></i> Register</a
-      >
+      <a [routerLink]="'/login'" class="auth-link"><i class="pi pi-sign-in"></i> Login</a>
+      <a [routerLink]="'/register'" class="auth-link"><i class="pi pi-user-plus"></i> Register</a>
     </div>
-    }
+    } -->
 
     <!-- Mobile Menu Button -->
     @if (isTabletOrMobile) {
     <button class="menu-btn" (click)="toggleMenu()">
-      <i class="pi pi-bars"></i></button
-    >}
+      <i class="pi pi-bars"></i></button>}
   </div>
 
   <!-- Mobile & Tablet Dropdown Menu -->
   @if (menuOpen && isTabletOrMobile) {
   <div class="dropdown-menu">
     @for (item of isMobile ? allNavItems : mainNavItems; track item.link) {
-    <a [routerLink]="item.link" class="dropdown-link" (click)="toggleMenu()"
-      ><i class="{{ item.icon }}"></i>
+    <a [routerLink]="item.link" class="dropdown-link" (click)="toggleMenu()"><i class="{{ item.icon }}"></i>
       {{ item.name }}
     </a>
     }

@@ -116,6 +116,14 @@ export const routes: Routes = [
 
   // Not Found Layout
   {
+    path: 'not-authorized',
+    loadComponent: () =>
+      import('./pages/not-autherized.page/not-autherized.page.component').then(
+        (m) => m.NotAutherizedPageComponent
+      ),
+  },
+  // Not Found Layout
+  {
     path: '**',
     loadComponent: () =>
       import('./pages/not-found.page/not-found.page').then(
