@@ -21,7 +21,7 @@
         <div>
             <p-floatlabel variant="on">
                 <p-password [inputStyle]="{'border':'0'}" name="password" formControlName="password" [toggleMask]="true"
-                    class="login-input" />
+                    [feedback]="false" class="login-input" />
                 <label for="password">Password</label>
             </p-floatlabel>
             @if (loginForm.get('password')?.touched &&loginForm.get('password')?.errors) {
