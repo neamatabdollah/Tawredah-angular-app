@@ -38,14 +38,16 @@ $highlight-color: var(--brand-primary-color-hover);
     color: $light-text;
 
     .hero-title {
-      font-size: 64px !important;
-      color: #2e2e2e;
+      font-size: 100px !important;
+      color: white;
+      margin-bottom: -10px;
       // font-weight: 900 !important;
     }
     .hero-subtitle {
       font-size: 32px;
+      // font-weight: 500;
       color: white;
-      // margin-bottom: 90px;
+      margin-bottom: 60px;
     }
     // .explore-btn {
     //   background-color: var(--brand-primary-color);
@@ -266,11 +268,13 @@ $highlight-color: var(--brand-primary-color-hover);
       padding: 1.5rem;
 
       .hero-title {
-        font-size: 2rem !important;
+        font-size: 55px !important;
+        margin-bottom: -5px;
       }
 
       .hero-subtitle {
-        font-size: 1.25rem;
+        font-size: 1rem;
+        margin-bottom: 30px;
       }
 
       .explore-btn {
@@ -349,11 +353,12 @@ $highlight-color: var(--brand-primary-color-hover);
       padding: 1rem;
 
       .hero-title {
-        font-size: 1.5rem !important;
+        font-size: 35px !important;
       }
 
       .hero-subtitle {
-        font-size: 0.75rem;
+        font-size: 0.7rem;
+        margin-bottom: 20px;
       }
 
       .explore-btn {
