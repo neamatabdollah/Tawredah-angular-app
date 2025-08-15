@@ -16,8 +16,11 @@ export const routes: Routes = [
       import('./pages/home.page/home.page').then((m) => m.HomePage),
   },
   {
-    path:'productDetails',
-    loadComponent:()=> import ('./pages/product-details.page/product-details-page/product-details-page').then((m)=>m.ProductDetailsPage)
+    path: 'productDetails',
+    loadComponent: () =>
+      import(
+        './pages/product-details.page/product-details-page/product-details-page'
+      ).then((m) => m.ProductDetailsPage),
   },
   {
     path: 'profile',
@@ -59,18 +62,25 @@ export const routes: Routes = [
       import('./pages/checkout.page/checkout.page').then((m) => m.CheckoutPage),
   },
   {
+    path: 'past-orders',
+    loadComponent: () =>
+      import('./pages/past-orders.page/past-orders.page').then(
+        (m) => m.PastOrdersPage
+      ),
+  },
+  {
     path: 'requested-products',
     loadComponent: () =>
       import('./pages/requested-product.page/requested-product.page').then(
         (m) => m.RequestedProductsPage
       ),
   },
-    {
+  {
     path: 'requested-products-form',
     loadComponent: () =>
-      import('./pages/requested-product-form.page/requested-product-form.page').then(
-        (m) => m.RequestedProductFormPage
-      ),
+      import(
+        './pages/requested-product-form.page/requested-product-form.page'
+      ).then((m) => m.RequestedProductFormPage),
   },
   // Auth layout group
   {
@@ -83,7 +93,8 @@ export const routes: Routes = [
           import('./pages/login.page/login.page').then((m) => m.LoginPage),
       },
       {
-        path: 'register', canDeactivate: [formDeactivationGuard],
+        path: 'register',
+        canDeactivate: [formDeactivationGuard],
         loadComponent: () =>
           import('./pages/register.page/register.page').then(
             (m) => m.RegisterPage

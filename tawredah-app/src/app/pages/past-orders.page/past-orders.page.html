@@ -1,1 +1,25 @@
-<p>past-orders.page works!</p>
+<app-navbar-general-component></app-navbar-general-component>
+<div class="past-orders">
+  <h1>Past Orders</h1>
+
+  <div *ngIf="orders.length > 0; else noOrders">
+    <div class="order-card" *ngFor="let order of orders">
+      <div class="order-header">
+        <span class="order-id">Order #{{ order.id }}</span>
+        <span class="order-status" [ngClass]="order.status.toLowerCase()">
+          {{ order.status }}
+        </span>
+      </div>
+
+      <div class="order-details">
+        <p><strong>Date:</strong> {{ order.date | date : "mediumDate" }}</p>
+        <p><strong>Items:</strong> {{ order.itemsCount }}</p>
+        <p><strong>Total:</strong> {{ order.total | currency : "EGP" }}</p>
+      </div>
+    </div>
+  </div>
+
+  <ng-template #noOrders>
+    <p class="empty-message">You have no past orders.</p>
+  </ng-template>
+</div>
