@@ -41,6 +41,11 @@
   /* Secondary Option */
   --color-secondary-option: #00BFA6;
 
+  /* notifications */
+  --unread-notification: #ffecec;
+  --read-notification: #f0f8ff;
+
+
   /* Font */
   --font-family: 'poppins', sans-serif;
   --font-size: 16px;
@@ -81,6 +86,10 @@
 
   /* Secondary Option */
   --color-secondary-option: #00BFA6;
+
+  /* notifications */
+  --unread-notification: #5a2a2a;
+  --read-notification: #0b241c;
 
   /* Font */
   --font-family: 'poppins', sans-serif;

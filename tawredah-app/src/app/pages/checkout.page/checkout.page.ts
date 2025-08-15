@@ -4,9 +4,17 @@ import { FormsModule } from '@angular/forms';
 import { ButtonModule } from 'primeng/button';
 import { NavbarGeneralComponent } from '../../shared/components/navbar-general-component/navbar-general-component';
 import { CartService } from '../../shared/services/cart-service';
+import { ToastModule } from 'primeng/toast';
+// import { MessageService } from 'primeng/api';
 @Component({
   selector: 'app-checkout.page',
-  imports: [CommonModule, FormsModule, ButtonModule, NavbarGeneralComponent],
+  imports: [
+    CommonModule,
+    FormsModule,
+    ButtonModule,
+    NavbarGeneralComponent,
+    ToastModule,
+  ],
   templateUrl: './checkout.page.html',
   styleUrl: './checkout.page.scss',
 })
@@ -33,7 +41,10 @@ export class CheckoutPage {
     cvv: '',
   };
 
-  constructor(private cartService: CartService) {}
+  constructor(
+    private cartService: CartService,
+    // private messageService: MessageService
+  ) {}
 
   ngOnInit(): void {
     // Subscribe to cart items
@@ -75,5 +86,12 @@ export class CheckoutPage {
 
     alert('✅ Your order has been placed successfully!');
     this.cartService.clearCart();
+    // this.messageService.add({
+    //   severity: 'success',
+    //   summary: 'Order Placed',
+    //   detail: '✅ Your order has been placed successfully!',
+    // });
+
+    // this.cartService.clearCart();
   }
 }

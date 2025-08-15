@@ -1,146 +1,228 @@
 <app-navbar-general-component></app-navbar-general-component>
-
-<section class="checkout">
-  <div class="checkout-header">
-    <h1>Checkout</h1>
-    <p>Complete your order by providing your details below.</p>
-  </div>
-
-  <div class="checkout-content">
-    <!-- LEFT SIDE: FORM SECTIONS -->
-    <div class="checkout-form">
-      <!-- Shipping Details -->
-      <div class="form-section">
-        <h3>Shipping Information</h3>
-        <div class="form-group">
-          <label>Full Name</label>
-          <input
-            type="text"
-            [(ngModel)]="shippingDetails.name"
-            placeholder="Enter your name"
-          />
-        </div>
-        <div class="form-group">
-          <label>Address</label>
-          <input
-            type="text"
-            [(ngModel)]="shippingDetails.address"
-            placeholder="Street address"
-          />
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label>City</label>
-            <input
-              type="text"
-              [(ngModel)]="shippingDetails.city"
-              placeholder="City"
-            />
-          </div>
-          <div class="form-group">
-            <label>Postal Code</label>
-            <input
-              type="text"
-              [(ngModel)]="shippingDetails.postalCode"
-              placeholder="Postal code"
-            />
-          </div>
-        </div>
-        <div class="form-group">
-          <label>Phone Number</label>
-          <input
-            type="tel"
-            [(ngModel)]="shippingDetails.phone"
-            placeholder="+20 123 456 7890"
-          />
-        </div>
-      </div>
-
-      <!-- Payment Method -->
-      <div class="form-section">
-        <h3>Payment Method</h3>
-        <label class="radio-option">
-          <input
-            type="radio"
-            name="payment"
-            value="cod"
-            [(ngModel)]="paymentMethod"
-          />
-          Cash on Delivery
-        </label>
-        <label class="radio-option">
-          <input
-            type="radio"
-            name="payment"
-            value="card"
-            [(ngModel)]="paymentMethod"
-          />
-          Credit/Debit Card
-        </label>
-      </div>
-
-      <!-- Payment Details -->
-      <div class="form-section" *ngIf="paymentMethod === 'card'">
-        <h2>Payment Details</h2>
-        <div class="form-group">
-          <label>Card Number</label>
-          <input
-            type="text"
-            [(ngModel)]="paymentDetails.cardNumber"
-            placeholder="1234 5678 9012 3456"
-          />
-        </div>
-        <div class="form-group">
-          <label>Name on Card</label>
-          <input
-            type="text"
-            [(ngModel)]="paymentDetails.cardName"
-            placeholder="Full name"
-          />
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label>Expiry Date</label>
-            <input
-              type="text"
-              [(ngModel)]="paymentDetails.expiry"
-              placeholder="MM/YY"
-            />
-          </div>
-          <div class="form-group">
-            <label>CVV</label>
-            <input
-              type="text"
-              [(ngModel)]="paymentDetails.cvv"
-              placeholder="123"
-            />
-          </div>
-        </div>
-      </div>
+<form #checkoutForm="ngForm" (ngSubmit)="placeOrder()" novalidate>
+  <section class="checkout">
+    <div class="checkout-header">
+      <h1>Checkout</h1>
+      <p>Complete your order by providing your details below.</p>
     </div>
 
-    <!-- RIGHT SIDE: ORDER SUMMARY -->
-    <div class="checkout-summary">
-      <h2>Order Summary</h2>
-      <div class="summary-item">
-        <span>Subtotal</span>
-        <span>{{ getSubtotal() | currency : "EGP" }}</span>
+    <div class="checkout-content">
+      <!-- LEFT SIDE: FORM SECTIONS -->
+      <div class="checkout-form">
+        <!-- Shipping Details -->
+        <div class="form-section">
+          <h3>Shipping Information</h3>
+          <div class="form-group">
+            <label>Full Name <small>*</small></label>
+            <input
+              type="text"
+              name="name"
+              [(ngModel)]="shippingDetails.name"
+              placeholder="Enter your name"
+              required
+              minlength="3"
+              #nameRef="ngModel"
+            />
+            <small *ngIf="nameRef.invalid && nameRef.touched" class="error-msg">
+              Name is required (min 3 characters).
+            </small>
+          </div>
+
+          <div class="form-group">
+            <label>Address <small>*</small></label>
+            <input
+              type="text"
+              name="address"
+              [(ngModel)]="shippingDetails.address"
+              placeholder="Street address"
+              required
+              minlength="5"
+              #addressRef="ngModel"
+            />
+            <small
+              *ngIf="addressRef.invalid && addressRef.touched"
+              class="error-msg"
+            >
+              Address is required (min 5 characters).
+            </small>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>City <small>*</small></label>
+              <input
+                type="text"
+                name="city"
+                [(ngModel)]="shippingDetails.city"
+                placeholder="City"
+                required
+                #cityRef="ngModel"
+              />
+              <small
+                *ngIf="cityRef.invalid && cityRef.touched"
+                class="error-msg"
+              >
+                City is required.
+              </small>
+            </div>
+
+            <div class="form-group">
+              <label>Postal Code</label>
+              <input
+                type="text"
+                name="postalCode"
+                [(ngModel)]="shippingDetails.postalCode"
+                placeholder="Postal code"
+              />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Phone Number <small>*</small></label>
+            <input
+              type="tel"
+              name="phone"
+              [(ngModel)]="shippingDetails.phone"
+              placeholder="+20 123 456 7890"
+              required
+              pattern="^\+?\d{7,15}$"
+              #phoneRef="ngModel"
+            />
+            <small
+              *ngIf="phoneRef.invalid && phoneRef.touched"
+              class="error-msg"
+            >
+              Enter a valid phone number.
+            </small>
+          </div>
+        </div>
+
+        <!-- Payment Method -->
+        <div class="form-section">
+          <h3>Payment Method</h3>
+          <label class="radio-option">
+            <input
+              type="radio"
+              name="payment"
+              value="cod"
+              [(ngModel)]="paymentMethod"
+            />
+            Cash on Delivery
+          </label>
+          <label class="radio-option">
+            <input
+              type="radio"
+              name="payment"
+              value="card"
+              [(ngModel)]="paymentMethod"
+            />
+            Credit/Debit Card
+          </label>
+        </div>
+
+        <!-- Payment Details -->
+        <div class="form-section" *ngIf="paymentMethod === 'card'">
+          <h2>Payment Details</h2>
+          <div class="form-group">
+            <label>Card Number <small>*</small></label>
+            <input
+              type="text"
+              name="cardNumber"
+              [(ngModel)]="paymentDetails.cardNumber"
+              placeholder="1234 5678 9012 3456"
+              required
+              pattern="^\d{16}$"
+              #cardNumberRef="ngModel"
+            /><small
+              *ngIf="cardNumberRef.invalid && cardNumberRef.touched"
+              class="error-msg"
+            >
+              Card number must be 16 digits.
+            </small>
+          </div>
+
+          <div class="form-group">
+            <label>Name on Card <small>*</small></label>
+            <input
+              type="text"
+              name="cardName"
+              [(ngModel)]="paymentDetails.cardName"
+              placeholder="Full name"
+              required
+              #cardNameRef="ngModel"
+            />
+            <small
+              *ngIf="cardNameRef.invalid && cardNameRef.touched"
+              class="error-msg"
+            >
+              Name on card is required.
+            </small>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Expiry Date <small>*</small></label>
+              <input
+                type="text"
+                name="expiry"
+                [(ngModel)]="paymentDetails.expiry"
+                placeholder="MM/YY"
+                required
+                pattern="^(0[1-9]|1[0-2])\/\d{2}$"
+                #expiryRef="ngModel"
+              />
+              <small
+                *ngIf="expiryRef.invalid && expiryRef.touched"
+                class="error-msg"
+              >
+                Format must be MM/YY.
+              </small>
+            </div>
+
+            <div class="form-group">
+              <label>CVV <small>*</small></label>
+              <input
+                type="text"
+                name="cvv"
+                [(ngModel)]="paymentDetails.cvv"
+                placeholder="123"
+                required
+                pattern="^\d{3,4}$"
+                #cvvRef="ngModel"
+              />
+              <small *ngIf="cvvRef.invalid && cvvRef.touched" class="error-msg">
+                CVV must be 3–4 digits.
+              </small>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="summary-item">
-        <span>Shipping</span>
-        <span>{{ shippingPrice  | currency : "EGP" }}</span>
+
+      <!-- RIGHT SIDE: ORDER SUMMARY -->
+      <div class="checkout-summary">
+        <h2>Order Summary</h2>
+        <div class="summary-item">
+          <span>Subtotal</span>
+          <span>{{ getSubtotal() | currency : "EGP" }}</span>
+        </div>
+        <div class="summary-item">
+          <span>Shipping</span>
+          <span>{{ shippingPrice | currency : "EGP" }}</span>
+        </div>
+        <div class="summary-item total">
+          <span>Total</span>
+          <span>{{ getTotal() | currency : "EGP" }}</span>
+        </div>
+
+        <button
+          type="button"
+          class="checkout-btn btn btn-primary"
+          [disabled]="checkoutForm.invalid"
+          (click)="placeOrder()"
+        >
+          <i class="pi pi-check"></i> Place Order
+        </button>
       </div>
-      <div class="summary-item total">
-        <span>Total</span>
-        <span>{{ getTotal() | currency : "EGP" }}</span>
-      </div>
-      <button
-        type="button"
-        class="checkout-btn btn btn-primary"
-        (click)="placeOrder()"
-      >
-        <i class="pi pi-check"></i> Place Order
-      </button>
     </div>
-  </div>
-</section>
+  </section>
+</form>
