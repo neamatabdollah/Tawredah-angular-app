@@ -138,6 +138,23 @@ export class NavbarGeneralComponent {
   // Close dropdown on outside click
   @HostListener('document:click', ['$event'])
   onClickOutside(event: Event) {
+    const target = event.target as HTMLElement;
+
+    // Always close dropdown on outside click
     this.isDropdownOpen = false;
+    // Close mobile menu if open and click is outside it and outside the menu button
+    if (this.menuOpen && this.isTabletOrMobile) {
+      const menuElement = document.querySelector('.dropdown-menu'); // Mobile menu container
+      const toggleButton = document.querySelector('.menu-btn'); // Mobile menu button
+
+      if (
+        menuElement &&
+        !menuElement.contains(target) &&
+        toggleButton &&
+        !toggleButton.contains(target)
+      ) {
+        this.menuOpen = false;
+      }
+    }
   }
 }
