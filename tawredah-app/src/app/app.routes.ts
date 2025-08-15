@@ -82,6 +82,13 @@ export const routes: Routes = [
         './pages/requested-product-form.page/requested-product-form.page'
       ).then((m) => m.RequestedProductFormPage),
   },
+    {
+    path: 'requested-products-details',
+    loadComponent: () =>
+      import(
+        './pages/requested-product-details.page/requested-product-details.page'
+      ).then((m) => m.RequestedProductDetailsPage),
+  },
   // Auth layout group
   {
     path: '',
