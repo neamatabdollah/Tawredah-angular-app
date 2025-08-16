@@ -50,6 +50,7 @@ interface Review {
 
 
 export class ProductDetailsPage {
+  
   images = [
     { itemImageSrc: 'landing/herof.jpg', thumbnailImageSrc: 'landing/herof.jpg' },
     { itemImageSrc: 'landing/herofo.jpg', thumbnailImageSrc: 'landing/herofo.jpg' },
@@ -59,6 +60,13 @@ export class ProductDetailsPage {
     { itemImageSrc: 'landing/hero.jpg', thumbnailImageSrc: 'landing/hero.jpg'},
     { itemImageSrc: 'landing/hero.jpg', thumbnailImageSrc: 'landing/hero.jpg' }
   ];
+  quantityOptions = [
+  { quantity: 30, unitPrice: 0.88, totalPrice: 26.40 },
+  { quantity: 60, unitPrice: 0.67, totalPrice: 40.20 },
+  { quantity: 90, unitPrice: 0.60, totalPrice: 54.00 },
+  { quantity: 120, unitPrice: 0.57, totalPrice: 68.40 },
+  { quantity: 240, unitPrice: 0.43, totalPrice: 103.20 }
+];
 
   colors = [{ label: 'Brown', value: 'brown' },{label:'Red'}];
   sizes = [{ label: 'Large', value: 'large' } ,{label:'small'},{label:'medium'}];
@@ -69,16 +77,18 @@ export class ProductDetailsPage {
   selectedExtra = 'none';
 
 
-quantityOptions = [
-  { quantity: 30, unitPrice: 0.88, totalPrice: 26.40 },
-  { quantity: 60, unitPrice: 0.67, totalPrice: 40.20 },
-  { quantity: 90, unitPrice: 0.60, totalPrice: 54.00 },
-  { quantity: 120, unitPrice: 0.57, totalPrice: 68.40 },
-  { quantity: 240, unitPrice: 0.43, totalPrice: 103.20 }
-];
+
 
 selectedQuantity = this.quantityOptions[0];
+showAll = false;
+get displayedReviews() {
+    return this.showAll ? this.reviews : this.reviews.slice(0, 2);
+  }
 
+  toggleShowAll() {
+    this.showAll = !this.showAll;
+  }
+  responsiveOptions: any[] = [];
 
 reviews: Review[] = [
   {
@@ -132,19 +142,6 @@ reviews: Review[] = [
     },
     
   ];
-
-  showAll = false;
-
-  get displayedReviews() {
-    return this.showAll ? this.reviews : this.reviews.slice(0, 2);
-  }
-
-  toggleShowAll() {
-    this.showAll = !this.showAll;
-  }
-
-
-  responsiveOptions: any[] = [];
 
 ngOnInit() {
   this.responsiveOptions = [
