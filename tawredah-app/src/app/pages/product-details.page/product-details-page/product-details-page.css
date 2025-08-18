@@ -162,8 +162,52 @@ li{
 .edit-btn{
   background-color: #007bff;
   border: none;
-  padding: 5px 15px;
+
   cursor: pointer;
   font-size: 16px;
-  border-radius: 6px;
+  border-radius: 80px;
+}
+.add-price-container input{
+  border: none;
+  padding: 15px 20px;
+  border-radius: 8px;
+}
+
+
+.price-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: .5rem;
+}
+
+.total {
+  font-weight: bold;
+  color: #3f51b5;
+}
+.custom-container{
+  width: 70%;
+  margin: auto;
+}
+.edit-mode-btn button{
+  color: white;
+  font-size: 20px;
+  border-radius: 80px;
+  border: none;
+  cursor: pointer;
+
+}
+.close-img{
+  width: 15px;
+  height: 15px;
+  padding: 10px;
+  border-radius: 50%;
+  top: -3px;
+  right: -3px;
+}
+@media (max-width:992px) {
+  .custom-container{
+    width: 90%;
+    margin: auto;
+  }
 }

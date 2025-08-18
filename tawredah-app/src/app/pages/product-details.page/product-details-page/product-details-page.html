@@ -1,215 +1,396 @@
-<app-navbar-general-component />
-<div class=" grid product-details-container  pt-5 m-0 ">
-    <div class="col-12 md:col-6">
-        <p-galleria [value]="images" [showThumbnails]="true" [thumbnailsPosition]="'bottom'"
-            [containerStyle]="{ 'max-width': '100%' }" [numVisible]="4">
-            <ng-template pTemplate="item" let-item>
-                <img [src]="item.itemImageSrc" class="main-image" />
-            </ng-template>
-            <ng-template pTemplate="thumbnail" let-item>
-                <img [src]="item.thumbnailImageSrc" class="thumb-image px-3" />
-            </ng-template>
-        </p-galleria>
-        <div class="mt-5">
-            <h3> Manufacturer Information</h3>
-            <div class="flex gap-5 align-items-center mt-3">
-                <div class="Manufacturer-img">
-                    <img src="/favicon_io-icon/android-chrome-512x512.png" alt="">
-                </div>
-                <div>
-                    <h4>Borg el Arab Factory</h4>
-                    <p>Borg el arab , Alexandria</p>
-                </div>
-                <div class="rating flex align-items-center gap-2">
-                    <i class="pi pi-star-fill"></i>
-                    <span>4.9 (1000+)</span>
-                </div>
-            </div>
-        </div>
-    </div>
+<div class="grid product-details-container pt-5 m-0">
+  <div [ngClass]="!isEditing ? 'col-12 md:col-6' : 'col-12'">
+    @if (!isEditing) {
+    <p-galleria [value]="images" [showThumbnails]="true" [thumbnailsPosition]="'bottom'"
+      [containerStyle]="{ 'max-width': '100%' }" [numVisible]="4">
+      <ng-template pTemplate="item" let-item>
+        <img [src]="item.itemImageSrc" class="main-image" />
+      </ng-template>
+      <ng-template pTemplate="thumbnail" let-item>
+        <img [src]="item.thumbnailImageSrc" class="thumb-image px-3" />
+      </ng-template>
+    </p-galleria>
 
-    <div class="col-12 md:col-6">
-        <div class="flex justify-content-between align-items-center">
-        <h2 class="product-title">Glass set 12 pieces</h2>
-        <button class="edit-btn btn-primary">Edit</button>
+    <div class="mt-5">
+      <h3>Manufacturer Information</h3>
+      <div class="flex gap-5 align-items-center mt-3">
+        <div class="Manufacturer-img">
+          <img src="/favicon_io-icon/android-chrome-512x512.png" alt="" />
         </div>
-
+        <div>
+          <h4>Borg el Arab Factory</h4>
+          <p>Borg el arab , Alexandria</p>
+        </div>
         <div class="rating flex align-items-center gap-2">
-            <i class="pi pi-star-fill"></i>
-            <span>4.9 (1000+)</span>
+          <i class="pi pi-star-fill"></i>
+          <span>4.9 (1000+)</span>
         </div>
-
-        <p class="description">
-            Elevate your table setting with this elegant 6-piece glass set, crafted from high-quality,
-            lead-free glass. Each piece boasts a timeless silhouette that fits comfortably in your hand,
-            making every sip a pleasure.
-        </p>
-
-        <div class="flex gap-2 flex-wrap mb-3">
-            <p-tag value="Trending"></p-tag>
-            <p-tag value="Best Seller" severity="success"></p-tag>
-        </div>
-        <div class="flex flex-column">
-            <p-select [options]="quantityOptions" [(ngModel)]="selectedQuantity" optionLabel="quantity" [filter]="true"
-                filterPlaceholder="Type in your quantity" class="quantity-dropdown">
-                <ng-template pTemplate="item" let-option>
-                    <div class="price-row">
-                        <div class="left-info">
-                            <span class="quantity">{{ option.quantity }}</span>
-                            <p-divider layout="vertical" type="solid"></p-divider>
-                            <span class="unit-price">{{ option.unitPrice | currency:'EUR':'symbol':'1.2-2'
-                                }}/piece</span>
-                        </div>
-                        <span class="total-price">{{ option.totalPrice | currency:'EUR':'symbol':'1.2-2' }}</span>
-                    </div>
-                </ng-template>
-
-                <ng-template pTemplate="selectedItem" let-option>
-                    <div class="price-row ">
-                        <div class="left-info">
-                            <span class="quantity">{{ option.quantity }}</span>
-                            <p-divider layout="vertical" type="solid"></p-divider>
-                            <span class="unit-price">{{ option.unitPrice | currency:'EUR':'symbol':'1.2-2'
-                                }}/piece</span>
-                        </div>
-                        <span class="total-price">{{ option.totalPrice | currency:'EUR':'symbol':'1.2-2' }}</span>
-                    </div>
-                </ng-template>
-            </p-select>
-
-            <small class="pt-2">Shipping and delivery not included.</small>
-        </div>
-
-
-        <div class="grid dropdowns mt-3">
-            <div class="col-12 md:col-4">
-                <label>Color</label>
-                <p-select class="custom-select p-0" [(ngModel)]="selectedColor" [options]="colors">
-                    @for (c of colors; track $index) {
-                    <option>{{ c.label }}</option>
-                    }
-                </p-select>
-            </div>
-            <div class="col-12 md:col-4">
-                <label>Size</label>
-                <p-select class="custom-select p-0" [(ngModel)]="selectedSize" [options]="sizes">
-                    @for (s of sizes; track $index) {
-                    <option>{{ s.label }}</option>
-                    }
-                </p-select>
-            </div>
-            <div class="col-12 md:col-4">
-                <label>Extras</label>
-                <p-select class="custom-select p-0" [(ngModel)]="selectedExtra" [options]="extras">
-                    @for (e of extras; track $index) {
-                    <option>{{ e.label }}</option>
-                    }
-                </p-select>
-            </div>
-        </div>
-
-        <div class="flex align-items-center mt-3 gap-2  ">
-            <div class="col-11 ">
-                <p-button label="Add to Cart" [style]="{'width':'100%'}" />
-            </div>
-            <div class="col-1">
-                <p-button icon="pi pi-heart" severity="secondary" text [style]="{'border':'0.25px solid gray'}" />
-            </div>
-        </div>
-        <hr class="my-3">
-        <h4 class="mt-4">Item Specs</h4>
-        <div class="specs grid">
-            <div class="col-12 md:col-6">
-                <div class="item-specs"><span>Category</span> <strong>Packaging</strong></div>
-            </div>
-            <div class="col-12 md:col-6">
-                <div class="item-specs"><span>Material</span> <strong>Glass</strong></div>
-            </div>
-            <div class="col-12 md:col-6">
-                <div class="item-specs"><span>Sub</span><strong></strong> <strong>Bottles</strong></div>
-            </div>
-            <div class="col-12 md:col-6">
-                <div class="item-specs"><span>No. of Pieces</span> <strong>12 Pieces</strong></div>
-            </div>
-        </div>
-
-        <h4 class="mt-4">Package Dimensions</h4>
-        <div class="specs grid">
-            <div class="col-6 md:col-4 ">
-                <div class="item-specs"><span>Length</span> <strong>15 cm</strong></div>
-            </div>
-            <div class="col-6 md:col-4 ">
-                <div class="item-specs"><span>Weight</span> <strong>1 KG</strong></div>
-            </div>
-            <div class="col-6 md:col-4 ">
-                <div class="item-specs"><span>Width</span> <strong>10 cm</strong></div>
-            </div>
-            <div class="col-6 md:col-12 ">
-                <div class="item-specs"><span>Height</span> <strong>20 cm</strong></div>
-            </div>
-        </div>
-    </div>
-    <div class="extra pt-3 w-full">
-        <h3>Extra Information</h3>
-        <ul class="px-5">
-            <li>Extra Information on product 1 Extra Information on product 1Extra Information on product 1 Extra Information on product 1 Extra Information on product 1</li>
-            <li>Extra Information on product 2 Extra Information on product 1 Extra Information on product 1 Extra Information on product 1</li>
-            <li>Extra Information on product 2 Extra Information on product 1 Extra Information on product 1 Extra Information on product 1</li>
-        </ul>
-    </div>
-
-
-<section class="reviews-section pt-5">
-  <h3 class="pb-3">Reviews</h3>
-
-  @for (review of displayedReviews; track $index) {
-<div class="review-card px-5 ">
-    <div class="avatar">
-        <img [src]="review.img" alt="">
-    </div>
-    <div class="review-content">
-      <div class="review-header">
-        <strong>{{ review.name }}</strong>
-        <span class="rating">
-          ⭐ {{ review.rating }} <span>{{ review.totalReviews }}</span>
-        </span>
       </div>
-      <p>{{ review.comment }}</p>
+    </div>
+    }@else {
+    <div class="custom-container">
+      <h2 class="text-center pb-3">Edit Mode Activated </h2>
+      <div class="flex gap-2 w-full pb-3 edit-mode-btn justify-content-center align-items-center">
+        <button class="px-4 py-2 bg-blue-700  w-3/4" (click)="saveEdit()">Save edit</button>
+        <button class="px-4 py-2 bg-red-400 w-3/4" (click)="cancelEdit()">Cancel edit</button>
+      </div>
+      <div class="edit-images">
+        <h3>Edit Images</h3>
+
+        <!-- Existing product images -->
+        <div class="flex flex-wrap  mb-3 align-items-center ">
+          @for (img of images; track $index; let i = $index) {
+          <div class="relative   p-2" style="width:120px; height:120px;">
+            <img [src]="img.itemImageSrc" class="w-full h-full object-cover" />
+            <button pButton icon="pi pi-times" severity="danger"
+              class="absolute   m-1 close-img" (click)="removeImage(i)">
+            </button>
+          </div>
+          }
+        </div>
+
+        <!-- Upload new images -->
+        <p-fileupload mode="advanced" name="files[]" accept="image/*" [auto]="true" [multiple]="true"
+          chooseLabel="Add More Images" (onSelect)="onAddImages($event)">
+          <ng-template #empty>
+            <div>Drag and drop files here or click "Add More Images".</div>
+          </ng-template>
+        </p-fileupload>
+      </div>
+
+    </div>
+    }
+
+
+  </div>
+
+  <!-- RIGHT COLUMN -->
+  <div [ngClass]="!isEditing ? 'col-12 md:col-6':'col-12'">
+    @if (!isEditing) {
+    <div class="flex justify-content-between align-items-center">
+      <h2 class="product-title">{{ title }}</h2>
+      <button class="edit-btn px-4 py-2 btn-primary" (click)="enableEdit()">Edit Product</button>
+    </div>
+
+    <div class="rating flex align-items-center gap-2">
+      <i class="pi pi-star-fill"></i>
+      <span>4.9 (1000+)</span>
+    </div>
+
+    <p class="description">
+      {{ description }}
+    </p>
+    } @else {
+    <div [formGroup]="form" class="custom-container">
+
+      <div class="flex justify-content-between align-items-center">
+        <div class="w-full mt-3">
+          <h3 >Edit product title</h3>
+          <input pInputText type="text" formControlName="title" class="p-3 w-full border-round-sm border-none" />
+        </div>
+      </div>
+      <div class="mt-3">
+        <h3 >Edit description</h3>
+        <textarea pTextarea [autoResize]="true" formControlName="description" rows="5" cols="30"
+          class="w-full p-2"></textarea>
+
+      </div>
+    </div>
+    }
+
+    @if (!isEditing) {
+    <div class="flex gap-2 flex-wrap mb-3">
+      <p-tag value="Trending"></p-tag>
+      <p-tag value="Best Seller" severity="success"></p-tag>
+    </div>
+
+    <div class="flex flex-column">
+      <p-select [options]="priceOptions()" [(ngModel)]="selectedQuantity" optionLabel="quantity" [filter]="true"
+        filterPlaceholder="Type in your quantity" class="quantity-dropdown">
+        <ng-template pTemplate="item" let-option>
+          <div class="price-row">
+            <div class="left-info">
+              <span class="quantity">{{ option.quantity }}</span>
+              <p-divider layout="vertical" type="solid"></p-divider>
+              <span class="unit-price">{{ option.unitPrice | currency: 'EUR':'symbol':'1.2-2' }}/piece</span>
+            </div>
+            
+            <span class="total-price">Total : {{ option.totalPrice | currency: 'EUR':'symbol':'1.2-2' }}</span>
+          </div>
+        </ng-template>
+
+        <ng-template pTemplate="selectedItem" let-option>
+          <div class="price-row">
+            <div class="left-info">
+              <span class="quantity">{{ option.quantity }}</span>
+              <p-divider layout="vertical" type="solid"></p-divider>
+              <span class="unit-price">{{ option.unitPrice | currency: 'EUR':'symbol':'1.2-2' }}/piece</span>
+            </div>
+            <span class="total-price">Total : {{ option.totalPrice | currency: 'EUR':'symbol':'1.2-2' }}</span>
+          </div>
+        </ng-template>
+      </p-select>
+      <small class="pt-2">Shipping and delivery not included.</small>
+    </div>
+    } @else {
+    <div class="custom-container">
+      <h3 class="pt-3">Edit Price Tiers</h3>
+      @for (option of priceOptions(); track $index; let i = $index) {
+      <div class="grid pt-2 add-price-container gap-2 ">
+
+        <input class="col-6 md:col-4" type="number" pInputText [value]="option.quantity"
+          (input)="updatePrice(i, 'quantity', $any($event.target).valueAsNumber)" placeholder="Quantity" />
+
+        <input class="col-6 md:col-4" type="number" pInputText [value]="option.unitPrice"
+          (input)="updatePrice(i, 'unitPrice', $any($event.target).valueAsNumber)" placeholder="Unit Price" />
+          <div class="flex align-items-center justify-content-evenly gap-2 col-3 ">
+        @if (option.quantity && option.unitPrice ) {
+        <span class="total">Total {{ option.totalPrice | currency: 'EUR' }}</span>
+        }@else {
+        <span class="total">Total 0.00</span>
+        }
+        <button pButton icon="pi pi-trash" severity="danger" (click)="removePriceOption(i)"></button>
+          </div>
+
+      </div>
+      <hr class="my-3">
+      }
+
+      <div>
+        <button pButton icon="pi pi-plus" label="Add Price" (click)="addPriceOption()" class="mt-3"></button>
+      </div>
+    </div>
+
+    }
+
+    <!-- DROPDOWNS (unchanged UI, template-driven is fine here) -->
+    <div class="grid dropdowns mt-3" [ngClass]="isEditing ? 'custom-container' : ''">
+  <!-- Color -->
+  <div class="col-12 md:col-4">
+    <h4>Color</h4>
+    <p-select class="custom-select p-0"
+      [(ngModel)]="selectedColor"
+      [options]="colors"
+      optionLabel="label"
+      placeholder="Select color">
+    </p-select>
+
+    <!-- Show add/remove controls only in edit mode -->
+    @if (isEditing) {
+      <div class="flex mt-2 gap-2">
+        <input type="text" [(ngModel)]="newColor" placeholder="New color" class="p-inputtext p-component w-full">
+        <button pButton type="button" label="+" (click)="addOption('colors', newColor)"></button>
+      </div>
+      <ul class="mt-2">
+        @for (c of colors; track $index) {
+          <li class="flex justify-content-between align-items-center">
+            {{ c.label }}
+            <button pButton icon="pi pi-times" class="p-button-text p-button-danger"
+              (click)="removeOption('colors', $index)"></button>
+          </li>
+        }
+      </ul>
+    }
+  </div>
+
+  <!-- Size -->
+  <div class="col-12 md:col-4">
+    <h4>Size</h4>
+    <p-select class="custom-select p-0"
+      [(ngModel)]="selectedSize"
+      [options]="sizes"
+      optionLabel="label"
+      placeholder="Select size">
+    </p-select>
+
+    @if (isEditing) {
+      <div class="flex mt-2 gap-2">
+        <input type="text" [(ngModel)]="newSize" placeholder="New size" class="p-inputtext p-component w-full">
+        <button pButton type="button" label="+" (click)="addOption('sizes', newSize)"></button>
+      </div>
+      <ul class="mt-2">
+        @for (s of sizes; track $index) {
+          <li class="flex justify-content-between align-items-center">
+            {{ s.label }}
+            <button pButton icon="pi pi-times" class="p-button-text p-button-danger"
+              (click)="removeOption('sizes', $index)"></button>
+          </li>
+        }
+      </ul>
+    }
+  </div>
+
+  <!-- Extras -->
+  <div class="col-12 md:col-4">
+    <h4>Extras</h4>
+    <p-select class="custom-select p-0"
+      [(ngModel)]="selectedExtra"
+      [options]="extra"
+      optionLabel="label"
+      placeholder="Select extra">
+    </p-select>
+
+    @if (isEditing) {
+      <div class="flex mt-2 gap-2">
+        <input type="text" [(ngModel)]="newExtra" placeholder="New extra" class="p-inputtext p-component w-full">
+        <button pButton type="button" label="+" (click)="addOption('extra', newExtra)"></button>
+      </div>
+      <ul class="mt-2">
+        @for (e of extra; track $index) {
+          <li class="flex justify-content-between align-items-center">
+            {{ e.label }}
+            <button pButton icon="pi pi-times" class="p-button-text p-button-danger"
+              (click)="removeOption('extras', $index)"></button>
+          </li>
+        }
+      </ul>
+    }
+  </div>
+</div>
+
+    @if (!isEditing) {
+    <div class="flex align-items-center mt-3 gap-2">
+      <div class="col-11">
+        <p-button label="Add to Cart" [style]="{ width: '100%'  }" />
+      </div>
+      <div class="col-1">
+        <p-button icon="pi pi-heart" severity="secondary" text [style]="{ border: '0.25px solid gray' }" />
+      </div>
+    </div>
+        <hr class="my-3" />
+
+    }
+
+    @if (!isEditing) {
+    <h4 class="mt-4">Item Specs</h4>
+    <div class="specs grid">
+      @for (spec of specs; track $index) {
+      <div class="col-12 lg:col-6">
+        <div class="item-specs">
+          <span>{{ spec.label }}</span>
+          <strong>{{ spec.value }}</strong>
+        </div>
+      </div>
+      }
+    </div>
+    } @else {
+    <div [formGroup]="form" class="custom-container">
+      <h3 class="mt-4">Edit Item Specs</h3>
+      <div class="specs grid" formArrayName="specs">
+        @for (ctrl of specsFormArray?.controls; track $index; let i = $index) {
+        <div class="col-12 md:col-6" [formGroupName]="i">
+          <div class="item-specs">
+            <h4>{{ specsFormArray.value[i].label }}</h4>
+            <input pInputText class="py-2 border-round-sm" type="text" formControlName="value" />
+          </div>
+        </div>
+        }
+      </div>
+    </div>
+    }
+
+    @if (!isEditing) {
+    <h3 class="mt-4">Package Dimensions</h3>
+    <div class=" grid ">
+      @for (dim of dimensions; track $index) {
+      <div class="col-12 lg:col-6">
+        <div class="item-specs">
+          <span>{{ dim.label }}</span>
+          <strong>{{ dim.value }}</strong>
+        </div>
+      </div>
+      }
+    </div>
+    } @else {
+    <div [formGroup]="form" class="custom-container">
+      <h3 class="mt-4">Edit Package Dimensions</h3>
+      <div class="specs grid" formArrayName="dimensions">
+        @for (ctrl of dimensionsFormArray?.controls; track $index; let i = $index) {
+        <div class="col-12 md:col-6" [formGroupName]="i">
+          <div class="item-specs">
+            <h4>{{ dimensionsFormArray.value[i].label }}</h4>
+            <input pInputText type="text" class="py-2 border-round-sm" formControlName="value" />
+          </div>
+        </div>
+        }
+      </div>
+    </div>
+    }
+  </div>
+
+  <div class="extra pt-3 w-full">
+    @if (!isEditing) {
+    <h3>Extra Information</h3>
+    <ul class="px-5">
+      @for (info of extras; track $index) {
+      <li>{{ info }}</li>
+      }
+    </ul>
+    } @else {
+    <div [formGroup]="form" class="custom-container">
+      <h3>Edit Extra Information</h3>
+      <div class="px-5" formArrayName="extras">
+        @for (ctrl of extrasFormArray?.controls; track $index; let i = $index) {
+        <div class="mb-3">
+          <textarea rows="5" cols="30" pTextarea [autoResize]="true" class="w-full border-none border-round-md"
+            [formControlName]="i">
+
+                </textarea>
+        </div>
+        }
+      </div>
+    </div>
+    }
+  </div>
+
+  <!-- REVIEWS -->
+  <section class="reviews-section pt-5" [ngClass]="isEditing ? 'hidden':''">
+    <h3 class="pb-3">Reviews</h3>
+
+    @for (review of displayedReviews; track $index) {
+    <div class="review-card px-5">
+      <div class="avatar">
+        <img [src]="review.img" alt="" />
+      </div>
+      <div class="review-content">
+        <div class="review-header">
+          <strong>{{ review.name }}</strong>
+          <span class="rating">
+            ⭐ {{ review.rating }} <span>{{ review.totalReviews }}</span>
+          </span>
+        </div>
+        <p>{{ review.comment }}</p>
+      </div>
+    </div>
+    }
+
+    @if (reviews.length > 2) {
+    <div class="see-more-container">
+      <button pButton type="button" class="p-button-link" (click)="toggleShowAll()">
+        {{ showAll ? 'See less' : 'See more' }}
+        <span [ngClass]="{ 'pi pi-angle-up': showAll, 'pi pi-chevron-down': !showAll }"></span>
+      </button>
+    </div>
+    }
+  </section>
+</div>
+
+<!-- SIMILAR PRODUCTS -->
+<div class="container" [ngClass]="isEditing ? 'hidden':''">
+  <div class="similar-product pt-5">
+    <div class="flex justify-content-between align-items-center">
+      <h2>Similar products</h2>
+    </div>
+
+    <div class="">
+      <div class="requested-card-container">
+        <p-carousel [value]="images" [numVisible]="4" [numScroll]="1" [circular]="true"
+          [responsiveOptions]="responsiveOptions" showIndicators="false">
+          <ng-template pTemplate="item">
+            <app-product-card />
+          </ng-template>
+        </p-carousel>
+      </div>
     </div>
   </div>
-  }
-  
-
-  @if (reviews.length > 2) {
-  <div class="see-more-container">
-    <button 
-      pButton 
-      type="button" 
-      class="p-button-link" 
-      (click)="toggleShowAll()">
-      {{ showAll ? 'See less' : 'See more' }}
-      <span [ngClass]="{ 'pi pi-angle-up': showAll, 'pi pi-chevron-down': !showAll }"></span>
-    </button>
-  </div>
-}
-</section>
 </div>
-
-
-<div class="container">
-    <div class="similar-product pt-5" >
-            <div class="flex justify-content-between align-items-center">
-                <h2>Similar products</h2>
-            </div>
-            <div class=" ">
-                <div class="requested-card-container">
-                    <p-carousel [value]="images" [numVisible]="4" [numScroll]="1" [circular]="true" [responsiveOptions]="responsiveOptions">
-                        <ng-template pTemplate="item">
-                            <app-product-card />
-                        </ng-template>
-                    </p-carousel>
-                </div>
-            </div>
-        </div>
-</div>
-<app-footer-component />
