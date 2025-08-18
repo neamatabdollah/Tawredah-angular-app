@@ -53,19 +53,21 @@ $footer-text: #ffffff;
       margin-bottom: 2rem;
 
       .footer-logo {
-        width: 192px;
-        height: 72px; // 192 - 60 - 60 = 72px visible
-        overflow: hidden; // hide the top and bottom
-        position: relative;
+        // width: 192px;
+        // height: 72px; // 192 - 60 - 60 = 72px visible
+        // overflow: hidden; // hide the top and bottom
+        // position: relative;
 
+        // img {
+        //   position: absolute;
+        //   top: -60px; // move image up by 60px to hide the top part
+        //   left: 0;
+        //   width: 192px; // match original image size
+        //   height: 192px; // keep original image height
+        // }
         img {
-          position: absolute;
-          top: -60px; // move image up by 60px to hide the top part
-          left: 0;
-          width: 192px; // match original image size
-          height: 192px; // keep original image height
+          width: 220px;
         }
-
       }
 
       .footer-description {
@@ -114,18 +116,22 @@ $footer-text: #ffffff;
       grid-template-columns: repeat(2, 1fr);
       grid-gap: 0.5rem;
 
-
       .logo-section {
         grid-column: 1 / -1;
 
-        .logo-crop {
-          width: 172px;
-          height: 42px;
+        // .logo-crop {
+        //   width: 172px;
+        //   height: 42px;
 
+        //   img {
+        //     top: -55px; // move image up by 60px to hide the top part
+        //     width: 172px; // match original image size
+        //     height: 172px; // keep original image height
+        //   }
+        // }
+        .logo-crop {
           img {
-            top: -55px; // move image up by 60px to hide the top part
-            width: 172px; // match original image size
-            height: 172px; // keep original image height
+            width: 280px;
           }
         }
 
@@ -134,7 +140,6 @@ $footer-text: #ffffff;
           margin-bottom: 0;
         }
 
-
         .footer-rights {
           display: none;
         }
@@ -142,7 +147,7 @@ $footer-text: #ffffff;
 
       .footer-rights-mobile {
         grid-column: 1 / -1;
-        margin-top: 15px;
+        margin-top: 20px;
         display: block;
       }
     }
@@ -161,6 +166,8 @@ $footer-text: #ffffff;
       .footer-section {
         flex: 1 1 150px;
         width: 100%;
+        margin-left: 30px;
+        // text-align: center;
 
         h3 {
           font-size: 18px;
@@ -180,16 +187,22 @@ $footer-text: #ffffff;
 
         .footer-logo {
           margin-bottom: -30px;
-          margin-top: -30px;
+          margin-left: -20px;
+          // margin-top: -30px;
 
+          //   .logo-crop {
+          //     width: 122px;
+          //     height: 30px;
+
+          //     img {
+          //       top: -5px; // move image up by 60px to hide the top part
+          //       width: 122px; // match original image size
+          //       height: 122px; // keep original image height
+          //     }
+          //   }
           .logo-crop {
-            width: 122px;
-            height: 30px;
-
             img {
-              top: -5px; // move image up by 60px to hide the top part
-              width: 122px; // match original image size
-              height: 122px; // keep original image height
+              width: 200px;
             }
           }
         }
@@ -204,6 +217,9 @@ $footer-text: #ffffff;
           justify-content: flex-start;
           width: 100%;
         }
+      }
+      .footer-rights-mobile {
+        margin-left: 30px;
       }
     }
   }

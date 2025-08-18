@@ -10,18 +10,23 @@
   position: relative;
   z-index: 1000;
 
-  .logo-crop {
-    width: 192px;
-    height: 72px; // 192 - 60 - 60 = 72px visible
-    overflow: hidden; // hide the top and bottom
-    position: relative;
+  // .logo-crop {
+  //   width: 192px;
+  //   height: 72px; // 192 - 60 - 60 = 72px visible
+  //   overflow: hidden; // hide the top and bottom
+  //   position: relative;
 
+  //   img {
+  //     position: absolute;
+  //     top: -60px; // move image up by 60px to hide the top part
+  //     left: 0;
+  //     width: 192px; // match original image size
+  //     height: 192px; // keep original image height
+  //   }
+  // }
+  .logo-crop {
     img {
-      position: absolute;
-      top: -60px; // move image up by 60px to hide the top part
-      left: 0;
-      width: 192px; // match original image size
-      height: 192px; // keep original image height
+      width: 235px;
     }
   }
 
@@ -129,14 +134,19 @@
 
   // Responsive Styles
   @media (max-width: 768px) {
-    .logo-crop {
-      width: 112px;
-      height: 62px;
+    // .logo-crop {
+    //   width: 112px;
+    //   height: 62px;
 
+    //   img {
+    //     top: -25px; // move image up by 60px to hide the top part
+    //     width: 112px; // match original image size
+    //     height: 112px; // keep original image height
+    //   }
+    // }
+    .logo-crop {
       img {
-        top: -25px; // move image up by 60px to hide the top part
-        width: 112px; // match original image size
-        height: 112px; // keep original image height
+        width: 150px;
       }
     }
 
@@ -200,14 +210,20 @@
   }
 
   @media (max-width: 412px) {
-    .logo-crop {
-      width: 92px;
-      height: 32px;
+    // .logo-crop {
+    //   width: 92px;
+    //   height: 32px;
 
+    //   img {
+    //     top: -30px; // move image up by 60px to hide the top part
+    //     width: 92px; // match original image size
+    //     height: 92px; // keep original image height
+    //   }
+    // }
+
+    .logo-crop {
       img {
-        top: -30px; // move image up by 60px to hide the top part
-        width: 92px; // match original image size
-        height: 92px; // keep original image height
+        width: 120px;
       }
     }
 
