@@ -7,123 +7,105 @@ import { Component, ElementRef, ViewChild, AfterViewInit } from '@angular/core';
   templateUrl: './testimoinals-component.html',
   styleUrl: './testimoinals-component.scss',
 })
-export class TestimoinalsComponent implements AfterViewInit {
+export class TestimoinalsComponent {
   @ViewChild('scrollContainer') scrollContainer!: ElementRef;
-  ngAfterViewInit() {
-    this.scrollContainer.nativeElement.addEventListener(
-      'scroll',
-      this.onScroll.bind(this)
-    );
-    this.onScroll(); // initialize focus
-  }
 
-  testData = [
+  testimonials = [
     {
-      img: 'https://api.dicebear.com/9.x/adventurer/svg?seed=Avery',
-      name: 'Neamat A., Grocery Store Owner',
-      rate: '5.0',
+      img: 'https://primefaces.org/cdn/primeng/images/demo/avatar/amyelsner.png',
+      name: 'Neamat A.,',
+      role: 'Grocery Store Owner',
+      rate: 5,
       review:
         'Tawredah has completely changed how we stock our store. The prices are great, delivery is always on time, and the ordering process is super easy. Highly recommend it for any business owner.',
     },
     {
-      img: 'https://api.dicebear.com/9.x/adventurer/svg?seed=Felix',
-      name: 'Dareen D., Café Owner',
-      rate: '4.8',
+      img: 'https://primefaces.org/cdn/primeng/images/demo/avatar/asiyajavayant.png',
+      name: 'Dareen D.,',
+      role: 'Café Owner',
+      rate: 4,
       review:
         'Ordering through Tawredah is so convenient. I can find all my supplies in one place, and the delivery team is always professional and on time.',
     },
     {
-      img: 'https://api.dicebear.com/9.x/open-peeps/svg?seed=Adrian',
-      name: 'Moustafa Kh., Restaurant Manager',
-      rate: '5.0',
+      img: 'https://primefaces.org/cdn/primeng/images/demo/avatar/onyamalimba.png',
+      name: 'Moustafa Kh.,',
+      role: 'Restaurant Manager',
+      rate: 5,
       review:
         'We’ve been using Tawredah for months now. Prices are competitive, and the bulk deals help us cut costs without compromising quality.',
     },
     {
-      img: 'https://api.dicebear.com/9.x/adventurer/svg?seed=Aneka',
-      name: 'Ahmed G., Boutique Owner',
-      rate: '4.9',
+      img: 'https://primefaces.org/cdn/primeng/images/demo/avatar/xuxuefeng.png',
+      name: 'Ahmed G.,',
+      role: 'Boutique Owner',
+      rate: 5,
       review:
         'Even though my store is small, Tawredah treats me like a priority. The platform is easy to use and the support team is always responsive.',
     },
     {
-      img: 'https://api.dicebear.com/9.x/adventurer/svg?seed=Brian',
-      name: 'Mohamed A., Supermarket Owner',
-      rate: '5.0',
+      img: 'https://i.pravatar.cc/150?u=avatar2',
+      name: 'Mohamed A.,',
+      role: "Supermarket Owner",
+      rate: 5,
       review:
         'Tawredah’s variety and reliability have made a huge difference for my business. I can restock quickly and focus more on my customers.',
     },
     {
-      img: 'https://api.dicebear.com/9.x/big-smile/svg?seed=Felix',
-      name: 'Eiman H., Bakery Owner',
-      rate: '4.7',
+      img: 'https://primefaces.org/cdn/primeng/images/demo/avatar/ionibowcher.png',
+      name: 'Eiman H.,',
+      role: 'Bakery Owner',
+      rate: 4,
       review:
         'The freshness of the products is outstanding. I trust Tawredah to deliver exactly what I need for my daily baking schedule.',
     },
   ];
 
-  scrollLeft() {
-    this.scrollContainer.nativeElement.scrollBy({
-      left: -300,
-      behavior: 'smooth',
-    });
+  activeIndex = Math.floor(this.testimonials.length / 2); // start from middle card
+  autoScrollInterval: any;
+  scrollSpeed = 2; // px per frame
+
+  ngOnInit() {
+    setTimeout(() => this.scrollToMiddle(), 100); // center middle card on init
+    this.startAutoScroll();
   }
 
-  scrollRight() {
-    this.scrollContainer.nativeElement.scrollBy({
-      left: 300,
-      behavior: 'smooth',
-    });
+  /** Center middle card on load */
+  scrollToMiddle() {
+    const container = this.scrollContainer.nativeElement;
+    const middleIndex = Math.floor(this.testimonials.length / 2);
+    const card = container.children[middleIndex];
+    const offset = card.offsetLeft - (container.clientWidth / 2 - card.clientWidth / 2);
+    container.scrollTo({ left: offset, behavior: 'smooth' });
   }
-  // onScroll() {
-  //   const cards =
-  //     this.scrollContainer.nativeElement.querySelectorAll('.testimonial-card');
-  //   const containerRect =
-  //     this.scrollContainer.nativeElement.getBoundingClientRect();
 
-  //   cards.forEach((card: HTMLElement) => {
-  //     const cardRect = card.getBoundingClientRect();
-  //     const cardCenter = cardRect.left + cardRect.width / 2;
-  //     const containerCenter = containerRect.left + containerRect.width / 2;
-  //     const distance = Math.abs(containerCenter - cardCenter);
-
-  //     if (distance < cardRect.width / 2) {
-  //       card.classList.add('active');
-  //     } else {
-  //       card.classList.remove('active');
-  //     }
-  //   });
-  // }
-
-  onScroll() {
-    const cards = this.scrollContainer.nativeElement.querySelectorAll(
-      '.testimonial-card'
-    ) as NodeListOf<HTMLElement>;
-    const containerRect =
-      this.scrollContainer.nativeElement.getBoundingClientRect();
-
-    let closestCard: HTMLElement | null = null;
-    let minDistance = Infinity;
-
-    cards.forEach((card: HTMLElement) => {
-      const cardRect = card.getBoundingClientRect();
-      const cardCenter = cardRect.left + cardRect.width / 2;
-      const containerCenter = containerRect.left + containerRect.width / 2;
-      const distance = Math.abs(containerCenter - cardCenter);
-
-      if (distance < minDistance) {
-        minDistance = distance;
-        closestCard = card;
+  /** Infinite auto scroll */
+  startAutoScroll() {
+    const container = this.scrollContainer.nativeElement;
+    this.autoScrollInterval = setInterval(() => {
+      container.scrollLeft += this.scrollSpeed;
+      if (container.scrollLeft + container.clientWidth >= container.scrollWidth) {
+        container.scrollLeft = 0; // loop back to start
       }
-    });
+    }, 20);
+  }
 
-    // Apply active only to the closest card
-    cards.forEach((card: HTMLElement) => {
-      card.classList.remove('active');
-    });
+  stopAutoScroll() {
+    clearInterval(this.autoScrollInterval);
+  }
 
-    if (closestCard) {
-      (closestCard as HTMLElement).classList.add('active');
-    }
+  /** Center hovered card */
+  focusCard(i: number) {
+    this.stopAutoScroll();
+    this.activeIndex = i;
+    const container = this.scrollContainer.nativeElement;
+    const card = container.children[i];
+    const offset = card.offsetLeft - (container.clientWidth / 2 - card.clientWidth / 2);
+    container.scrollTo({ left: offset, behavior: 'smooth' });
+  }
+
+  /** Resume auto scroll */
+  unFocusCard() {
+    this.startAutoScroll();
   }
 }

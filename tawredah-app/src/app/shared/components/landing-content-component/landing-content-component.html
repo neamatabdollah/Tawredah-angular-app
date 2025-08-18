@@ -1,123 +1,92 @@
 <!-- Hero section with full-width background -->
 <section class="hero-section">
-  <div class="hero-overlay"></div>
+  <div class="hero-overlay">
+    <div class="hero-overlay-bg"></div>
+    <video autoplay loop playsinline class="bg-video">
+      <source src="vid2.mp4" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+
+  </div>
 
   <div class="hero-content">
+    <!-- <div class=""> -->
+
+    <h2 class="hero-subsubtitle mb-2">The most trusted B2B platform</h2>
     <h1 class="hero-title">Tawredah</h1>
-    <p class="hero-subtitle">Together, for a better experience</p>
-
-    <button
-      class="btn btn-primary explore-btn"
-      [routerLink]="['/home']"
-      routerLinkActive="router-link-active"
-    >
-      Explore
-    </button>
-  </div>
-</section>
-
-<!-- Landing content container -->
-<div class="landing-container p-4">
-  <!-- About Section -->
-  <section class="about-section mb-6" data-aos="fade-right" data-aos-duration="1000">
-    <h2 class="section-title" data-aos="fade-up" data-aos-delay="200">
-      What is Tawredah?
-    </h2>
-    <p class="section-text" data-aos="fade-up" data-aos-delay="400">
-      Tawredah is a fast, secure, and reliable B2B e-commerce platform that
+    <p class="hero-subtitle my-4 w-7 m-auto"> Your fast, secure, and reliable B2B e-commerce platform that
       connects suppliers with retailers across Egypt. It offers a seamless
       online chatting experience with real-time inventory, competitive pricing,
       and nationwide delivery.
     </p>
-    <!-- <p-divider></p-divider> -->
-  </section>
+    <!-- </div> -->
+    <!-- <div class="flex gap-5 align-items-center"> -->
+    <button class="btn btn-primary" [routerLink]="['/main']" routerLinkActive="router-link-active">
+      <i class="pi pi-arrow-right mr-2"></i> Explore
+    </button>
+    <!-- </div> -->
+  </div>
+</section>
 
-  <!-- How it Works Section -->
-  <section class="how-it-works">
-    <h2 class="section-title">How does Tawredah work?</h2>
-
+<!-- Landing content container -->
+<div class="landing-container">
+  <!-- About Section -->
+  <section class="about-section" data-aos="fade-right" data-aos-duration="1000">
     <div class="grid">
-      <div class="col-12 md:col-4" data-aos="fade-up" data-aos-delay="0">
-        <p-card header="1. Reverse & Order" class="h-full">
-          <p class="section-text">
-            Retailer replies a third target of demand provided in order to enter
-            stock, and prices but order higher than a few days.
-          </p>
-        </p-card>
+      <div class="col-6 flex justify-content-center align-items-center">
+        <div>
+          <h2 class="section-title" data-aos="fade-up" data-aos-delay="200">
+            OUR MISSION
+          </h2>
+          <p>"Is to empower businesses by providing them with the best prices, reliable delivery, and a
+            seamless online ordering experience."</p>
+        </div>
       </div>
-      <div class="col-12 md:col-4" data-aos="fade-up" data-aos-delay="150">
-        <p-card header="2. Supplier Confirmation" class="h-full">
-          <p class="section-text">
-            Tawredah demands your order with similar brand options who require
-            availability and prepare the same for dispatch.
-          </p>
-        </p-card>
-      </div>
-      <div class="col-12 md:col-4" data-aos="fade-up" data-aos-delay="300">
-        <p-card header="3. Fast Delivery to Your Store" class="h-full">
-          <p class="section-text">
-            Order the delivered charity for your store or entertainment quality
-            and a daily group of our trusted logistics partners.
-          </p>
-        </p-card>
+      <div class="mission col-7 w-6">
+        <img src="landing/new/mission.jpg" alt="mission image">
       </div>
     </div>
   </section>
+
 </div>
 
-<!-- Why Tawredah Section -->
-<section class="why-tawredah-section landing-container">
-  <h2 class="section-title">Why Tawredah?</h2>
-  <div class="features-grid">
-    <div class="feature-item" data-aos="zoom-in" data-aos-delay="0">
-      <i class="pi pi-users feature-icon"></i>
+<section class="about-cards" data-aos="fade-right" data-aos-duration="1000">
+  <h2 class="text-center">TAWREEDAH OFFERS</h2>
+
+  <div class="features-grid flex justify-content-center gap-4">
+    <div class="feature-item" data-aos="zoom-in" data-aos-delay="100">
+        <i class="pi pi-users feature-icon"></i>
       <div>
-        <p class="feature-text">Verified Suppliers</p>
+        <h4 class="feature-text">Verified Suppliers</h4>
         <p>
           We work only with trusted, vetted wholesalers to ensure quality and
           reliability.
         </p>
       </div>
     </div>
-    <div class="feature-item" data-aos="fade-up" data-aos-delay="100">
+    <div class="feature-item" data-aos="zoom-in" data-aos-delay="100">
       <i class="pi pi-shopping-cart feature-icon"></i>
       <div>
-        <p class="feature-text">Bulk Ordering Made Easy</p>
+        <h4 class="feature-text">Bulk Ordering</h4>
         <p>
           Order large quantities with confidence through a smooth, user-friendly
           interface.
         </p>
       </div>
     </div>
-    <div class="feature-item" data-aos="zoom-in" data-aos-delay="200">
+    <div class="feature-item" data-aos="zoom-in" data-aos-delay="100">
       <i class="pi pi-wallet feature-icon"></i>
       <div>
-        <p class="feature-text">Competitive Wholesale Prices</p>
+        <h4 class="feature-text">Competitive Prices</h4>
         <p>
           Get the best value with prices optimized for retail business margins.
         </p>
       </div>
     </div>
-    <div class="feature-item" data-aos="zoom-in" data-aos-delay="300">
-      <i class="pi pi-clock feature-icon"></i>
-      <div>
-        <p class="feature-text">Real-Time Inventory</p>
-        <p>See what’s available instantly — no surprises, no delays.</p>
-      </div>
-    </div>
-    <div class="feature-item" data-aos="zoom-in" data-aos-delay="400">
-      <i class="pi pi-truck feature-icon"></i>
-      <div>
-        <p class="feature-text">Nationwide Delivery</p>
-        <p>
-          Receive your orders anywhere in Egypt with fast and secure shipping.
-        </p>
-      </div>
-    </div>
-    <div class="feature-item" data-aos="zoom-in" data-aos-delay="500">
+    <div class="feature-item" data-aos="zoom-in" data-aos-delay="100">
       <i class="pi pi-headphones feature-icon"></i>
       <div>
-        <p class="feature-text">Business Support</p>
+        <h4 class="feature-text">Business Support</h4>
         <p>
           Dedicated support team to assist you every step of the way — before
           and after your purchase.
@@ -125,34 +94,129 @@
       </div>
     </div>
   </div>
+
 </section>
 
+<div class="landing-container">
+  <!-- How it Works Section -->
+  <section class="how-it-works">
+    <h2>WORKFLOW</h2>
+    <!-- <h2 class="section-title">How does Tawredah work?</h2> -->
+    <!-- <h2 class="text-center">HOW DOES IT WORK?</h2> -->
+
+    <div data-aos="fade-up" data-aos-delay="150">
+      <div class="h-full grid mb-7 ">
+        <div class="grid flex">
+          <div class="col-7 how-it-works-content">
+            <div>
+              <h3><b>1. Check </b> what the market wants in Market place</h3>
+              <p class="section-text">
+                “Check what the market wants in the Marketplace and discover trending products in real time. Gain
+                insights
+                into customer demand and upcoming industry shifts. Explore categories with the highest growth and profit
+                potential. Compare product performance before making bulk purchases. Stay ahead of competitors with
+                data-driven sourcing decisions. Turn market trends into business opportunities effortlessly.”
+              </p>
+            </div>
+            <a routerLink="/main/search">Latest Products ...</a>
+          </div>
+          <div class="col-5 how-it-works-img h-full">
+            <img src="landing/new/stats.jpg" alt="delivery image" class="h-full">
+          </div>
+        </div>
+      </div>
+      <div class="h-full grid mb-7 ">
+        <div class="grid flex ">
+          <div class="col-5 how-it-works-img h-full">
+            <img src="landing/new/order.jpg" alt="delivery image">
+          </div>
+          <div class="col-7  how-it-works-content">
+            <div>
+              <h3><b>2. Shipping</b> made easier and more transparent</h3>
+              <p class="section-text">
+                “Orders are delivered directly to your store or warehouse quickly and safely through our trusted
+                logistics partners. Choose from multiple shipping options, each with clear ratings, delivery times, and
+                costs. Compare and select the method that best fits your business needs. Enjoy full transparency and
+                flexibility in every shipment. Track your deliveries in real time with live updates. Receive instant
+                notifications on shipping status and estimated arrival.”
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="h-full grid ">
+        <div class="grid flex ">
+          <div class="col-7 how-it-works-content">
+            <div>
+              <h3><b>3.</b> Browse & <b>Order</b></h3>
+              <p class="section-text">
+                “Retailers explore a wide range of wholesale products, check real-time stock, and place bulk orders in
+                just a few clicks. Discover exclusive deals from verified suppliers, ensuring quality and trust. Save
+                time with a seamless ordering process tailored for bulk purchases. Track shipments and manage inventory
+                effortlessly from one platform. Grow your business faster with reliable wholesale sourcing at your
+                fingertips.”
+              </p>
+            </div>
+            <button class="btn btn-primary explore-btn w-fit" [routerLink]="['/main/requested-products']"
+              routerLinkActive="router-link-active">
+              Marketplace <i class="pi pi-arrow-right ml-2"></i>
+            </button>
+          </div>
+          <div class="col-5 how-it-works-img h-full">
+            <img src="landing/new/deliver.jpg" alt="delivery image" class="h-full">
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+
+  <app-testimoinals-component></app-testimoinals-component>
+</div>
+
 <!-- Testimonials Section -->
-<app-testimoinals-component></app-testimoinals-component>
+
+<app-logos-slider-component [logos]="[
+    'landing/logos/logoSlider/logo1.png',
+    'landing/logos/logoSlider/logo2.png',
+    'landing/logos/logoSlider/logo3.png',
+    'landing/logos/logoSlider/logo4.png',
+    'landing/logos/logoSlider/logo5.png',
+    'landing/logos/logoSlider/logo6.png',
+    'landing/logos/logoSlider/logo7.png',
+    'landing/logos/logoSlider/logo8.png',
+    'landing/logos/logoSlider/logo9.png',
+    'landing/logos/logoSlider/logo10.png',
+    'landing/logos/logoSlider/logo1.png',
+    'landing/logos/logoSlider/logo2.png',
+    'landing/logos/logoSlider/logo3.png',
+    'landing/logos/logoSlider/logo4.png',
+    'landing/logos/logoSlider/logo5.png',
+    'landing/logos/logoSlider/logo6.png',
+    'landing/logos/logoSlider/logo7.png',
+    'landing/logos/logoSlider/logo8.png',
+    'landing/logos/logoSlider/logo9.png',
+    'landing/logos/logoSlider/logo10.png',
+  ]" [speed]="10" />
+
 
 <!-- Call To Action Section -->
 <section class="cta-section">
-  <div class="cta-overlay"></div>
-
+  <div class="cta-overlay">
+  </div>
   <div class="cta-content">
+    <!-- <div> -->
     <h2 class="cta-text">Ready to join thousands of satisfied clients?</h2>
     <div class="cta-buttons">
-      <!-- <img src="/landing/explore-section.png" alt=""> -->
 
-      <button
-        class="btn btn-primary explore-btn"
-        [routerLink]="['/home']"
-        routerLinkActive="router-link-active"
-      >
+      <button class="btn btn-primary explore-btn" [routerLink]="['/home']" routerLinkActive="router-link-active">
         Explore
       </button>
-      <button
-        class="btn btn-secondary explore-btn"
-        [routerLink]="['/register']"
-        routerLinkActive="router-link-active"
-      >
+      <button class="btn btn-outline explore-btn" [routerLink]="['/register']" routerLinkActive="router-link-active">
         Register
       </button>
+      <!-- </div> -->
     </div>
   </div>
 </section>

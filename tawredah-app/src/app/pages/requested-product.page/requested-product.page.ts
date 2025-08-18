@@ -1,20 +1,17 @@
 import { Component, inject, OnInit } from '@angular/core';
-import { NavbarGeneralComponent } from "../../shared/components/navbar-general-component/navbar-general-component";
 import { Counter } from "../../core/services/counter";
 import { CommonModule } from '@angular/common';
-import { AnimateOnScroll } from 'primeng/animateonscroll';
 import { MultiSelectModule } from 'primeng/multiselect';
 import { FormsModule } from '@angular/forms';
 import { InputGroupModule } from 'primeng/inputgroup';
 import { InputGroupAddonModule } from 'primeng/inputgroupaddon';
 import { ButtonModule } from 'primeng/button';
 import { RequestedCardComponent } from "../../shared/components/requested-card-component/requested-card-component";
-import { FooterComponent } from "../../shared/components/footer-component/footer-component";
 import { PaginatorModule, PaginatorState } from 'primeng/paginator';
 
 @Component({
   selector: 'app-requested-products.page',
-  imports: [NavbarGeneralComponent, CommonModule, AnimateOnScroll, MultiSelectModule, FormsModule, InputGroupModule, InputGroupAddonModule, ButtonModule, RequestedCardComponent, FooterComponent, PaginatorModule],
+  imports: [ CommonModule, MultiSelectModule, FormsModule, InputGroupModule, InputGroupAddonModule, ButtonModule, RequestedCardComponent, PaginatorModule],
   templateUrl: './requested-product.page.html',
   styleUrl: './requested-product.page.css'
 })

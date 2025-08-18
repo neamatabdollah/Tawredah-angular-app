@@ -32,12 +32,8 @@
     <!-- Login/Register Links (Desktop) -->
     @if (!isTabletOrMobile) { @if (!isLoggedIn) {
     <div class="auth-links">
-      <a [routerLink]="'/login'" class="auth-link"
-        ><i class="pi pi-sign-in"></i> Login</a
-      >
-      <a [routerLink]="'/register'" class="auth-link"
-        ><i class="pi pi-user-plus"></i> Register</a
-      >
+      <a [routerLink]="'/login'" class="auth-link"><i class="pi pi-sign-in"></i> Login</a>
+      <a [routerLink]="'/register'" class="auth-link"><i class="pi pi-user-plus"></i> Register</a>
     </div>
     } @else {
     <div class="user-menu" (click)="toggleDropdown($event)">
@@ -45,7 +41,7 @@
       <i class="pi pi-chevron-down"></i>
       @if (isDropdownOpen) {
       <div class="dropdown-menu-user">
-        <a [routerLink]="'/profile'"><i class="pi pi-user"></i> Profile</a>
+        <a [routerLink]="'/main/profile'"><i class="pi pi-user"></i> Profile</a>
         <a (click)="logout()"><i class="pi pi-sign-out"></i> Logout</a>
       </div>
       }
@@ -55,12 +51,8 @@
     <!-- Tablet Auth Links -->
     @if (isTablet) { @if (!isLoggedIn) {
     <div class="tablet-auth">
-      <a [routerLink]="'/login'" class="auth-link"
-        ><i class="pi pi-sign-in"></i> Login</a
-      >
-      <a [routerLink]="'/register'" class="auth-link"
-        ><i class="pi pi-user-plus"></i> Register</a
-      >
+      <a [routerLink]="'/login'" class="auth-link"><i class="pi pi-sign-in"></i> Login</a>
+      <a [routerLink]="'/register'" class="auth-link"><i class="pi pi-user-plus"></i> Register</a>
     </div>
     } @else {
     <div class="tablet-user-menu" (click)="toggleDropdown($event)">
@@ -68,7 +60,7 @@
       <i class="pi pi-chevron-down"></i>
       @if (isDropdownOpen) {
       <div class="dropdown-menu-user">
-        <a [routerLink]="'/profile'"><i class="pi pi-user"></i> Profile</a>
+        <a [routerLink]="'/main/profile'"><i class="pi pi-user"></i> Profile</a>
         <a (click)="logout()"><i class="pi pi-sign-out"></i> Logout</a>
       </div>
       }
@@ -78,8 +70,7 @@
     <!-- Mobile Menu Button -->
     @if (isTabletOrMobile) {
     <button class="menu-btn" (click)="toggleMenu()">
-      <i class="pi pi-bars"></i></button
-    >}
+      <i class="pi pi-bars"></i></button>}
   </div>
 
   <!-- Mobile & Tablet Dropdown Menu -->
