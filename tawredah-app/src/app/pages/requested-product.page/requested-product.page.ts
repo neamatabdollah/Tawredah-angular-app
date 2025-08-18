@@ -14,7 +14,7 @@ import { PaginatorModule, PaginatorState } from 'primeng/paginator';
 
 @Component({
   selector: 'app-requested-products.page',
-  imports: [NavbarGeneralComponent, CommonModule, AnimateOnScroll, MultiSelectModule, FormsModule, InputGroupModule, InputGroupAddonModule, ButtonModule, RequestedCardComponent, FooterComponent, PaginatorModule],
+  imports: [NavbarGeneralComponent, CommonModule, MultiSelectModule, FormsModule, InputGroupModule, InputGroupAddonModule, ButtonModule, RequestedCardComponent, FooterComponent, PaginatorModule],
   templateUrl: './requested-product.page.html',
   styleUrl: './requested-product.page.css'
 })

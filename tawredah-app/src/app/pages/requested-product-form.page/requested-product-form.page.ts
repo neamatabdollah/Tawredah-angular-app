@@ -26,8 +26,6 @@ import { ToastModule } from 'primeng/toast';
     FormsModule,
     PasswordModule,
     ReactiveFormsModule,
-    NavbarGeneralComponent,
-    FooterComponent,
     SelectModule,
     FileUpload,
     ButtonModule,

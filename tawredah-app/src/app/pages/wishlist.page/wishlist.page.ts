@@ -13,7 +13,6 @@ import { ProductCardComponent } from '../../shared/components/product-card/produ
     RouterModule,
     FormsModule,
     ButtonModule,
-    NavbarGeneralComponent,
   ],
   templateUrl: './wishlist.page.html',
   styleUrl: './wishlist.page.scss',

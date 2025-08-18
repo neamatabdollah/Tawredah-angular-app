@@ -8,13 +8,7 @@ import { CartService } from '../../shared/services/cart-service';
 
 @Component({
   selector: 'app-cart.page',
-  imports: [
-    NavbarGeneralComponent,
-    CommonModule,
-    FormsModule,
-    ButtonModule,
-    RouterLink,
-  ],
+  imports: [CommonModule, FormsModule, ButtonModule, RouterLink],
   templateUrl: './cart.page.html',
   styleUrl: './cart.page.scss',
 })
