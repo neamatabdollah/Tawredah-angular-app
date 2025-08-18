@@ -1,7 +1,7 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { NavigationCancel, NavigationEnd, NavigationError, NavigationStart, Router, RouterOutlet } from '@angular/router';
 import { AuthService } from './core/services/auth.service';
-import { ProductsService } from './core/services/products.service';
+// import { ProductsService } from './core/services/products.service';
 import AOS from 'aos';
 import { LoadingService } from './core/services/loading.service';
 import { LoadingComponent } from "./shared/components/loading/loading.component";

@@ -97,7 +97,10 @@ ol {
 
 .btn-primary {
   background-color: var(--brand-primary-color);
+  border-radius: 80px;
   color: #ffffff;
+  font-size: 1.2rem;
+  padding: 1rem 2rem
 }
 
 .btn-primary:hover {
@@ -105,7 +108,9 @@ ol {
 }
 
 .btn-secondary {
+  font-size: 1.2rem;
   background-color: #ffffff;
+  border-radius: 80px;
   color: #000000;
 }
 
