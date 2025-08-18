@@ -11,7 +11,7 @@ interface Notification {
 }
 @Component({
   selector: 'app-notifications.page',
-  imports: [NavbarGeneralComponent, CommonModule],
+  imports: [CommonModule],
   templateUrl: './notifications.page.html',
   styleUrl: './notifications.page.scss',
 })

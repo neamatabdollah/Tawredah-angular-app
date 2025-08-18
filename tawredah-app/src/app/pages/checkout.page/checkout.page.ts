@@ -12,7 +12,6 @@ import { ToastModule } from 'primeng/toast';
     CommonModule,
     FormsModule,
     ButtonModule,
-    NavbarGeneralComponent,
     ToastModule,
   ],
   templateUrl: './checkout.page.html',
