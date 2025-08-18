@@ -15,13 +15,18 @@ export class NavbarGeneralComponent {
   menuOpen = false;
 
   allNavItems = [
-
-    { name: 'Home', menuName: 'Home', link: '/home', icon: 'pi pi-home' },
+    { name: 'Home', menuName: 'Home', link: '/main', icon: 'pi pi-home' },
     {
-      name: 'Search',
-      menuName: 'Search',
+      name: 'Products',
+      menuName: 'Products',
       link: '/search',
-      icon: 'pi pi-search',
+      icon: 'pi pi-shopping-bag',
+    },
+    {
+      name: 'MarketPlace',
+      menuName: 'MarketPlace',
+      link: '/main/requested-products',
+      icon: 'pi pi-box',
     },
     // {
     //   name: 'Services',
@@ -30,30 +35,24 @@ export class NavbarGeneralComponent {
     //   icon: 'pi pi-info-circle',
     // },
 
-    {
-      name: 'Wishlist',
-      menuName: 'Wishlist',
-      link: '/wishlist',
-      icon: 'pi pi-heart',
-    },
-    {
-      name: 'Cart',
-      menuName: 'Cart',
-      link: '/cart',
-      icon: 'pi pi-shopping-cart',
-    },
-    {
-      name: 'MarketPlace',
-      menuName: 'MarketPlace',
-      link: '/requested-products',
-      icon: 'pi pi-box',
-    },
-    {
-      name: 'Notifications',
-      menuName: '',
-      link: '/notifications',
-      icon: 'pi pi-bell',
-    },
+    // {
+    //   name: '',
+    //   menuName: '',
+    //   link: '/main/wishlist',
+    //   icon: 'pi pi-heart',
+    // },
+    // {
+    //   name: '',
+    //   menuName: '',
+    //   link: '/main/cart',
+    //   icon: 'pi pi-shopping-cart',
+    // },
+    // {
+    //   name: '',
+    //   menuName: '',
+    //   link: '/main/notifications',
+    //   icon: 'pi pi-bell',
+    // },
     // { name: '', menuName: 'Settings', link: '/settings', icon: 'pi pi-cog' },
     { name: 'Login', menuName: 'Login', link: '/login', icon: 'pi pi-sign-in' },
     {
@@ -75,19 +74,54 @@ export class NavbarGeneralComponent {
   }
 
   get filteredMobileNavItems() {
-    if (this.isTabletOrMobile && this.isLoggedIn) {
-      // Remove login & register, add profile
-      return [
-        ...this.mainNavItems,
-        {
-          name: 'Profile',
-          menuName: 'Profile',
-          link: '/profile',
-          icon: 'pi pi-user',
-        },
-      ];
+    // if (this.isTabletOrMobile && this.isLoggedIn) {
+    //   // Remove login & register, add profile
+    //   return [
+    //     ...this.mainNavItems,
+    //     // {
+    //     //   name: 'Profile',
+    //     //   menuName: 'Profile',
+    //     //   link: '/main/profile',
+    //     //   icon: 'pi pi-user',
+    //     // },
+    //     // {
+    //     //   name: 'Logout',
+    //     //   menuName: 'Profile',
+    //     //   link: '/main/profile',
+    //     //   icon: 'pi pi-sign-out',
+    //     // },
+    //   ];
+    // }
+    // return this.allNavItems;
+
+    if (this.isTabletOrMobile) {
+      if (this.isLoggedIn) {
+        return [
+          { name: 'Home', link: '/main', icon: 'pi pi-home' },
+          { name: 'Products', link: '/search', icon: 'pi pi-shopping-bag' },
+          {
+            name: 'MarketPlace',
+            link: '/main/requested-products',
+            icon: 'pi pi-box',
+          },
+          { name: 'Profile', link: '/profile', icon: 'pi pi-user' },
+          { name: 'Logout', link: '', icon: 'pi pi-sign-out' }, // هيشتغل onclick
+        ];
+      } else {
+        return [
+          { name: 'Home', link: '/main', icon: 'pi pi-home' },
+          { name: 'Products', link: '/search', icon: 'pi pi-shopping-bag' },
+          {
+            name: 'MarketPlace',
+            link: '/main/requested-products',
+            icon: 'pi pi-box',
+          },
+          { name: 'Login', link: '/login', icon: 'pi pi-sign-in' },
+          { name: 'Register', link: '/register', icon: 'pi pi-user-plus' },
+        ];
+      }
     }
-    return this.allNavItems;
+    return this.mainNavItems;
   }
 
   toggleTheme() {
