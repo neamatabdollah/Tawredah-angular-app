@@ -87,10 +87,9 @@ ol {
 /* ======= Buttons ======= */
 .btn {
   display: inline-block;
-  padding: 0.6rem 1.5rem;
+  padding: 1rem 1.5rem;
   border-radius: 8px;
   border: none;
-  font-size: 1.8rem;
   font-weight: 500;
   cursor: pointer;
   transition: background 0.3s ease;

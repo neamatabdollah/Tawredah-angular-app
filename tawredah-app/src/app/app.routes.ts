@@ -50,6 +50,10 @@ export const routes: Routes = [
           ),
       },
       {
+        path:'productDetails',
+        loadComponent:()=> import('./pages/product-details.page/product-details-page/product-details-page').then(m=>m.ProductDetailsPage)
+      },
+      {
         path: 'cart',
         canActivate: [roleActivatedGuard],
         loadComponent: () =>
