@@ -1,44 +1,21 @@
-<section class="testimonials-section" data-aos="fade-up">
-  <h2 class="section-title" data-aos="fade-up" data-aos-delay="100">
-    Testimonials
-  </h2>
-  <div class="testimonial-wrapper" data-aos="zoom-in" data-aos-delay="200">
-    <button
-      class="scroll-btn left-btn"
-      (click)="scrollLeft()"
-      data-aos="fade-right"
-      data-aos-delay="300"
-    >
-      <i class="pi pi-chevron-left"></i>
-    </button>
-
+<section class="testimonials-section">
+  <h2 class="section-title">Testimonials</h2>
+  <div class="section-overlay"><i class="pi pi-comment"></i></div>
+  <div class="testimonial-wrapper">
     <div class="testimonial-scroll-container" #scrollContainer>
-      @for (card of testData; track card; let i = $index) {
-      <div
-        class="testimonial-card"
-        [attr.data-aos]="'fade-up'"
-        [attr.data-aos-delay]="100 * i"
-      >
-        <div class="avatar-circle">
-          <img [src]="card.img" alt="{{ card.name }} photo" />
+      @for (card of testimonials; track card; let i = $index) {
+      <div class="testimonial-card" (mouseenter)="focusCard(i)" (mouseleave)="unFocusCard()"
+        [ngClass]="{ 'active': i === activeIndex, 'inactive': i !== activeIndex }">
+        <div class="flex align-items-center gap-3 relative mb-3">
+          <div class="avatar-circle">
+            <img [src]="card.img" alt="{{ card.name }} photo" />
+          </div>
+          <p class="testimonial-author">{{ card.name }} <br> {{ card.role }}</p>
+          <div class="rating"><i class="pi pi-star-fill"></i> {{ card.rate }}</div>
         </div>
-        <p class="testimonial-author">
-          {{ card.name }} <span>⭐ {{ card.rate }}</span>
-        </p>
-        <p class="testimonial-text">
-          {{ card.review }}
-        </p>
+        <p class="testimonial-text px-5">"{{ card.review }}"</p>
       </div>
       }
     </div>
-
-    <button
-      class="scroll-btn right-btn"
-      (click)="scrollRight()"
-      data-aos="fade-left"
-      data-aos-delay="300"
-    >
-      <i class="pi pi-chevron-right"></i>
-    </button>
   </div>
 </section>
