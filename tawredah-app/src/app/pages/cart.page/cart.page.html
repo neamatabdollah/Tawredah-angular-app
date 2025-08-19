@@ -1,4 +1,13 @@
 <section class="cart">
+  <!-- Animated Background -->
+  <div class="cart-bg">
+    <i class="pi pi-shopping-cart"></i>
+    <i class="pi pi-shopping-bag"></i>
+    <i class="pi pi-credit-card"></i>
+    <i class="pi pi-gift"></i>
+    <i class="pi pi-box"></i>
+  </div>
+
   <!-- Page Title -->
   <div class="cart-header">
     <h1>My Cart</h1>
@@ -11,27 +20,54 @@
       @for (item of cartItems; track item.id; let i = $index) {
       <div class="cart-item" [attr.id]="'cart-item-' + item.id">
         <div class="item-image">
-          <img [src]="item.image" [alt]="item.name" />
+          <img [src]="item.imageUrl" [alt]="item.name" />
         </div>
+
         <div class="item-details">
           <h3>{{ item.name }}</h3>
-          <p class="price">
-            {{ item.price * item.quantity | currency : "EGP" }}
+
+          <!-- Discount tiers -->
+          <div class="price-options">
+            <label
+              *ngFor="let tier of item.price.discountTiers; let ti = index"
+              class="price-option"
+            >
+              <input
+                type="radio"
+                name="price-{{ item.id }}"
+                [value]="ti"
+                [checked]="item.selectedTierIndex === ti"
+                (change)="onTierChange(item, ti)"
+              />
+              <span>
+                {{ tier.minQty }} units -
+                <!-- {{
+                  item.price.unit - (item.price.unit * tier.percent) / 100
+                    | currency : item.price.currency
+                }} -->
+                <!-- / unit -->
+                ({{ tier.percent }}% off)
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <div class="right-side pr-4">
+          <!-- Current Selected Total Price -->
+          <p class="price pt-3">
+            {{ getItemPrice(item) | currency : item.price.currency }}
           </p>
-          <div class="quantity">
-            <button class="q-btn" (click)="decreaseQuantity(item)">-</button>
-            <span>{{ item.quantity }}</span>
-            <button class="q-btn" (click)="increaseQuantity(item)">+</button>
-            <div class="actions">
-              <button
-                pButton
-                type="button"
-                label=""
-                icon="pi pi-trash"
-                class="p-button-danger remove-btn"
-                (click)="removeFromCart(item.id)"
-              ></button>
-            </div>
+
+          <!-- Remove button -->
+          <div class="actions">
+            <button
+              pButton
+              type="button"
+              class="p-button-danger remove-btn pt-4 mt-2"
+              (click)="removeFromCart(item.id)"
+            >
+              <i class="pi pi-trash"></i>
+            </button>
           </div>
         </div>
       </div>
@@ -56,7 +92,7 @@
             <div class="option-details">
               <div class="option-main">
                 <span class="company">{{ option.name }}</span>
-                <span class="price">{{ option.price | currency : "EGP" }}</span>
+                <span class="price">{{ option.price | currency : "USD" }}</span>
               </div>
               <div class="option-sub">
                 <span class="stars">⭐ {{ option.rating }}</span>
@@ -82,23 +118,23 @@
 
       <!-- Cart Summary -->
       <div class="cart-summary">
-        <h2>Order Summary</h2>
+        <h3>Order Summary</h3>
         <div class="summary-item">
           <span>Subtotal</span>
-          <span>{{ getSubtotal() | currency : "EGP" }}</span>
+          <span>{{ getSubtotal() | currency : "USD" }}</span>
         </div>
         <div class="summary-item">
           <span>Shipping</span>
-          <span>{{ shippingCost | currency : "EGP" }}</span>
+          <span>{{ shippingCost | currency : "USD" }}</span>
         </div>
         <div class="summary-item total">
           <span>Total</span>
-          <span>{{ getTotal() | currency : "EGP" }}</span>
+          <span>{{ getTotal() | currency : "USD" }}</span>
         </div>
         <button
           type="button"
           class="btn btn-primary checkout-btn"
-          [routerLink]="['/checkout']"
+          [routerLink]="['/main/checkout']"
           routerLinkActive="router-link-active"
         >
           <i class="pi pi-credit-card"></i> Checkout
