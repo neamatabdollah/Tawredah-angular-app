@@ -1,5 +1,4 @@
 import { Component } from '@angular/core';
-import { NavbarGeneralComponent } from '../../shared/components/navbar-general-component/navbar-general-component';
 import { CommonModule } from '@angular/common';
 
 interface Notification {

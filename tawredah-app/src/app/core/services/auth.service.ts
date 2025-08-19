@@ -2,6 +2,7 @@ import { inject, Injectable } from '@angular/core';
 import { Auth, AuthErrorCodes, createUserWithEmailAndPassword, FacebookAuthProvider, GoogleAuthProvider, sendEmailVerification, sendPasswordResetEmail, signInWithEmailAndPassword, signInWithPopup, signOut } from '@angular/fire/auth';
 import { IUser } from '../models/user';
 import { UsersService } from './user.service';
+import { LoginStore } from '../store/login.store';
 // import { UserStore } from '../store/user.store';
 
 @Injectable({
@@ -12,6 +13,7 @@ export class AuthService {
   private _googleAuthProvider = new GoogleAuthProvider();
   private _facebookAuthProvider = new FacebookAuthProvider();
   private _usersService = inject(UsersService);
+  private _loginStore = inject(LoginStore)
   // private _userStore = inject(UserStore);
 
   async login(email: string, password: string) {
@@ -31,13 +33,6 @@ export class AuthService {
   // Firebase Logout Method
   async logout() {
     return signOut(this._auth)
-      .then(() => {
-        alert("Logout Successfully");
-        localStorage.removeItem('token');
-      })
-      .catch(err => {
-        alert(err.message);
-      });
   }
 
   // Firebase Forgot Password Method
@@ -47,9 +42,8 @@ export class AuthService {
 
   // Firebase Google Login Method
   signInWithGoogle() {
-    signInWithPopup(this._auth, this._googleAuthProvider)
+    return signInWithPopup(this._auth, this._googleAuthProvider)
       .then((response) => {
-
         const user = response.user;
         const userData: IUser = {
           id: user.uid,
@@ -76,6 +70,9 @@ export class AuthService {
         this._usersService.list({ role: "user" }).then(res => {
           if (!res.items.some(u => u.email === userData.email)) {
             this._usersService.create(userData);
+            this._loginStore.getLoggedAccount(userData.email)
+          } else {
+            this._loginStore.getLoggedAccount(userData.email)
           }
         })
       })

@@ -1,20 +1,36 @@
-// $light-bg: rgb(243, 244, 246);
-// $dark-bg: var(--background-content);
-// $primary-hover: rgba(26, 115, 232, 0.1);
-// $dark-link-hover: rgba(5, 59, 125, 0.1);
-// $light-text: #e4e4e4;
-// $highlight-color: var(--brand-primary-color-hover);
 $dark-text: var(--primary-color);
 
+p {
+  margin-bottom: 0;
+}
+
 .testimonials-section {
-  max-width: 1200px !important;
   margin: 0 auto;
-  padding: 4rem 1rem;
-  // background-color: var(--background-primary);
   text-align: center;
+  position: relative;
 
   .section-title {
-    color: $dark-text;
+    font-size: 3rem;
+    position: relative;
+    background: linear-gradient(to right,
+        var(--brand-primary-color),
+        var(--primary-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+
+
+  .section-overlay {
+    position: absolute;
+    right: 5rem;
+    top: 0;
+
+    i {
+      font-size: 20rem;
+      color: var(--brand-primary-color);
+      opacity: 0.5;
+    }
   }
 
   .testimonial-wrapper {
@@ -39,7 +55,7 @@ $dark-text: var(--primary-color);
 
       .testimonial-card {
         flex: 0 0 80%;
-        max-width: 600px;
+        max-width: 500px;
         margin: auto;
         background: var(--background-content);
         border-radius: 12px;
@@ -52,10 +68,11 @@ $dark-text: var(--primary-color);
         z-index: 0;
         filter: blur(2px);
         opacity: 0.7;
+        // border: 1px solid;
 
         &.active {
           transform: scale(1.05);
-          box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+          box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
           z-index: 2;
           filter: none;
           opacity: 1;
@@ -66,73 +83,69 @@ $dark-text: var(--primary-color);
           height: 50px;
           border-radius: 50%;
           background-color: #ccc;
-          margin-bottom: 1rem;
+          // margin-bottom: 1rem;
+
+          img {
+            border-radius: 50%;
+            width: 100%;
+          }
         }
 
         .testimonial-author {
           font-weight: bold;
           color: $dark-text;
-
-          span {
-            color: var(--brand-primary-color);
-          }
         }
 
         .testimonial-text {
-          margin-top: 0.5rem;
           font-style: italic;
-          line-height: 1.6;
+          text-align: justify;
         }
 
-        // Optional visual emphasis on active (middle) card:
-        &:nth-child(2) {
-          transform: scale(1.05);
-          z-index: 1;
-          box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        .rating {
+          position: absolute;
+          background-color: var(--brand-primary-color);
+          right: 0px;
+          padding: 0.2rem 3rem;
+          color: #fff;
+          font-size: 1.2rem;
+
+          i {
+            font-size: 1rem;
+          }
         }
       }
     }
 
-    .scroll-btn {
-      // background: none;
-      background: white;
-      // border: none;
-      border: 1px solid #e5e7eb;
-      border-radius: 50%;
-      width: 40px;
-      height: 40px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 2rem;
-      color: var(--brand-primary-color);
-      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-      cursor: pointer;
-      position: absolute;
-      top: 50%;
-      // transform: translateY(-50%);
-      transition: all 0.3s ease;
-      position: absolute;
-      z-index: 2;
+    // .scroll-btn {
+    //   display: flex;
+    //   align-items: center;
+    //   justify-content: center;
+    //   font-size: 1rem;
+    //   color: var(--brand-primary-color);
+    //   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    //   cursor: pointer;
+    //   position: absolute;
+    //   top: 50%;
+    //   transition: all 0.3s ease;
+    //   z-index: 2;
+    //   border: 0;
 
-      &:hover {
-        background-color: #1a73e8;
-        color: white;
-        border-color: #1a73e8;
-      }
+    //   &:hover {
+    //     color: white;
+    //   }
 
-      &.left-btn {
-        left: 0;
-      }
+    //   &.left-btn {
+    //     left: 0;
+    //   }
 
-      &.right-btn {
-        right: 0;
-      }
+    //   &.right-btn {
+    //     right: 0;
+    //   }
 
-      i {
-        font-size: 1.2rem;
-      }
-    }
+    //   i {
+    //     font-size: 1.2rem;
+    //   }
+    // }
   }
 }
 
@@ -142,7 +155,7 @@ $dark-text: var(--primary-color);
     padding: 3rem 1rem;
 
     .section-title {
-      font-size: 1.75rem; // slightly smaller
+      font-size: 1.75rem;
     }
 
     .testimonial-scroll-container {
@@ -150,7 +163,6 @@ $dark-text: var(--primary-color);
 
       .testimonial-card {
         flex: 0 0 90%;
-
 
         .testimonial-author {
           font-size: 1rem;

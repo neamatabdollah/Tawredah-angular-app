@@ -4,8 +4,6 @@ import { InputTextModule } from 'primeng/inputtext';
 import { FormBuilder, FormGroup, FormsModule, Validators, ReactiveFormsModule } from '@angular/forms';
 import { PasswordModule } from 'primeng/password';
 import "primeicons/primeicons.css";
-import { NavbarGeneralComponent } from "../../shared/components/navbar-general-component/navbar-general-component";
-import { FooterComponent } from "../../shared/components/footer-component/footer-component";
 import { SelectModule } from 'primeng/select';
 import { MessageService } from 'primeng/api';
 import { PrimeNG } from 'primeng/config';

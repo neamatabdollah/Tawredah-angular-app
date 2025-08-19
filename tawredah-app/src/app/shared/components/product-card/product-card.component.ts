@@ -1,8 +1,9 @@
-import { Component } from '@angular/core';
+import { Component, input } from '@angular/core';
 import { CardModule } from 'primeng/card';
 import { ButtonModule } from 'primeng/button';
 import { ProgressBarModule } from 'primeng/progressbar';
 import { RippleModule } from 'primeng/ripple';
+import { IProduct } from '../../../core/models/product';
 
 @Component({
   selector: 'app-product-card',
@@ -16,4 +17,8 @@ import { RippleModule } from 'primeng/ripple';
   templateUrl: './product-card.component.html',
   styleUrls: ['./product-card.component.css'],
 })
-export class ProductCardComponent {}
+export class ProductCardComponent {
+  product = input<IProduct | null | undefined>();
+
+
+}

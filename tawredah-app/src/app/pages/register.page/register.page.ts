@@ -14,6 +14,7 @@ import { AuthErrorCodes } from '@angular/fire/auth';
 // import { UserStore } from '../../core/store/user.store';
 import { IUser } from '../../core/models/user';
 import { UsersService } from '../../core/services/user.service';
+import { LoadingService } from '../../core/services/loading.service';
 
 @Component({
   selector: 'app-register.page',
@@ -40,7 +41,7 @@ export class RegisterPage {
   private _router = inject(Router);
   private _authService = inject(AuthService);
   private _messageService = inject(MessageService);
-  // private _userStore = inject(UserStore)
+  private _loadingService = inject(LoadingService)
   private userService = inject(UsersService)
   registerForm!: FormGroup;
   visible: boolean = false;
@@ -188,9 +189,11 @@ export class RegisterPage {
         styleClass: 'backdrop-blur-lg rounded-2xl',
       });
       this.visible = true;
+      this._loadingService.hide()
 
       this.onUserConfirmed = () => {
         this.onClose();
+        this._loadingService.show()
         resolve(true);
       };
 

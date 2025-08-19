@@ -32,6 +32,7 @@ export class LoginPage {
   // private _userStore = inject(UserStore);
   private _messageService = inject(MessageService)
   private _loginStore = inject(LoginStore)
+  isForgetPass = signal(false)
   // emailForgetPass = signal<string>('');
 
   loginForm!: FormGroup;
@@ -53,27 +54,31 @@ export class LoginPage {
   }
 
   forgetPassReveal() {
-    const input = document.querySelector('.forget-pass-input') as HTMLInputElement;
-    if (input) {
-      input.style.display = input.style.display === 'block' ? 'none' : 'block';
-    }
+    this.isForgetPass.set(true)
+  }
+
+  backToLogin() {
+    this.isForgetPass.set(false)
   }
 
   forgetPass() {
     this._authService.forgotPassword(this.loginForm.value.forgetPass).then(res => {
       this.showContrast('Info', 'If this email is correct, check your inbox!');
-      const input = document.querySelector('.forget-pass-input') as HTMLInputElement;
-      if (input) {
-        input.style.display = input.style.display === 'block' ? 'none' : 'block';
-        this.loginForm.get("forgetPass")?.setValue("");
-      }
+      console.log(this.loginForm.get("forgetPass"));
+      this.loginForm.get("forgetPass")?.setValue("");
+      this.isForgetPass.set(false)
     }).catch(err => {
       this.showContrast('Error', 'Something went wrong!')
     });
   }
 
   signInWithGoogle() {
-    this._authService.signInWithGoogle()
+    this._authService.signInWithGoogle().then(() => {
+      this.showContrast("Success", "Login Successfully")
+      localStorage.setItem("token", "true")
+      this._loginStore.setLogIn()
+      this._router.navigateByUrl('');
+    })
   }
 
   signInWithFacebook() {

@@ -1,20 +1,28 @@
 import { CommonModule } from '@angular/common';
-import { Component, HostListener } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Component, effect, HostListener, inject } from '@angular/core';
+import { Router, RouterLink } from '@angular/router';
+import { LoginStore } from '../../../core/store/login.store';
+import { AuthService } from '../../../core/services/auth.service';
 
 @Component({
   selector: 'app-navbar-general-component',
   imports: [RouterLink, CommonModule],
   templateUrl: './navbar-general-component.html',
   styleUrl: './navbar-general-component.scss',
+
 })
 export class NavbarGeneralComponent {
   isDarkMode = false;
   isMobile = false;
   isTablet = false;
   menuOpen = false;
-
+  private loginStore = inject(LoginStore)
+  private router = inject(Router);
+  private authService = inject(AuthService)
+  isLoggedIn!: boolean
+  userName: string = "";
   allNavItems = [
+<<<<<<< HEAD
     { name: 'Home', menuName: 'Home', link: '/main', icon: 'pi pi-home' },
     {
       name: 'Products',
@@ -27,6 +35,15 @@ export class NavbarGeneralComponent {
       menuName: 'MarketPlace',
       link: '/main/requested-products',
       icon: 'pi pi-box',
+=======
+
+    { name: 'Home', menuName: 'Home', link: '/main', icon: 'pi pi-home' },
+    {
+      name: 'Search',
+      menuName: 'Search',
+      link: '/main/search',
+      icon: 'pi pi-search',
+>>>>>>> d11a17739763af24d368f30cd3e7eb9e123189b1
     },
     // {
     //   name: 'Services',
@@ -35,6 +52,7 @@ export class NavbarGeneralComponent {
     //   icon: 'pi pi-info-circle',
     // },
 
+<<<<<<< HEAD
     // {
     //   name: '',
     //   menuName: '',
@@ -53,6 +71,32 @@ export class NavbarGeneralComponent {
     //   link: '/main/notifications',
     //   icon: 'pi pi-bell',
     // },
+=======
+    {
+      name: 'Wishlist',
+      menuName: 'Wishlist',
+      link: '/main/wishlist',
+      icon: 'pi pi-heart',
+    },
+    {
+      name: 'Cart',
+      menuName: 'Cart',
+      link: '/main/cart',
+      icon: 'pi pi-shopping-cart',
+    },
+    {
+      name: 'MarketPlace',
+      menuName: 'MarketPlace',
+      link: '/main/requested-products',
+      icon: 'pi pi-box',
+    },
+    {
+      name: 'Notifications',
+      menuName: '',
+      link: '/main/notifications',
+      icon: 'pi pi-bell',
+    },
+>>>>>>> d11a17739763af24d368f30cd3e7eb9e123189b1
     // { name: '', menuName: 'Settings', link: '/settings', icon: 'pi pi-cog' },
     { name: 'Login', menuName: 'Login', link: '/login', icon: 'pi pi-sign-in' },
     {
@@ -62,6 +106,24 @@ export class NavbarGeneralComponent {
       icon: 'pi pi-user-plus',
     },
   ];
+
+  constructor() {
+    effect(() => {
+      this.isLoggedIn = this.loginStore.isLogin()
+      this.userName = this.loginStore.loggedAccount()?.businessName ?? ''
+    })
+  }
+
+  onInit() {
+    const token = localStorage.getItem("token")
+    if (token) {
+      if (token === "true") {
+        this.isLoggedIn = true
+      } else {
+        this.isLoggedIn = false
+      }
+    }
+  }
 
   get mainNavItems() {
     return this.allNavItems.filter(
@@ -120,6 +182,17 @@ export class NavbarGeneralComponent {
           { name: 'Register', link: '/register', icon: 'pi pi-user-plus' },
         ];
       }
+//     if (this.isTabletOrMobile && this.isLoggedIn) {
+//       // Remove login & register, add profile
+//       return [
+//         ...this.mainNavItems,
+//         {
+//           name: 'Profile',
+//           menuName: 'Profile',
+//           link: '/main/profile',
+//           icon: 'pi pi-user',
+//         },
+//       ];
     }
     return this.mainNavItems;
   }
@@ -156,8 +229,6 @@ export class NavbarGeneralComponent {
   }
 
   //Login and logout toggle
-  isLoggedIn = true; // Set from AuthService
-  userName = 'Neamat'; // Set from AuthService
   isDropdownOpen = false;
 
   toggleDropdown(event: Event) {
@@ -167,6 +238,13 @@ export class NavbarGeneralComponent {
 
   logout() {
     // AuthService logout logic
+    this.loginStore.setLogOut();
+    this.authService.logout()
+      .then(() => {
+        localStorage.removeItem('token');
+        this.router.navigateByUrl("/")
+      })
+
     this.isLoggedIn = false;
     this.isDropdownOpen = false;
   }

@@ -2,10 +2,8 @@ import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 
-import { NavbarGeneralComponent } from '../../shared/components/navbar-general-component/navbar-general-component';
 import { SearchBar } from '../../shared/components/search-bar/search-bar';
 import { ProductListComponent } from '../../shared/components/product-list/product-list';
-import { FooterComponent } from '../../shared/components/footer-component/footer-component';
 import { SidebarFilterComponent } from '../../shared/components/sidebar-filter/sidebar-filter';
 
 @Component({
@@ -14,10 +12,8 @@ import { SidebarFilterComponent } from '../../shared/components/sidebar-filter/s
   imports: [
     CommonModule,
     FormsModule,
-    NavbarGeneralComponent,
     SearchBar,
     ProductListComponent,
-    FooterComponent,
     SidebarFilterComponent,
   ],
   templateUrl: './search-page.html',

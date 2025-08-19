@@ -1,7 +1,10 @@
-import { Component } from '@angular/core';
+import { Component, effect, inject } from '@angular/core';
 import { CarouselModule } from 'primeng/carousel';
 import { GalleriaModule } from 'primeng/galleria';
 import { ProductCardComponent } from "../../shared/components/product-card/product-card.component";
+import { IProduct } from '../../core/models/product';
+import { ProductsService } from '../../core/services/products.service';
+import { ProductsStore } from '../../core/store/products.store';
 
 @Component({
   selector: 'app-home.page',
@@ -10,6 +13,8 @@ import { ProductCardComponent } from "../../shared/components/product-card/produ
   styleUrl: './home.page.css'
 })
 export class HomePage {
+  private _productsStore = inject(ProductsStore)
+  products!: IProduct[] | null
   images = [
     { itemImageSrc: 'landing/herof.jpg', alt: 'Hero Image' },
     { itemImageSrc: 'landing/herofo.jpg', alt: 'Second Image' },
@@ -19,27 +24,36 @@ export class HomePage {
     { itemImageSrc: 'landing/hero.jpg', alt: 'Third Image' },
     { itemImageSrc: 'landing/hero.jpg', alt: 'Third Image' }
   ];
+  responsiveOptions: any[] = [];
+  // constructor() {
+  //   effect(() => {
+  //     this.products = this._productsStore.products();
+  //     if (this.products) {
+  //       for (let i = 0; i < 8; i++) {
+  //         this.images.push({ itemImageSrc: this.products[i].imageUrl, alt: 'card image' })
+  //       }
+  //     }
+  //   })
+  // }
+  ngOnInit() {
 
 
-responsiveOptions: any[] = [];
-
-ngOnInit() {
-  this.responsiveOptions = [
-    {
-      breakpoint: '1199px',
-      numVisible: 3,
-      numScroll: 1
-    },
-    {
-      breakpoint: '991px', 
-      numVisible: 2,
-      numScroll: 1
-    },
-    {
-      breakpoint: '767px', 
-      numVisible: 1,
-      numScroll: 1
-    }
-  ];
-}
+    this.responsiveOptions = [
+      {
+        breakpoint: '1199px',
+        numVisible: 3,
+        numScroll: 1
+      },
+      {
+        breakpoint: '991px',
+        numVisible: 2,
+        numScroll: 1
+      },
+      {
+        breakpoint: '767px',
+        numVisible: 1,
+        numScroll: 1
+      }
+    ];
+  }
 }

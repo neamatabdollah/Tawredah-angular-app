@@ -50,6 +50,11 @@ export const routes: Routes = [
           ),
       },
       {
+        path:'productDetails',
+        loadComponent:()=> import('./pages/product-details.page/product-details-page/product-details-page').then(m=>m.ProductDetailsPage)
+
+      },
+      {
         path: 'cart',
         canActivate: [roleActivatedGuard],
         loadComponent: () =>
@@ -90,8 +95,15 @@ export const routes: Routes = [
             (m) => m.RequestedProductFormPage
           ),
       },
+      {
+        path: 'profile',
+        canActivate: [roleActivatedGuard],
+        loadComponent: () =>
+          import('./pages/profile.page/profile-page/profile-page').then(
+            (m) => m.ProfilePage
+          ),
+      },
     ]
-
   },
     {
     path: 'requested-products-details',

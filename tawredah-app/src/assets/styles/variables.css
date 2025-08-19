@@ -21,6 +21,7 @@
 
   /* Background */
   --background-primary: #F5F7FA;
+  --background-primary-opacity: rgba(245, 247, 250, 0.7);
   --background-content: #FFFFFF;
   --background-footer: #1F2937;
 
@@ -67,6 +68,7 @@
 
   /* Background */
   --background-primary: #121212;
+  --background-primary-opacity: rgba(18, 18, 18, 0.7);
   --background-content: #1E1E1E;
   --background-footer: #0F172A;
 
