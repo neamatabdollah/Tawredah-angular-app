@@ -168,8 +168,6 @@ export class ProductDetailsPage {
 
   extras = [
     'Extra Information on product 1 Extra Information on product 1',
-    'Extra Information on product 2 Extra Information on product 1',
-    'Extra Information on product 3 Extra Information on product 1',
   ];
 
   selectedQuantity = this.priceOptions()[0];

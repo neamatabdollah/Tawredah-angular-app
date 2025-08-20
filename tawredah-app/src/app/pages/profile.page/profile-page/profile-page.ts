@@ -1,89 +1,106 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { ReactiveFormsModule, FormBuilder, FormGroup, Validators, FormArray } from '@angular/forms';
 import { ButtonModule } from 'primeng/button';
-import { DividerModule } from 'primeng/divider';
-import { AvatarModule } from 'primeng/avatar';
-import { TagModule } from 'primeng/tag';
-import { IconFieldModule } from 'primeng/iconfield';
-import { InputTextModule } from 'primeng/inputtext';
-import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-profile-page',
-  imports: [
-    CommonModule,
-    ButtonModule,
-    DividerModule,
-    AvatarModule,
-    TagModule,
-    IconFieldModule,
-    InputTextModule,
-    FormsModule
-],
+  standalone: true,
+  imports: [CommonModule, ReactiveFormsModule, ButtonModule],
   templateUrl: './profile-page.html',
   styleUrl: './profile-page.css'
 })
 export class ProfilePage {
- user = {
-    name: 'Mohamed Attia',
-    email: 'Mohamedaatiya05@gmail.com',
-    phone: '01000919982',
-    avatar: '/favicon_io-icon/android-chrome-512x512.png'
-  };
+  profileForm!: FormGroup;
+  isEditing = false;
+  fb =inject(FormBuilder);
+  ngOnInit() {
+    this.profileForm = this.fb.group({
+      firstName: ['Mohamed ', Validators.required],
+      lastName:['Attia',[Validators.required]],
+      email: ['Mohamedaatiya05@gmail.com', [Validators.required, Validators.email]],
+      personalPhoneNumber: ['01000919882', [Validators.required, Validators.pattern(/^01[0125][0-9]{8}$/)]],
+      avatar: ['https://i.pravatar.cc/150?u=avatar2'],
+      businessName: ['Tawredah',[Validators.required]],
+      businessPhoneNumber: ['01000919882', [Validators.required, Validators.pattern(/^01[0125][0-9]{8}$/)]],
+      paymentMethods: this.fb.array([
+        this.createPaymentMethod()
+      ]),
+      addresses: this.fb.array([
+        this.createAddress()
+      ])
+    });
 
-  business = {
-    name: 'Tawredah',
-    phone: '+201000919882'
-  };
-
-  paymentMethods = [
-    { type: 'Visa', last4: '4312', expiry: '03/25' },
-    { type: 'Mastercard', last4: '5712', expiry: '03/25' }
-  ];
-
-  addresses = [
-    'Fayrouz componed , Smouha , Alexandria , Egypt',
-    'King mariout , Brog el arab , Alexandria , Egypt'
-  ];
-
-  editingSection: string | null = null; 
-  editPaymentIndex: number | null = null;
-  editAddressIndex: number | null = null;
-  editPayment = { type: '', last4: '', expiry: '' };
-  editAddress = '';
-
-    onEditPayment(index: number) {
-    this.editingSection = 'payment';
-    this.editPaymentIndex = index;
-    this.editPayment = { ...this.paymentMethods[index] };
+    this.profileForm.disable(); // disable form initially
   }
 
-    onEditAddress(index: number) {
-    this.editingSection = 'address';
-    this.editAddressIndex = index;
-    this.editAddress = this.addresses[index];
+  // Getters
+  get paymentMethods(): FormArray {
+    return this.profileForm.get('paymentMethods') as FormArray;
   }
 
-    updatePayment() {
-    if (this.editPaymentIndex !== null) {
-      this.paymentMethods[this.editPaymentIndex] = { ...this.editPayment };
+  get addresses(): FormArray {
+    return this.profileForm.get('addresses') as FormArray;
+  }
+
+  createPaymentMethod(): FormGroup {
+    return this.fb.group({
+      cardNumber: ['', [Validators.required, Validators.pattern(/^(?:\d[ -]?){12,18}\d$/)]],
+      securityCode: ['', [Validators.required,Validators.pattern(/^\d{3,4}$/)]],
+      expiryDate: ['', [Validators.required,Validators.pattern(/^(0[1-9]|1[0-2])\/\d{2}$/)]]
+    });
+  }
+
+  createAddress(): FormGroup {
+    return this.fb.group({
+      government:['',[Validators.required ]],
+      city:['',[Validators.required]],
+      street:['',[Validators.required]],
+      building:['',[Validators.required]]
+    })
+  }
+
+  addPaymentMethod() {
+    if (this.paymentMethods.length < 3) {
+      this.paymentMethods.push(this.createPaymentMethod());
     }
-    this.cancelEdit();
   }
 
-
-    updateAddress() {
-    if (this.editAddressIndex !== null) {
-      this.addresses[this.editAddressIndex] = this.editAddress;
+  removePaymentMethod(index: number) {
+    if (this.paymentMethods.length > 1) {
+      this.paymentMethods.removeAt(index);
     }
-    this.cancelEdit();
   }
 
-    cancelEdit() {
-    this.editingSection = null;
-    this.editPaymentIndex = null;
-    this.editAddressIndex = null;
-    this.editPayment = { type: '', last4: '', expiry: '' };
-    this.editAddress = '';
+  // Addresses
+  addAddress() {
+    if (this.addresses.length < 3) {
+      this.addresses.push(this.createAddress());
+    }
+  }
+
+  removeAddress(index: number) {
+    if (this.addresses.length > 1) {
+      this.addresses.removeAt(index);
+    }
+  }
+
+  toggleEdit() {
+    this.isEditing = !this.isEditing;
+    if (!this.isEditing) {
+      this.profileForm.disable();
+    } else {
+      this.profileForm.enable();
+    }
+  }
+
+  saveChanges() {
+    if(this.profileForm.invalid){
+      this.profileForm.markAllAsTouched();
+      return;
+    }
+      console.log('Updated profile:', this.profileForm.value);
+      this.toggleEdit();
+ 
   }
 }

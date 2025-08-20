@@ -103,6 +103,13 @@ min-width: 300px;
   margin-top: 1.5rem;
 }
 @media (max-width: 768px) {
+  .edit-btns{
+    margin-top: 15px;
+    padding: 0 !important;
+  }
+  .left-info ,.right-info {
+    padding: 10px !important;
+  }
   .account-container {
     flex-direction: column;
   }
@@ -135,4 +142,39 @@ min-width: 300px;
     position: static;
     margin-top: 0.25rem;
   }
+}
+
+.input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #cedbe8;
+  border-radius: 8px;
+  background-color: #f9fafb;
+}
+.input[readonly] {
+  background-color: #f3f4f6;
+  color: #6b7280;
+  cursor: not-allowed;
+}
+.profile-img{
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  transition:transform 0.3s ease;
+}
+.profile-img:hover{
+transform: scale(1.2);
+}
+.container-fluid{
+  width: 90% !important;
+  padding: 15px;
+  margin: auto;
+  border-radius: 12px;
+  margin: 20px auto;
+}
+.change-password{
+  text-decoration: underline;
+  display: block;
+  font-size: 14px;
+  padding-top:5px ;
 }

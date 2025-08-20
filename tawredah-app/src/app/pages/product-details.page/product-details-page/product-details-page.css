@@ -168,9 +168,7 @@ li{
   border-radius: 80px;
 }
 .add-price-container input{
-  border: none;
-  padding: 15px 20px;
-  border-radius: 8px;
+height: 50px;
 }
 
 
@@ -205,9 +203,18 @@ li{
   top: -3px;
   right: -3px;
 }
+.edit-input{
+  border: solid 1px rgb(249, 167, 85);
+}
 @media (max-width:992px) {
   .custom-container{
     width: 90%;
     margin: auto;
   }
+}
+@media (max-width:768px){
+  .review-card, .extra ul{
+    padding: 0 !important;
+  }
+
 }
