@@ -7,7 +7,7 @@ import { NavbarLandingComponent } from '../../shared/components/navbar-landing-c
 
 @Component({
   selector: 'app-about-us.page',
-  imports: [CardModule, NavbarLandingComponent, RouterModule, CommonModule],
+  imports: [CardModule, RouterModule, CommonModule],
   templateUrl: './about-us.page.html',
   styleUrl: './about-us.page.scss',
 })

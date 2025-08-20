@@ -6,14 +6,25 @@ import { FormsModule } from '@angular/forms';
 import { InputGroupModule } from 'primeng/inputgroup';
 import { InputGroupAddonModule } from 'primeng/inputgroupaddon';
 import { ButtonModule } from 'primeng/button';
+
 import { RequestedCardComponent } from "../../shared/components/requested-card-component/requested-card-component";
 import { PaginatorModule, PaginatorState } from 'primeng/paginator';
 
 @Component({
   selector: 'app-requested-products.page',
-  imports: [ CommonModule, MultiSelectModule, FormsModule, InputGroupModule, InputGroupAddonModule, ButtonModule, RequestedCardComponent, PaginatorModule],
+  imports: [
+    CommonModule,
+    MultiSelectModule,
+    FormsModule,
+    InputGroupModule,
+    InputGroupAddonModule,
+    ButtonModule,
+    RequestedCardComponent,
+    PaginatorModule,
+  ],
+
   templateUrl: './requested-product.page.html',
-  styleUrl: './requested-product.page.css'
+  styleUrl: './requested-product.page.css',
 })
 export class RequestedProductsPage implements OnInit {
   // counter
@@ -35,16 +46,23 @@ export class RequestedProductsPage implements OnInit {
 
   ngOnInit() {
     // Initialize the counter values with animation
-    this.numberCounter.animateNumberSmooth(value => this.productsMade = value, 100, 1500);
-    this.numberCounter.animateNumberSmooth(value => this.productsWaiting = value, 500, 2000);
-    this.numberCounter.animateNumberSmooth(value => this.factoriesHelping = value, 20, 2500);
+    this.numberCounter.animateNumberSmooth(
+      (value) => (this.productsMade = value),
+      100,
+      1500
+    );
+    this.numberCounter.animateNumberSmooth(
+      (value) => (this.productsWaiting = value),
+      500,
+      2000
+    );
+    this.numberCounter.animateNumberSmooth(
+      (value) => (this.factoriesHelping = value),
+      20,
+      2500
+    );
     // Initialize the categories
-    this.category = [
-      'Packging',
-      'Glass',
-      'Plastics',
-      'Raw Materials',
-    ];
+    this.category = ['Packging', 'Glass', 'Plastics', 'Raw Materials'];
     // Initialize Sort
     this.sortOptions = [
       'Trending',
