@@ -1,4 +1,13 @@
 <section class="wishlist">
+  <!-- Animated Background -->
+  <div class="wishlist-bg">
+    <i class="pi pi-heart"></i>
+    <i class="pi pi-heart"></i>
+    <i class="pi pi-heart"></i>
+    <i class="pi pi-heart"></i>
+    <i class="pi pi-heart"></i>
+  </div>
+
   <!-- Page Title -->
   <div class="wishlist-header">
     <h1>My Wishlist</h1>
@@ -26,7 +35,7 @@
       </div>
       <div class="item-details">
         <h3>{{ item.name }}</h3>
-        <p class="price">{{ item.price | currency : "EGP" }}</p>
+        <p class="price">{{ item.price | currency : "USD" }}</p>
         <div class="actions">
           <button
             pButton
@@ -39,7 +48,7 @@
           <button
             pButton
             type="button"
-            label="Remove"
+            label=""
             icon="pi pi-trash"
             class="remove-btn"
             (click)="removeFromWishlist(item.id)"
