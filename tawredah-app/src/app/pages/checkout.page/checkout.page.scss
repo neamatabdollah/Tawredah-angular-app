@@ -151,7 +151,7 @@
       backdrop-filter: blur(4px);
       -webkit-backdrop-filter: blur(4px);
 
-      h2 {
+      h3 {
         margin-bottom: 1rem;
       }
 
@@ -196,7 +196,10 @@
   /* Responsive */
   @media (max-width: 768px) {
     padding: 2rem;
-
+    h3 {
+      margin-bottom: 1rem;
+      font-size: 20px !important;
+    }
     .checkout-header {
       margin-bottom: 2rem;
 
@@ -212,11 +215,6 @@
       flex-direction: column;
 
       .checkout-summary {
-        h2 {
-          margin-bottom: 1rem;
-          font-size: 1.8rem !important;
-        }
-
         .checkout-btn {
           width: 40%;
           margin-left: 60%;
@@ -235,7 +233,9 @@
   @media (max-width: 412px) {
     padding: 1.5rem 0.5rem;
     // max-width: 90%;
-
+    h3 {
+      font-size: 16px !important;
+    }
     .checkout-header {
       margin-bottom: 1.5rem;
       h1 {
@@ -254,9 +254,6 @@
       .checkout-form {
         .form-section {
           padding: 1rem;
-          h3 {
-            font-size: 1rem;
-          }
           .form-group input {
             font-size: 0.9rem;
           }
@@ -269,11 +266,6 @@
 
       .checkout-summary {
         padding: 1rem;
-
-        h2 {
-          font-size: 1.2rem !important;
-        }
-
         .summary-item {
           font-size: 0.9rem;
         }

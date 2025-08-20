@@ -7,7 +7,7 @@
   data-aos-easing="ease-in-out"
 >
 
-  <h2>Notifications</h2>
+  <h1>Notifications</h1>
 
   @for (notification of notifications; track notification.id; let i =$index) {
   <div class="notification-card" [class.read]="notification.read" [class.unread]="!notification.read" data-aos="fade-up"
