@@ -6,10 +6,18 @@ import { ButtonModule } from 'primeng/button';
 import { RouterLink } from '@angular/router';
 import { CartService } from '../../shared/services/cart-service';
 import { ProductsStore } from '../../core/store/products.store';
-
+import { ConfirmDialogModule } from 'primeng/confirmdialog';
+import { ConfirmationService } from 'primeng/api';
 @Component({
   selector: 'app-cart.page',
-  imports: [CommonModule, FormsModule, ButtonModule, RouterLink],
+  imports: [
+    CommonModule,
+    FormsModule,
+    ButtonModule,
+    RouterLink,
+    ConfirmDialogModule,
+  ],
+  providers: [ConfirmationService],
   templateUrl: './cart.page.html',
   styleUrl: './cart.page.scss',
 })
@@ -50,38 +58,38 @@ export class CartPage {
     },
     {
       id: 'LaGqOE1YAPHmmjHyNL69',
-      name: 'Bamboo jar',
+      name: 'Bead Assortment Kit',
       price: {
         currency: 'USD',
         discountTiers: [
           {
-            minQty: 250,
+            minQty: 100,
             percent: 5,
           },
           {
-            minQty: 500,
+            minQty: 300,
             percent: 10,
           },
           {
-            minQty: 1250,
+            minQty: 500,
             percent: 15,
           },
         ],
         unit: 12.5,
       },
       imageUrl: [
-        'https://plus.unsplash.com/premium_photo-1661574818276-b71ad88fbd9c?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
+        'https://images.unsplash.com/photo-1633060395373-75fdc9d1a734?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
       ],
       supplier: {
-        id: 'supp-5006',
-        name: 'Supplier 7',
-        rating: 4,
+        id: 'supp-8051',
+        name: 'Supplier 51',
+        rating: 4.6,
       },
       selectedTierIndex: 1,
     },
     {
       id: '0FmYHvnoQfWWC4w8CsC3',
-      name: 'Bamboo jar',
+      name: 'Bottle of cologne',
       price: {
         currency: 'USD',
         discountTiers: [
@@ -98,21 +106,24 @@ export class CartPage {
             percent: 15,
           },
         ],
-        unit: 12.5,
+        unit: 7.36,
       },
       imageUrl: [
-        'https://plus.unsplash.com/premium_photo-1661574818276-b71ad88fbd9c?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
+        'https://plus.unsplash.com/premium_photo-1679064287763-0d05bc80f1a3?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
       ],
       supplier: {
-        id: 'supp-5006',
-        name: 'Supplier 7',
-        rating: 4,
+        id: 'supp-50010',
+        name: 'Supplier 11',
+        rating: 3.6,
       },
       selectedTierIndex: 2,
     },
   ];
 
-  constructor(private cartService: CartService) {
+  constructor(
+    private cartService: CartService,
+    private confirmationService: ConfirmationService
+  ) {
     effect(() => {
       let storeProduct = this._productsStore.products();
       if (storeProduct) {
@@ -169,20 +180,45 @@ export class CartPage {
     }
   }
 
-  removeFromCart(itemId: string): void {
-    // this.cartItems = this.cartItems.filter((item) => item.id !== itemId);
-    const element = document.getElementById(`cart-item-${itemId}`);
-    if (element) {
-      element.classList.add('removing'); // add fade-out class
-      setTimeout(() => {
-        this.cartItems = this.cartItems.filter((item) => item.id !== itemId);
-        this.cartService.setCartItems(this.cartItems);
-      }, 300);
-    } else {
-      // In case no animation, still remove & update
-      this.cartItems = this.cartItems.filter((item) => item.id !== itemId);
-      this.cartService.setCartItems(this.cartItems); // ✅ update service
-    }
+  removeFromCart(itemId: string, itemName: string): void {
+    // // this.cartItems = this.cartItems.filter((item) => item.id !== itemId);
+    // const element = document.getElementById(`cart-item-${itemId}`);
+    // if (element) {
+    //   element.classList.add('removing'); // add fade-out class
+    //   setTimeout(() => {
+    //     this.cartItems = this.cartItems.filter((item) => item.id !== itemId);
+    //     this.cartService.setCartItems(this.cartItems);
+    //   }, 300);
+    // } else {
+    //   // In case no animation, still remove & update
+    //   this.cartItems = this.cartItems.filter((item) => item.id !== itemId);
+    //   this.cartService.setCartItems(this.cartItems); // ✅ update service
+    // }
+    this.confirmationService.confirm({
+      message: `Are you sure you want to remove "${itemName}" from your cart?`,
+      header: 'Confirm Removal',
+      icon: 'pi pi-exclamation-triangle',
+      acceptButtonStyleClass: 'p-button-danger',
+      rejectButtonStyleClass: 'p-button-secondary p-button-outlined',
+      accept: () => {
+        const element = document.getElementById(`cart-item-${itemId}`);
+        if (element) {
+          element.classList.add('removing');
+          setTimeout(() => {
+            this.cartItems = this.cartItems.filter(
+              (item) => item.id !== itemId
+            );
+            this.cartService.setCartItems(this.cartItems);
+          }, 300);
+        } else {
+          this.cartItems = this.cartItems.filter((item) => item.id !== itemId);
+          this.cartService.setCartItems(this.cartItems);
+        }
+      },
+      reject: () => {
+        // do nothing if user cancels
+      },
+    });
   }
 
   get shippingCost(): number {

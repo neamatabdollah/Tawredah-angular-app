@@ -64,7 +64,7 @@
               pButton
               type="button"
               class="p-button-danger remove-btn pt-4 mt-2"
-              (click)="removeFromCart(item.id)"
+              (click)="removeFromCart(item.id, item.name)"
             >
               <i class="pi pi-trash"></i>
             </button>
@@ -143,3 +143,6 @@
     </div>
   </div>
 </section>
+
+<!-- confirm dialog -->
+<p-confirmDialog></p-confirmDialog>
