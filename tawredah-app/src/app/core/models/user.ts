@@ -10,12 +10,14 @@ export interface IUser {
     businessPhoneNumber: string;
     personalPhoneNumber: string;
     addresses: [{
+        id:string;
         government: string;
         city: string;
         street: string;
         building: string;
     }];
     paymentMethods?:[{
+        id:string;
         cardNumber:string,
         securityCode:string,
         expiryDate:string

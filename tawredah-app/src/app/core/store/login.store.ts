@@ -27,6 +27,9 @@ export const LoginStore = signalStore(
                 })
 
             },
+            setLoggedAccount(user:IUser){
+                patchState(state,{loggedAccount:user})
+            },
 
             setLogIn() {
                 patchState(state, {
@@ -36,7 +39,8 @@ export const LoginStore = signalStore(
 
             setLogOut() {
                 patchState(state, {
-                    isLogin: false
+                    isLogin: false,
+                    loggedAccount:null,
                 })
             }
         };
