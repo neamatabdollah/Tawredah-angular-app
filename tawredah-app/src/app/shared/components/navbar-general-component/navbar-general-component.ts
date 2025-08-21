@@ -21,17 +21,17 @@ export class NavbarGeneralComponent {
   isLoggedIn!: boolean;
   userName: string = '';
   allNavItems = [
-    { name: 'Home', menuName: 'Home', link: '/main', icon: 'pi pi-home' },
+    { name: 'Home', menuName: 'Home', link: '', icon: 'pi pi-home' },
     {
       name: 'Products',
       menuName: 'Products',
-      link: '/search',
+      link: '/products',
       icon: 'pi pi-shopping-bag',
     },
     {
       name: 'MarketPlace',
       menuName: 'MarketPlace',
-      link: '/main/requested-products',
+      link: '/requested-products',
       icon: 'pi pi-box',
 
       //     { name: 'Home', menuName: 'Home', link: '/main', icon: 'pi pi-home' },
@@ -153,11 +153,11 @@ export class NavbarGeneralComponent {
     if (this.isTabletOrMobile) {
       if (this.isLoggedIn) {
         return [
-          { name: 'Home', link: '/main', icon: 'pi pi-home' },
-          { name: 'Products', link: '/search', icon: 'pi pi-shopping-bag' },
+          { name: 'Home', link: '', icon: 'pi pi-home' },
+          { name: 'Products', link: '/products', icon: 'pi pi-shopping-bag' },
           {
             name: 'MarketPlace',
-            link: '/main/requested-products',
+            link: '/requested-products',
             icon: 'pi pi-box',
           },
           { name: 'Profile', link: '/profile', icon: 'pi pi-user' },
@@ -165,11 +165,11 @@ export class NavbarGeneralComponent {
         ];
       } else {
         return [
-          { name: 'Home', link: '/main', icon: 'pi pi-home' },
-          { name: 'Products', link: '/search', icon: 'pi pi-shopping-bag' },
+          { name: 'Home', link: '', icon: 'pi pi-home' },
+          { name: 'Products', link: '/products', icon: 'pi pi-shopping-bag' },
           {
             name: 'MarketPlace',
-            link: '/main/requested-products',
+            link: '/requested-products',
             icon: 'pi pi-box',
           },
           { name: 'Login', link: '/login', icon: 'pi pi-sign-in' },

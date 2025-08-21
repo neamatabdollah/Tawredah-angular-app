@@ -3,12 +3,15 @@ import { AuthLayout } from './layout/auth.layout/auth.layout';
 import { LandingPage } from './pages/landing.page/landing.page';
 import { formDeactivationGuard } from './core/guards/form-deactivation.guard';
 import { HomeLayoutComponent } from './layout/home.layout/home.layout.component';
-import { LandingLayoutComponent } from './layout/landing.layout/landing.layout.component';
 import { roleActivatedGuard } from './core/guards/role-activated.guard';
+import { SupplierLayoutComponent } from './layout/supplier.layout/supplier.layout.component';
 
 export const routes: Routes = [
 
-
+  {
+    path: 'supplier',
+    component: SupplierLayoutComponent,
+  },
 
   // Main Layout
   {
@@ -28,8 +31,8 @@ export const routes: Routes = [
           ),
       },
       {
-        path:'productDetails',
-        loadComponent:()=> import('./pages/product-details.page/product-details-page/product-details-page').then(m=>m.ProductDetailsPage)
+        path: 'productDetails',
+        loadComponent: () => import('./pages/product-details.page/product-details-page/product-details-page').then(m => m.ProductDetailsPage)
 
       },
       {
@@ -60,6 +63,13 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./pages/past-orders.page/past-orders.page').then(
             (m) => m.PastOrdersPage
+          ),
+      },
+      {
+        path: 'products',
+        loadComponent: () =>
+          import('./pages/search-page/search-page').then(
+            (m) => m.SearchPageComponent
           ),
       },
       {
@@ -97,14 +107,14 @@ export const routes: Routes = [
             (m) => m.ProfilePage
           ),
       },
+      {
+        path: 'requested-products-details',
+        loadComponent: () =>
+          import(
+            './pages/requested-product-details.page/requested-product-details.page'
+          ).then((m) => m.RequestedProductDetailsPage),
+      },
     ]
-  },
-    {
-    path: 'requested-products-details',
-    loadComponent: () =>
-      import(
-        './pages/requested-product-details.page/requested-product-details.page'
-      ).then((m) => m.RequestedProductDetailsPage),
   },
   // Auth layout group
 
