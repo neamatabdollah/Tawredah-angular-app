@@ -9,6 +9,8 @@ import { ButtonModule } from 'primeng/button';
 
 import { RequestedCardComponent } from "../../shared/components/requested-card-component/requested-card-component";
 import { PaginatorModule, PaginatorState } from 'primeng/paginator';
+import { defineInjectable } from '@angular/core/primitives/di';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-requested-products.page',
@@ -27,6 +29,8 @@ import { PaginatorModule, PaginatorState } from 'primeng/paginator';
   styleUrl: './requested-product.page.css',
 })
 export class RequestedProductsPage implements OnInit {
+
+  private router = inject(Router)
   // counter
   productsMade = 0;
   productsWaiting = 0;
@@ -81,5 +85,9 @@ export class RequestedProductsPage implements OnInit {
   onPageChange(event: PaginatorState) {
     this.first = event.first ?? 0;
     this.rows = event.rows ?? 10;
+  }
+
+  toForm(){
+    this.router.navigateByUrl("/requested-products-form")
   }
 }
