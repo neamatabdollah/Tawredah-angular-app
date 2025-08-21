@@ -64,7 +64,7 @@ export class AuthService {
           avatarUrl: user.photoURL || '',
           role: 'user',
           subscribe: false,
-          products: [{}]
+          // products: []
         };
 
         this._usersService.list({ role: "user" }).then(res => {

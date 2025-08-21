@@ -14,6 +14,7 @@ import { ProductsStore } from '../../core/store/products.store';
 })
 export class HomePage {
   private _productsStore = inject(ProductsStore)
+  private _productsService = inject(ProductsService)
   products!: IProduct[] | null
   images = [
     { itemImageSrc: 'landing/herof.jpg', alt: 'Hero Image' },
@@ -25,19 +26,7 @@ export class HomePage {
     { itemImageSrc: 'landing/hero.jpg', alt: 'Third Image' }
   ];
   responsiveOptions: any[] = [];
-  // constructor() {
-  //   effect(() => {
-  //     this.products = this._productsStore.products();
-  //     if (this.products) {
-  //       for (let i = 0; i < 8; i++) {
-  //         this.images.push({ itemImageSrc: this.products[i].imageUrl, alt: 'card image' })
-  //       }
-  //     }
-  //   })
-  // }
   ngOnInit() {
-
-
     this.responsiveOptions = [
       {
         breakpoint: '1199px',

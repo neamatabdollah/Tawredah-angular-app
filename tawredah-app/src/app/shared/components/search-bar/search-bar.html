@@ -1,13 +1,26 @@
-<div class="card flex flex-col md:flex-row gap-4">
-  <p-inputgroup>
-    <p-button label="Sort by" (click)="menu.toggle($event)" />
-    <input pInputText placeholder="Search..." />
-    <p-inputgroup-addon>
-      <p-button icon="pi pi-search" severity="secondary" variant="text" />
-    </p-inputgroup-addon>
-  </p-inputgroup>
-  <p-menu #menu [model]="items" popup styleClass="!min-w-fit" />
+<div class="search-container flex flex-col md:flex-row relative">
+  <!-- LEFT SIDE -->
+  <div class="w-full md:w-6 p-4 flex-column">
+    <!-- <h3><b>Search your needed raw materials</b></h3> -->
+    <!-- <p>Create your own products</p> -->
+    <div class="search-content">
+      <!-- <p-inputgroup class="w-11 m-auto border-round-2xl"> -->
+      <div class="flex w-full search">
+        <input placeholder="Search..." [(ngModel)]="searchInput" (ngModelChange)="onSearchChange($event)"/>
+        <button variant="text" (click)="applySearch()"><i class="pi pi-search"></i></button>
+      </div>
+    </div>
 
+  </div>
 
-
+  <!-- RIGHT SIDE -->
+  <div class="w-full md:w-6 flex justify-center items-center ">
+    <div class="carousel w-full max-w-md ">
+      @for (img of images; track img; let i= $index) {
+      <div class="carousel-item" [ngClass]="getPositionClass(i)">
+        <img [src]="img" alt="carousel image" />
+      </div>
+      }
+    </div>
+  </div>
 </div>

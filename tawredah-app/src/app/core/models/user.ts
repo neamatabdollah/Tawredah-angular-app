@@ -1,3 +1,6 @@
+import { IOrder } from "./order";
+import { IProduct } from "./product";
+
 export interface IUser {
     id: string;
     firstName: string;
@@ -15,5 +18,9 @@ export interface IUser {
     avatarUrl?: string;
     role: 'user' | 'factory';
     subscribe?: boolean;
-    products: [{}];
+    productsList?: IProduct[]; // Factory
+    ordersList?: IOrder[]; // Factory & User
+    rate?: number; // Factory
+    wishListProducts?: IProduct[]; // User
+    cartProducts?: IProduct[]; // User
 }

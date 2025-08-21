@@ -9,37 +9,36 @@ import { roleActivatedGuard } from './core/guards/role-activated.guard';
 export const routes: Routes = [
 
   // Landing Layout
-  {
-    path: '',
-    component: LandingLayoutComponent,
-    children: [
-      {
-        path: '',
-        loadComponent: () =>
-          import('./pages/landing.page/landing.page').then((m) => m.LandingPage),
-      },
-      {
-        path: 'about',
-        loadComponent: () =>
-          import('./pages/about-us.page/about-us.page').then((m) => m.AboutUsPage),
-      },
-      {
-        path: 'contact',
-        loadComponent: () =>
-          import('./pages/contact.page/contact.page').then((m) => m.ContactPage),
-      },
-    ]
-  },
+  // {
+  //   path: '',
+  //   component: LandingLayoutComponent,
+  //   children: [
+  //     {
+  //       path: '',
+  //       loadComponent: () =>
+  //         import('./pages/landing.page/landing.page').then((m) => m.LandingPage),
+  //     },
+  //     {
+  //       path: 'about',
+  //       loadComponent: () =>
+  //         import('./pages/about-us.page/about-us.page').then((m) => m.AboutUsPage),
+  //     },
+  //     {
+  //       path: 'contact',
+  //       loadComponent: () =>
+  //         import('./pages/contact.page/contact.page').then((m) => m.ContactPage),
+  //     },
+  //   ]
+  // },
 
   // Main Layout
   {
-    path: 'main',
+    path: '',
     component: HomeLayoutComponent,
     children: [
       {
         path: '',
-        loadComponent: () =>
-          import('./pages/home.page/home.page').then((m) => m.HomePage),
+        component: LandingPage
       },
       {
         path: 'profile',
@@ -68,6 +67,22 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./pages/notifications.page/notifications.page').then(
             (m) => m.NotificationsPage
+          ),
+      },
+      {
+        path: 'checkout',
+        canActivate: [roleActivatedGuard],
+        loadComponent: () =>
+          import('./pages/checkout.page/checkout.page').then(
+            (m) => m.CheckoutPage
+          ),
+      },
+      {
+        path: 'pastorders',
+        canActivate: [roleActivatedGuard],
+        loadComponent: () =>
+          import('./pages/past-orders.page/past-orders.page').then(
+            (m) => m.PastOrdersPage
           ),
       },
       {
