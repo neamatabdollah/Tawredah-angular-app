@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, effect, inject, signal } from '@angular/core';
 import { InputTextModule } from 'primeng/inputtext';
 import { FloatLabelModule } from 'primeng/floatlabel';
 import { FormBuilder, FormGroup, Validators, FormsModule } from '@angular/forms';
@@ -17,6 +17,9 @@ import { Toast } from 'primeng/toast';
 import { AuthErrorCodes } from '@angular/fire/auth';
 import { IUser } from '../../core/models/user';
 import { LoginStore } from '../../core/store/login.store';
+import { ProductsStore } from '../../core/store/products.store';
+import { ProductsService } from '../../core/services/products.service';
+import { IProduct } from '../../core/models/product';
 @Component({
   selector: 'app-login.page',
   imports: [InputTextModule, FloatLabelModule, CommonModule, ReactiveFormsModule, FormsModule, Tooltip, PasswordModule, ButtonModule, DividerModule, AnimateOnScrollModule, Toast],
@@ -35,7 +38,35 @@ export class LoginPage {
   isForgetPass = signal(false)
   // emailForgetPass = signal<string>('');
 
+  private _productsStore = inject(ProductsStore)
+  private _productsService = inject(ProductsService)
+
   loginForm!: FormGroup;
+
+  constructor() {
+    // this._productsStore.filterByCategories("Crafting");
+    
+    effect(() => {
+      // this._productsStore.filterByCategories("Packaging");
+      // this._productsStore.filterByCategories("Fabrics & Clothing");
+      // this._productsStore.filterByCategories("Crafting");
+      // this._productsStore.filterByCategories("Container");
+      // let prods = this._productsStore.products()
+      // if (prods)
+      //   prods?.forEach(prd => {
+      //     // console.log(prd.);
+      //     // console.log(prd.specs.material);
+      //   })
+
+      // let filtered = this._productsStore.filteredProducts()
+      // if (filtered) {
+
+      // } else {
+      //   console.log("no");
+
+      // }
+    })
+  }
 
   ngOnInit() {
     this.loginForm = this.fb.group({
@@ -90,6 +121,8 @@ export class LoginPage {
       this._authService.login(this.loginForm.value.email, this.loginForm.value.password)
         .then(res => {
           this._loginStore.getLoggedAccount(this.loginForm.value.email)
+          console.log(this._loginStore.loggedAccount());
+          
           this.showContrast("Success", "Login Successfully")
           localStorage.setItem("token", "true")
           this._loginStore.setLogIn()

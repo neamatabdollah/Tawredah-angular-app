@@ -25,15 +25,15 @@
     }
 
     <!-- cart button -->
-    <button class="theme-btn desktop-render" routerLink="/main/cart">
+    <button class="theme-btn desktop-render" routerLink="/cart">
       <i class="pi pi-shopping-cart"></i>
     </button>
     <!-- wishlist button -->
-    <button class="theme-btn desktop-render" routerLink="/main/wishlist">
+    <button class="theme-btn desktop-render" routerLink="/wishlist">
       <i class="pi pi-heart"></i>
     </button>
     <!-- notification button -->
-    <button class="theme-btn desktop-render" routerLink="/main/notifications">
+    <button class="theme-btn desktop-render" routerLink="/notifications">
       <i class="pi pi-bell"></i>
     </button>
     <!-- Theme Toggle (All sizes) -->
@@ -53,7 +53,7 @@
       <i class="pi pi-chevron-down"></i>
       @if (isDropdownOpen) {
       <div class="dropdown-menu-user">
-        <a [routerLink]="'/main/profile'"><i class="pi pi-user"></i> Profile</a>
+        <a [routerLink]="'/profile'"><i class="pi pi-user"></i> Profile</a>
         <a (click)="logout()"><i class="pi pi-sign-out"></i> Logout</a>
       </div>
       }

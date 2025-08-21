@@ -3,6 +3,7 @@ import {
   provideBrowserGlobalErrorListeners,
   provideZoneChangeDetection,
 } from '@angular/core';
+import { provideAnimations } from '@angular/platform-browser/animations';
 import { provideRouter, withComponentInputBinding } from '@angular/router';
 import { routes } from './app.routes';
 import { initializeApp, provideFirebaseApp } from '@angular/fire/app';
@@ -18,10 +19,12 @@ import { provideHttpClient } from '@angular/common/http';
 import Material from '@primeuix/themes/material';
 import { provideStore } from '@ngrx/store';
 import { getStorage, provideStorage } from '@angular/fire/storage';
+import { ReactiveFormsModule } from '@angular/forms';
 
 
 export const appConfig: ApplicationConfig = {
   providers: [
+    provideAnimations(),
     provideBrowserGlobalErrorListeners(),
     provideZoneChangeDetection({ eventCoalescing: true }),
     provideHttpClient(),
@@ -82,6 +85,7 @@ export const appConfig: ApplicationConfig = {
     }),
     provideStore(),
     provideStorage(() => getStorage()),
-    provideAnimationsAsync()
+    provideAnimationsAsync(),
+    ReactiveFormsModule,
   ],
 };

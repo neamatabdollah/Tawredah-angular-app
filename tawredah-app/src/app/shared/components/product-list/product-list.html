@@ -1,23 +1,15 @@
-@if (showHeader) {
-<div class="flex align-items-center justify-content-start mb-3 px-3">
-  <span style="color: var(--text-color-primary)">Page {{currentPage() + 1}}</span>
-  <p-paginator [rows]="rowsPerPage" [totalRecords]="totalCards" (onPageChange)="onPageChange($event)" [first]="first()"
-    class="no-bg-paginator" />
-</div>
-}
-
 <div class="grid px-3">
-  @for (card of visibleCards; track $index) {
+  @for (prod of products(); track prod.id) {
   <div class="col-12 lg:col-6">
-    <app-product-card-list></app-product-card-list>
+    <app-product-card-list [productData]="prod"></app-product-card-list>
   </div>
 
-  @if (showPromoBanner && $index === 7) {
-  <div class="col-12">
-    <app-promo-banner></app-promo-banner>
-  </div>
-  }
-  }
+  <!-- @if (showPromoBanner && $index === 7) { -->
+}
+<!-- } -->
+<div class="col-12">
+  <app-promo-banner></app-promo-banner>
+</div>
 </div>
 
 <p-paginator [rows]="rowsPerPage" [totalRecords]="totalCards" (onPageChange)="onPageChange($event)" [first]="first()"

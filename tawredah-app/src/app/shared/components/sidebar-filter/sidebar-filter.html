@@ -1,62 +1,91 @@
-<div class="sidebar-filter-container">
-
+@if (!isMobile || isMobileOpen) {
+<form [formGroup]="filtersForm" class="sidebar-filter-container" (ngSubmit)="applyFilters()"
+  [ngClass]="{ 'mobile-open': isMobile && isMobileOpen }">
   <!-- Supplier Filter -->
   <div class="filter-section">
-    <h3 class="filter-title">Supplier</h3>
+    <div class="filter-title flex w-full align-items-center mb-3">
+      <i class="pi pi-warehouse mr-2"></i>
+      <h4 class="mb-0">Suppliers</h4>
+    </div>
     <div class="checkbox-group">
       @for (supplier of suppliers; track supplier.value) {
       <div class="checkbox-item">
-        <p-checkbox name="supplier" [value]="supplier.value" [(ngModel)]="selectedSuppliers">
-        </p-checkbox>
-        <label>{{ supplier.label }}</label>
+        <input type="checkbox" [value]="supplier.value" id="supplier-{{supplier.value}}"
+          (change)="onCheckboxChange($event, 'suppliers')">
+        <label class="py-1" [attr.for]="'supplier-' + supplier.value">
+          {{ supplier.label }}
+        </label>
       </div>
       }
     </div>
   </div>
+
 
   <!-- Category Filter -->
   <div class="filter-section">
-    <h3 class="filter-title">Category</h3>
+    <div class="filter-title flex w-full align-items-center mb-3">
+      <i class="pi pi-th-large mr-2"></i>
+      <h4 class="mb-0">Category</h4>
+    </div>
     <div class="checkbox-group">
       @for (category of categories; track category.value) {
       <div class="checkbox-item">
-        <p-checkbox name="category" [value]="category.value" [(ngModel)]="selectedCategories">
-        </p-checkbox>
-        <label>{{ category.label }}</label>
+        <input type="checkbox" [value]="category.value" id="category-{{category.value}}"
+          (change)="onCheckboxChange($event, 'categories')">
+        <label class="py-1" [attr.for]="'category-' + category.value">{{ category.label }}</label>
       </div>
       }
     </div>
   </div>
 
+  <!-- State Filter -->
+  <div class="filter-section sm:w-6">
+    <div class="filter-title flex w-full align-items-center mb-3">
+      <i class="pi pi-tags mr-2"></i>
+      <h4 class="mb-0">State</h4>
+    </div>
+    <div class="checkbox-group">
+      @for (st of state; track st.value) {
+      <div class="checkbox-item">
+        <input type="checkbox" [value]="st.value" id="state-{{st.value}}" (change)="onCheckboxChange($event, 'state')">
+        <label class="py-1" [attr.for]="'state-' + st.value">{{ st.label }}</label>
+      </div>
+      }
+    </div>
+  </div>
   <!-- MOQ Filter -->
-  <div class="filter-section">
-    <h3 class="filter-title">MOQ</h3>
+  <div class="filter-section mb-5">
+    <div class="filter-title flex w-full align-items-center mb-3">
+      <i class="pi pi-sort-numeric-up-alt mr-2"></i>
+      <h4 class="mb-0">MOQ</h4>
+    </div>
     <div class="checkbox-group">
       @for (moq of moqs; track moq.value) {
       <div class="checkbox-item">
-        <p-checkbox name="moq" [value]="moq.value" [(ngModel)]="selectedMoqs">
-        </p-checkbox>
-        <label>{{ moq.label }}</label>
+        <input type="checkbox" [value]="moq.value" id="moq-{{moq.value}}" (change)="onCheckboxChange($event, 'moqs')">
+        <label class="py-1" [attr.for]="'moq-' + moq.value">{{ moq.label }}</label>
       </div>
       }
-    </div>
-  </div>
-
-  <!-- Price Range Filter -->
-  <div class="filter-section">
-    <h3 class="filter-title">Price Range ($)</h3>
-    <div class="slider-container">
-      <p-slider [(ngModel)]="priceRange" [range]="true" [min]="minPrice" [max]="maxPrice" [step]="50">
-      </p-slider>
-      <div class="price-range-display">
-        {{ priceRange[0] | currency }} - {{ priceRange[1] | currency }}
-      </div>
     </div>
   </div>
 
   <!-- Filter Actions -->
-  <div class="filter-actions">
-    <p-button label="Apply Filters" (onClick)="applyFilters()"></p-button>
-    <p-button label="Reset" styleClass="p-button-secondary" (onClick)="resetFilters()"></p-button>
+  <div class="filter-actions flex mb-2">
+    <div class="w-9  pr-2">
+      <button class="apply-btn" type="submit">Apply</button>
+    </div>
+    <div class="w-3 ">
+      <button class="clear-btn" type="button" (click)="resetFilters()"><i class="pi pi-filter-slash"></i></button>
+    </div>
   </div>
-</div>
+</form>
+}
+@if (isMobile && !isMobileOpen) {
+<button class="mobile-filter-btn" (click)="toggleMobileFilter()">
+  <i class="pi pi-filter"></i>
+</button>
+}@else if (isMobile && isMobileOpen){
+<button class="mobile-filter-btn" (click)="toggleMobileFilter()">
+  <i class="pi pi-times"></i>
+</button>
+}

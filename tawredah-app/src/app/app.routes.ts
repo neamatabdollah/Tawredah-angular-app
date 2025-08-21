@@ -3,43 +3,24 @@ import { AuthLayout } from './layout/auth.layout/auth.layout';
 import { LandingPage } from './pages/landing.page/landing.page';
 import { formDeactivationGuard } from './core/guards/form-deactivation.guard';
 import { HomeLayoutComponent } from './layout/home.layout/home.layout.component';
-import { LandingLayoutComponent } from './layout/landing.layout/landing.layout.component';
 import { roleActivatedGuard } from './core/guards/role-activated.guard';
+import { SupplierLayoutComponent } from './layout/supplier.layout/supplier.layout.component';
 
 export const routes: Routes = [
 
-  // Landing Layout
   {
-    path: '',
-    component: LandingLayoutComponent,
-    children: [
-      {
-        path: '',
-        loadComponent: () =>
-          import('./pages/landing.page/landing.page').then((m) => m.LandingPage),
-      },
-      {
-        path: 'about',
-        loadComponent: () =>
-          import('./pages/about-us.page/about-us.page').then((m) => m.AboutUsPage),
-      },
-      {
-        path: 'contact',
-        loadComponent: () =>
-          import('./pages/contact.page/contact.page').then((m) => m.ContactPage),
-      },
-    ]
+    path: 'supplier',
+    component: SupplierLayoutComponent,
   },
 
   // Main Layout
   {
-    path: 'main',
+    path: '',
     component: HomeLayoutComponent,
     children: [
       {
         path: '',
-        loadComponent: () =>
-          import('./pages/home.page/home.page').then((m) => m.HomePage),
+        component: LandingPage
       },
       {
         path: 'profile',
@@ -50,8 +31,8 @@ export const routes: Routes = [
           ),
       },
       {
-        path:'productDetails',
-        loadComponent:()=> import('./pages/product-details.page/product-details-page/product-details-page').then(m=>m.ProductDetailsPage)
+        path: 'productDetails',
+        loadComponent: () => import('./pages/product-details.page/product-details-page/product-details-page').then(m => m.ProductDetailsPage)
 
       },
       {
@@ -66,6 +47,29 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./pages/notifications.page/notifications.page').then(
             (m) => m.NotificationsPage
+          ),
+      },
+      {
+        path: 'checkout',
+        canActivate: [roleActivatedGuard],
+        loadComponent: () =>
+          import('./pages/checkout.page/checkout.page').then(
+            (m) => m.CheckoutPage
+          ),
+      },
+      {
+        path: 'pastorders',
+        canActivate: [roleActivatedGuard],
+        loadComponent: () =>
+          import('./pages/past-orders.page/past-orders.page').then(
+            (m) => m.PastOrdersPage
+          ),
+      },
+      {
+        path: 'products',
+        loadComponent: () =>
+          import('./pages/search-page/search-page').then(
+            (m) => m.SearchPageComponent
           ),
       },
       {
@@ -103,14 +107,14 @@ export const routes: Routes = [
             (m) => m.ProfilePage
           ),
       },
+      {
+        path: 'requested-products-details',
+        loadComponent: () =>
+          import(
+            './pages/requested-product-details.page/requested-product-details.page'
+          ).then((m) => m.RequestedProductDetailsPage),
+      },
     ]
-  },
-    {
-    path: 'requested-products-details',
-    loadComponent: () =>
-      import(
-        './pages/requested-product-details.page/requested-product-details.page'
-      ).then((m) => m.RequestedProductDetailsPage),
   },
   // Auth layout group
 

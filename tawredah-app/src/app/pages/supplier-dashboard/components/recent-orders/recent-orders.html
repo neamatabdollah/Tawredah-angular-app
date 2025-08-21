@@ -1,0 +1,23 @@
+<p-card header="Recent Orders" class="h-full">
+  <p-table [value]="recentOrders" [rows]="5" [paginator]="true" styleClass="p-datatable-sm" [scrollable]="true"
+    scrollHeight="flex">
+    <ng-template pTemplate="header">
+      <tr>
+        <th pSortableColumn="id">Order ID <p-sortIcon field="id"></p-sortIcon></th>
+        <th pSortableColumn="customer">Customer <p-sortIcon field="customer"></p-sortIcon></th>
+        <th pSortableColumn="date">Date <p-sortIcon field="date"></p-sortIcon></th>
+        <th pSortableColumn="amount">Amount <p-sortIcon field="amount"></p-sortIcon></th>
+        <th>Status</th>
+      </tr>
+    </ng-template>
+    <ng-template pTemplate="body" let-order>
+      <tr>
+        <td>{{order.id}}</td>
+        <td>{{order.customer}}</td>
+        <td>{{order.date}}</td>
+        <td>{{order.amount | currency:'USD':'symbol':'1.0-0'}}</td>
+        <td><p-tag [value]="order.status" [severity]="getSeverity(order.status)"></p-tag></td>
+      </tr>
+    </ng-template>
+  </p-table>
+</p-card>

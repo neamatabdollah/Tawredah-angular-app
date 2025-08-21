@@ -53,7 +53,7 @@ export class AuthService {
           email: user.email || '',
           businessPhoneNumber: user.phoneNumber || '',
           personalPhoneNumber: user.phoneNumber || '',
-          address: [
+          addresses:[
             {
               government: '',
               city: '',
@@ -61,10 +61,15 @@ export class AuthService {
               building: ''
             }
           ],
+          paymentMethods:[{
+            cardNumber:'',
+            expiryDate:'',
+            securityCode:'',
+          }],
           avatarUrl: user.photoURL || '',
           role: 'user',
           subscribe: false,
-          products: [{}]
+          // products: []
         };
 
         this._usersService.list({ role: "user" }).then(res => {

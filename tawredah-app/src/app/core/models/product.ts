@@ -47,6 +47,7 @@ export interface IProduct {
     status: {
         isVerified: boolean;
         isActive: boolean;
+        tags: string[];
     };
     createdAt: any;
     updatedAt: any;

@@ -4,23 +4,28 @@
       <p-card class="product-card-list hover-trigger">
         <div class="flex gap-3 h-full">
           <div class="image-wrapper-list">
-            <img alt="Card" class="product-image h-full w-full"
-              src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=800&h=600&fit=crop" />
+            <img alt="Card" class="product-image h-full w-full" [src]="productData()?.imageUrl" />
           </div>
 
           <div class="flex flex-column flex-grow-1 p-3">
 
             <div class="flex justify-content-between align-items-center mb-2">
-              <span style="color: var(--primary-color)">Product 1</span>
+              <h3 style="color: var(--primary-color)">{{productData()?.name}}</h3>
               <div class="flex align-items-center gap-1">
                 <i class="pi pi-star-fill text-sm" style="color: var(--brand-higlight-color)"></i>
-                <span class="text-sm" style="color: var(--primary-color)">4.9</span>
-                <span class="text-xs" style="color: var(--secondary-color)">(1000+)</span>
+                <!-- <span class="text-sm" style="color: var(--primary-color)">{{productData()?.supplier?.rating}}</span> -->
+                <!-- <span class="text-xs" style="color: var(--secondary-color)">(1000+)</span> -->
               </div>
             </div>
+            <p style="color: var(--secondary-color)">{{productData()?.description}}</p>
 
             <div class="flex align-items-center mb-2">
-              <span class="subtitle" style="color: var(--secondary-color)">Factory</span>
+              <span class="subtitle" style="color: blue">{{productData()?.supplier?.name}}</span>
+              @if(productData()?.status?.tags && productData()?.status?.tags!.length > 0){
+              @for (prod of productData()?.status?.tags; track prod) {
+              <span class="subtitle" style="color: red; padding:0.5rem">{{prod}}</span>
+              }
+              }
             </div>
 
             <!--
@@ -33,8 +38,9 @@
 
             <div class="flex justify-content-between align-items-end mt-3">
               <div class="flex align-items-center gap-2">
-                <span class="font-bold" style="color: var(--brand-primary-color)">399 EGP</span>
+                <span class="font-bold" style="color: var(--brand-primary-color)">{{productData()?.price?.unit}}</span>
                 <span class="line-through" style="color: var(--secondary-color)">499 EGP</span>
+                <span style="color: var(--secondary-color)">{{productData()?.inventory?.moq}}</span>
               </div>
             </div>
 

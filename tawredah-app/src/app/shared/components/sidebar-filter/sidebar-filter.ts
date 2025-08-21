@@ -1,68 +1,110 @@
-import { Component } from '@angular/core';
-import { FormsModule } from '@angular/forms';
-import { CheckboxModule } from 'primeng/checkbox';
-import { ButtonModule } from 'primeng/button';
-import { SliderModule } from 'primeng/slider';
+import { Component, inject, OnInit, output } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { ReactiveFormsModule, FormBuilder, FormGroup, FormArray } from '@angular/forms';
+import { ButtonModule } from 'primeng/button';
+import { IFilter } from '../../../core/models/filter';
 
 @Component({
   selector: 'app-sidebar-filter',
-  imports: [
-    CommonModule,
-    FormsModule,
-    CheckboxModule,
-    ButtonModule,
-    SliderModule,
-  ],
+  standalone: true,
+  imports: [CommonModule, ReactiveFormsModule, ButtonModule],
   templateUrl: './sidebar-filter.html',
-  styleUrls: ['./sidebar-filter.css'],
+  styleUrls: ['./sidebar-filter.css']
 })
-export class SidebarFilterComponent {
-  // Filter options data
+export class SidebarFilterComponent implements OnInit {
+  filtersForm!: FormGroup;
+  private fb = inject(FormBuilder)
+  filtersToParent = output<IFilter>();
+
   suppliers = [
-    { value: 'GTS', label: 'Global Trade Solutions' },
-    { value: 'EIC', label: 'Everest Imports Co.' },
-    { value: 'PSI', label: 'PrimeSource Industries' },
-    { value: 'EM', label: 'Ecol.ine Manufacturers' },
-    { value: 'AWS', label: 'Altos Wholesale Supplies' },
-    { value: 'NCL', label: 'NextGen Components Ltd.' },
+    // Fabrics
+    { value: 'Giza Spinning and Weaving Company', label: 'Giza Cotton' },
+    { value: 'Al-Nasr Textile Factory', label: 'Al-Nasr Textile Factory' },
+    { value: 'Butterfly Tex', label: 'Butterfly Tex' },
+    // Packaging
+    { value: 'CairoPac', label: 'CairoPac' },
+    { value: 'Associated Industries for Paper & Packaging S.A.E.', label: 'Galal Paper' },
+    { value: 'Taghleef Industries S.A.E.', label: 'Taghleef Industries S.A.E.' },
+    // Container
+    { value: 'Max Plast', label: 'Max Plast' },
+    { value: 'Janoub Elsaeed Egypt Company', label: 'Janoub Elsaeed Company' },
+    { value: 'Middle East Glass Manufacturing Co. (MEG Sadat)', label: 'MEG Sadat' },
+    // Crafting
+    { value: 'Beads & Sequin Supplies', label: 'Beads & Sequin Supplies' },
+    { value: 'Khayamiya Artisans', label: 'Khayamiya Artisans' },
   ];
 
   categories = [
-    { value: 'COS', label: 'Cosmetics' },
-    { value: 'PKG', label: 'Packing' },
-    { value: 'FOOD', label: 'Food' },
+    { value: 'Fabrics & Clothing', label: 'Fabrics & Clothing' },
+    { value: 'Packaging', label: 'Packaging' },
+    { value: 'Crafting', label: 'Crafting' },
+    { value: 'Container', label: 'Container' },
+  ];
+
+  state = [
+    { value: 'new', label: 'New' },
+    { value: 'popular', label: 'Popular' },
+    { value: 'best-seller', label: 'Best-seller' },
   ];
 
   moqs = [
-    { value: 'MOQ1', label: '100-500' },
-    { value: 'MOQ2', label: '500 to 999' },
-    { value: 'MOQ3', label: 'more than 1000' },
+    { value: 'first', label: '1 ~ 100' },
+    { value: 'second', label: '100 ~ 500' },
+    { value: 'third', label: '500 ~ 1000' },
+    { value: 'last', label: '1000 ~ Upper' },
   ];
 
-  // Price range slider
-  priceRange: [number, number] = [200, 1000];
-  minPrice = 0;
-  maxPrice = 2000;
+  isMobile = false;
+  isMobileOpen = false;
 
-  // Selected values
-  selectedSuppliers: string[] = [];
-  selectedCategories: string[] = [];
-  selectedMoqs: string[] = [];
+  checkScreen() {
+    this.isMobile = window.innerWidth <= 400;
+    if (!this.isMobile) {
+      this.isMobileOpen = false; // reset when desktop
+    }
+  }
 
-  applyFilters() {
-    console.log('Applied filters:', {
-      suppliers: this.selectedSuppliers,
-      categories: this.selectedCategories,
-      moqs: this.selectedMoqs,
-      priceRange: this.priceRange,
+  toggleMobileFilter() {
+    this.isMobileOpen = !this.isMobileOpen;
+  }
+
+
+  ngOnInit(): void {
+    this.checkScreen();
+    window.addEventListener('resize', () => this.checkScreen());
+
+    this.filtersForm = this.fb.group({
+      suppliers: this.fb.array([]),
+      categories: this.fb.array([]),
+      state: this.fb.array([]),
+      moqs: this.fb.array([]),
     });
   }
 
+  onCheckboxChange(event: any, controlName: string) {
+    const formArray: FormArray = this.filtersForm.get(controlName) as FormArray;
+
+    if (event.target.checked) {
+      formArray.push(this.fb.control(event.target.value));
+    } else {
+      const index = formArray.controls.findIndex(x => x.value === event.target.value);
+      if (index !== -1) {
+        formArray.removeAt(index);
+      }
+    }
+  }
+
+  applyFilters() {
+    // console.log(this.filtersForm.value);
+    this.filtersToParent.emit(this.filtersForm.value)
+  }
+
   resetFilters() {
-    this.selectedSuppliers = [];
-    this.selectedCategories = [];
-    this.selectedMoqs = [];
-    this.priceRange = [200, 1000];
+    this.filtersForm.reset();
+    Object.keys(this.filtersForm.controls).forEach(key => {
+      (this.filtersForm.get(key) as FormArray).clear();
+    });
+    document.querySelectorAll<HTMLInputElement>('input[type="checkbox"]').forEach(cb => cb.checked = false);
+    this.filtersToParent.emit(this.filtersForm.value)
   }
 }

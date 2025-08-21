@@ -1,3 +1,6 @@
+import { IOrder } from "./order";
+import { IProduct } from "./product";
+
 export interface IUser {
     id: string;
     firstName: string;
@@ -6,14 +9,23 @@ export interface IUser {
     email: string;
     businessPhoneNumber: string;
     personalPhoneNumber: string;
-    address: Array<{
+    addresses: [{
         government: string;
         city: string;
         street: string;
         building: string;
-    }>;
+    }];
+    paymentMethods?:[{
+        cardNumber:string,
+        securityCode:string,
+        expiryDate:string
+    }]
     avatarUrl?: string;
     role: 'user' | 'factory';
     subscribe?: boolean;
-    products: [{}];
+    productsList?: IProduct[]; // Factory
+    ordersList?: IOrder[]; // Factory & User
+    rate?: number; // Factory
+    wishListProducts?: IProduct[]; // User
+    cartProducts?: IProduct[]; // User
 }
