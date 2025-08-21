@@ -10,7 +10,7 @@ interface Notification {
 }
 @Component({
   selector: 'app-notifications.page',
-  imports: [ CommonModule],
+  imports: [CommonModule],
   templateUrl: './notifications.page.html',
   styleUrl: './notifications.page.scss',
 })

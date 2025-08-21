@@ -1,0 +1,14 @@
+<p-card header="Recent Activity" class="h-full">
+  <p-timeline [value]="recentActivity" align="alternate" class="custom-timeline">
+    <ng-template pTemplate="content" let-event>
+      <small class="text-color-secondary">{{event.date}}</small>
+      <p class="font-medium m-0">{{event.description}}</p>
+    </ng-template>
+    <ng-template pTemplate="marker" let-event>
+      <span class="flex w-2rem h-2rem align-items-center justify-content-center text-white border-circle z-1 shadow-2"
+        [ngClass]="'bg-' + event.color">
+        <i [class]="event.icon" class="text-base"></i>
+      </span>
+    </ng-template>
+  </p-timeline>
+</p-card>

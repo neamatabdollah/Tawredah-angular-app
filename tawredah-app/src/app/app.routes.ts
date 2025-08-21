@@ -8,28 +8,7 @@ import { roleActivatedGuard } from './core/guards/role-activated.guard';
 
 export const routes: Routes = [
 
-  // Landing Layout
-  // {
-  //   path: '',
-  //   component: LandingLayoutComponent,
-  //   children: [
-  //     {
-  //       path: '',
-  //       loadComponent: () =>
-  //         import('./pages/landing.page/landing.page').then((m) => m.LandingPage),
-  //     },
-  //     {
-  //       path: 'about',
-  //       loadComponent: () =>
-  //         import('./pages/about-us.page/about-us.page').then((m) => m.AboutUsPage),
-  //     },
-  //     {
-  //       path: 'contact',
-  //       loadComponent: () =>
-  //         import('./pages/contact.page/contact.page').then((m) => m.ContactPage),
-  //     },
-  //   ]
-  // },
+
 
   // Main Layout
   {
@@ -49,11 +28,9 @@ export const routes: Routes = [
           ),
       },
       {
-        path: 'search',
-        loadComponent: () =>
-          import('./pages/search-page/search-page').then(
-            (m) => m.SearchPageComponent
-          ),
+        path:'productDetails',
+        loadComponent:()=> import('./pages/product-details.page/product-details-page/product-details-page').then(m=>m.ProductDetailsPage)
+
       },
       {
         path: 'cart',

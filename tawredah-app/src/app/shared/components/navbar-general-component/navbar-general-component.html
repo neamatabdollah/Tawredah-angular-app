@@ -24,6 +24,18 @@
     </div>
     }
 
+    <!-- cart button -->
+    <button class="theme-btn desktop-render" routerLink="/main/cart">
+      <i class="pi pi-shopping-cart"></i>
+    </button>
+    <!-- wishlist button -->
+    <button class="theme-btn desktop-render" routerLink="/main/wishlist">
+      <i class="pi pi-heart"></i>
+    </button>
+    <!-- notification button -->
+    <button class="theme-btn desktop-render" routerLink="/main/notifications">
+      <i class="pi pi-bell"></i>
+    </button>
     <!-- Theme Toggle (All sizes) -->
     <button class="theme-btn desktop-render" (click)="toggleTheme()">
       <i class="pi" [ngClass]="isDarkMode ? 'pi-sun' : 'pi-moon'"></i>
@@ -49,7 +61,7 @@
     } }
 
     <!-- Tablet Auth Links -->
-    @if (isTablet) { @if (!isLoggedIn) {
+    <!-- @if (isTablet) { @if (!isLoggedIn) {
     <div class="tablet-auth">
       <a [routerLink]="'/login'" class="auth-link"><i class="pi pi-sign-in"></i> Login</a>
       <a [routerLink]="'/register'" class="auth-link"><i class="pi pi-user-plus"></i> Register</a>
@@ -65,33 +77,51 @@
       </div>
       }
     </div>
-    }}
+    }} -->
 
     <!-- Mobile Menu Button -->
     @if (isTabletOrMobile) {
     <button class="menu-btn" (click)="toggleMenu()">
-      <i class="pi pi-bars"></i></button>}
+      <i class="pi pi-bars"></i>
+      <!-- <span class="user-name">Hello, {{ userName }} </span>
+      <i class="pi pi-chevron-down"></i> -->
+      </button
+    >}
+
   </div>
 
   <!-- Mobile & Tablet Dropdown Menu -->
   @if (menuOpen && isTabletOrMobile) {
   <div class="dropdown-menu">
+    <!-- <span class="user-name">Hello, {{ userName }} </span> -->
+
     @for (item of filteredMobileNavItems; track item.link) {
+    <!-- <a [routerLink]="item.link" class="dropdown-link" (click)="toggleMenu()">
+      <i class="{{ item.icon }}"></i>
+      {{ item.name }}
+    </a> -->
+    @if (item.name !== 'Logout') {
     <a [routerLink]="item.link" class="dropdown-link" (click)="toggleMenu()">
       <i class="{{ item.icon }}"></i>
       {{ item.name }}
     </a>
-    }
+    } @else {
+    <a class="dropdown-link" (click)="logout(); toggleMenu()">
+      <i class="{{ item.icon }}"></i>
+      {{ item.name }}
+    </a>
+    } }
+
     <!-- Logout button for logged-in users -->
-    @if (isMobile && isLoggedIn) {
+    <!-- @if (isMobile && isLoggedIn) {
     <a class="dropdown-link" (click)="logout(); toggleMenu()">
       <i class="pi pi-sign-out"></i> Logout
     </a>
-    }
+    } -->
 
-    <button class="theme-btn-item" (click)="toggleTheme()">
+    <!-- <button class="theme-btn-item" (click)="toggleTheme()">
       <i class="pi" [ngClass]="isDarkMode ? 'pi-sun' : 'pi-moon'"></i> Theme
-    </button>
+    </button> -->
   </div>
   }
 </nav>

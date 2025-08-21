@@ -1,0 +1,12 @@
+:host {
+  display: block;
+  margin-bottom: 1rem;
+}
+
+.p-card {
+  height: 100%;
+}
+
+.p-datatable-sm {
+  font-size: 0.875rem;
+}

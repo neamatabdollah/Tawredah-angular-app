@@ -65,9 +65,13 @@ export class TestimoinalsComponent {
   autoScrollInterval: any;
   scrollSpeed = 2; // px per frame
 
-  ngOnInit() {
-    setTimeout(() => this.scrollToMiddle(), 100); // center middle card on init
+  ngAfterViewInit() {
+    setTimeout(() => this.scrollToMiddle(), 100);
     this.startAutoScroll();
+  }
+
+  ngOnDestroy() {
+    this.stopAutoScroll(); // cleanup when component destroyed
   }
 
   /** Center middle card on load */

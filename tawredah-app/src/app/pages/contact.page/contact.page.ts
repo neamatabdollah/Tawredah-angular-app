@@ -5,7 +5,7 @@ import { ButtonModule } from 'primeng/button';
 
 @Component({
   selector: 'app-contact.page',
-  imports: [NavbarLandingComponent, FormsModule, ButtonModule],
+  imports: [FormsModule, ButtonModule],
   templateUrl: './contact.page.html',
   styleUrl: './contact.page.scss',
 })

@@ -2,19 +2,12 @@ import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ButtonModule } from 'primeng/button';
-import { NavbarGeneralComponent } from '../../shared/components/navbar-general-component/navbar-general-component';
 import { CartService } from '../../shared/services/cart-service';
 import { ToastModule } from 'primeng/toast';
 // import { MessageService } from 'primeng/api';
 @Component({
   selector: 'app-checkout.page',
-  imports: [
-    CommonModule,
-    FormsModule,
-    ButtonModule,
-    NavbarGeneralComponent,
-    ToastModule,
-  ],
+  imports: [CommonModule, FormsModule, ButtonModule, ToastModule],
   templateUrl: './checkout.page.html',
   styleUrl: './checkout.page.scss',
 })
@@ -42,8 +35,7 @@ export class CheckoutPage {
   };
 
   constructor(
-    private cartService: CartService,
-    // private messageService: MessageService
+    private cartService: CartService // private messageService: MessageService
   ) {}
 
   ngOnInit(): void {
@@ -60,18 +52,28 @@ export class CheckoutPage {
     });
   }
 
-  getSubtotal(): number {
-    return this.cartItems.reduce(
-      (sum, item) => sum + item.price * item.quantity,
-      0
-    );
+  /** Calculate discounted unit price */
+  private getDiscountedUnitPrice(item: any): number {
+    const selectedTier = item.price.discountTiers[item.selectedTierIndex];
+    const unitPrice = item.price.unit;
+    return unitPrice - (unitPrice * selectedTier.percent) / 100;
   }
 
+  /** Calculate subtotal using discount tiers */
+  getSubtotal(): number {
+    return this.cartItems.reduce((sum, item) => {
+      const selectedTier = item.price.discountTiers[item.selectedTierIndex];
+      const discountedUnitPrice = this.getDiscountedUnitPrice(item);
+      return sum + selectedTier.minQty * discountedUnitPrice;
+    }, 0);
+  }
+
+  /** Total = subtotal + shipping */
   getTotal(): number {
     return this.getSubtotal() + this.shippingPrice;
   }
 
-  calculateTotal() {
+  private calculateTotal() {
     this.totalPrice = this.getTotal();
   }
 

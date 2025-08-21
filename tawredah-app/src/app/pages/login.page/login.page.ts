@@ -121,6 +121,8 @@ export class LoginPage {
       this._authService.login(this.loginForm.value.email, this.loginForm.value.password)
         .then(res => {
           this._loginStore.getLoggedAccount(this.loginForm.value.email)
+          console.log(this._loginStore.loggedAccount());
+          
           this.showContrast("Success", "Login Successfully")
           localStorage.setItem("token", "true")
           this._loginStore.setLogIn()

@@ -18,6 +18,7 @@ import { provideHttpClient } from '@angular/common/http';
 import Material from '@primeuix/themes/material';
 import { provideStore } from '@ngrx/store';
 import { getStorage, provideStorage } from '@angular/fire/storage';
+import { ReactiveFormsModule } from '@angular/forms';
 
 
 export const appConfig: ApplicationConfig = {
@@ -82,6 +83,7 @@ export const appConfig: ApplicationConfig = {
     }),
     provideStore(),
     provideStorage(() => getStorage()),
-    provideAnimationsAsync()
+    provideAnimationsAsync(),
+    ReactiveFormsModule,
   ],
 };

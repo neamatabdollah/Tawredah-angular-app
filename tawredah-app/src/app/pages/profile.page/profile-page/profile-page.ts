@@ -1,89 +1,160 @@
-import { Component } from '@angular/core';
+import { Component, effect, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { ReactiveFormsModule, FormBuilder, FormGroup, Validators, FormArray } from '@angular/forms';
 import { ButtonModule } from 'primeng/button';
-import { DividerModule } from 'primeng/divider';
-import { AvatarModule } from 'primeng/avatar';
-import { TagModule } from 'primeng/tag';
-import { IconFieldModule } from 'primeng/iconfield';
-import { InputTextModule } from 'primeng/inputtext';
-import { FormsModule } from '@angular/forms';
+import { LoginStore } from '../../../core/store/login.store';
+import { IUser } from '../../../core/models/user';
+import { UsersService } from '../../../core/services/user.service';
 
 @Component({
   selector: 'app-profile-page',
-  imports: [
-    CommonModule,
-    ButtonModule,
-    DividerModule,
-    AvatarModule,
-    TagModule,
-    IconFieldModule,
-    InputTextModule,
-    FormsModule
-],
+  standalone: true,
+  imports: [CommonModule, ReactiveFormsModule, ButtonModule],
   templateUrl: './profile-page.html',
   styleUrl: './profile-page.css'
 })
 export class ProfilePage {
- user = {
-    name: 'Mohamed Attia',
-    email: 'Mohamedaatiya05@gmail.com',
-    phone: '01000919982',
-    avatar: '/favicon_io-icon/android-chrome-512x512.png'
-  };
+  private loginStore = inject(LoginStore);
+  profileForm!: FormGroup;
+  isEditing = false;
+  fb = inject(FormBuilder);
+  loggedAccount = signal<IUser | null>(null);
+  isLoading = true;
+  userService=inject(UsersService);
 
-  business = {
-    name: 'Tawredah',
-    phone: '+201000919882'
-  };
 
-  paymentMethods = [
-    { type: 'Visa', last4: '4312', expiry: '03/25' },
-    { type: 'Mastercard', last4: '5712', expiry: '03/25' }
-  ];
+  constructor() {
+    effect(() => {
+      const account= this.loginStore.loggedAccount();
+      this.loggedAccount.set(account);
 
-  addresses = [
-    'Fayrouz componed , Smouha , Alexandria , Egypt',
-    'King mariout , Brog el arab , Alexandria , Egypt'
-  ];
-
-  editingSection: string | null = null; 
-  editPaymentIndex: number | null = null;
-  editAddressIndex: number | null = null;
-  editPayment = { type: '', last4: '', expiry: '' };
-  editAddress = '';
-
-    onEditPayment(index: number) {
-    this.editingSection = 'payment';
-    this.editPaymentIndex = index;
-    this.editPayment = { ...this.paymentMethods[index] };
+      if (account && this.profileForm) {
+        console.log("XXX");
+        console.log(this.loggedAccount());
+        console.log(this.loginStore.loggedAccount());
+        this.populateForm(account);
+      }
+    })
   }
 
-    onEditAddress(index: number) {
-    this.editingSection = 'address';
-    this.editAddressIndex = index;
-    this.editAddress = this.addresses[index];
+  ngOnInit() {
+    this.initializeForm();
   }
 
-    updatePayment() {
-    if (this.editPaymentIndex !== null) {
-      this.paymentMethods[this.editPaymentIndex] = { ...this.editPayment };
+  initializeForm() {
+    this.profileForm = this.fb.group({
+      firstName: ['', Validators.required],
+      lastName: ['', [Validators.required]],
+      email: ['', [Validators.required, Validators.email]],
+      personalPhoneNumber: ['', [Validators.required, Validators.pattern(/^01[0125][0-9]{8}$/)]],
+      avatar: 'https://i.pravatar.cc/150?u=avatar2',
+      businessName: ['', [Validators.required]],
+      businessPhoneNumber: ['', [Validators.required, Validators.pattern(/^01[0125][0-9]{8}$/)]],
+      paymentMethods: this.fb.array([]),
+      addresses: this.fb.array([])
+    });
+    this.profileForm.disable();
+    this.isLoading = false;
+  }
+
+  populateForm(account: IUser) {
+    this.profileForm.patchValue({
+      firstName: account.firstName,
+      lastName: account.lastName,
+      email: account.email,
+      personalPhoneNumber: account.personalPhoneNumber,
+      avatar: 'https://i.pravatar.cc/150?u=avatar2',
+      businessName: account.businessName,
+      businessPhoneNumber: account.businessPhoneNumber,
+    });
+
+    // this.paymentMethods.clear();
+    //   account.paymentMethods.forEach((pm) => {
+    //     this.paymentMethods.push(this.createPaymentMethodGroup(pm));
+    //   });
+
+
+    this.addresses.clear();
+    account.addresses?.forEach((addr) => {
+      this.addresses.push(this.createAddressGroup(addr));
+    })
+  }
+
+  get paymentMethods(): FormArray {
+    return this.profileForm.get('paymentMethods') as FormArray;
+  }
+
+  get addresses(): FormArray {
+    return this.profileForm.get('addresses') as FormArray;
+  }
+
+  createPaymentMethodGroup(pm?: any): FormGroup {
+    return this.fb.group({
+      cardNumber: [pm?.cardNumber || '', [Validators.required, Validators.pattern(/^(?:\d[ -]?){12,18}\d$/)]],
+      securityCode: [pm?.securityCode || '', [Validators.required, Validators.pattern(/^\d{3,4}$/)]],
+      expiryDate: [pm?.expiryDate || '', [Validators.required, Validators.pattern(/^(0[1-9]|1[0-2])\/\d{2}$/)]]
+    });
+  }
+
+  createAddressGroup(addr?: any): FormGroup {
+    return this.fb.group({
+      government: [addr?.government || '', [Validators.required]],
+      city: [addr?.city || '', [Validators.required]],
+      street: [addr?.street || '', [Validators.required]],
+      building: [addr?.building || '', [Validators.required]]
+    })
+  }
+
+  addPaymentMethod() {
+    if (this.paymentMethods.length < 3) {
+      this.paymentMethods.push(this.createPaymentMethodGroup());
     }
-    this.cancelEdit();
   }
 
-
-    updateAddress() {
-    if (this.editAddressIndex !== null) {
-      this.addresses[this.editAddressIndex] = this.editAddress;
+  removePaymentMethod(index: number) {
+    if (this.paymentMethods.length > 1) {
+      this.paymentMethods.removeAt(index);
     }
-    this.cancelEdit();
   }
 
-    cancelEdit() {
-    this.editingSection = null;
-    this.editPaymentIndex = null;
-    this.editAddressIndex = null;
-    this.editPayment = { type: '', last4: '', expiry: '' };
-    this.editAddress = '';
+  // Addresses
+  addAddress() {
+    if (this.addresses.length < 3) {
+      this.addresses.push(this.createAddressGroup());
+    }
   }
+
+  removeAddress(index: number) {
+    if (this.addresses.length > 1) {
+      this.addresses.removeAt(index);
+    }
+  }
+
+  toggleEdit() {
+    this.isEditing = !this.isEditing;
+    if (this.isEditing) {
+      this.profileForm.enable();
+    } else {
+      this.profileForm.disable();
+      if (this.loggedAccount()) {
+        this.populateForm(this.loggedAccount()!);
+      }
+    }
+  }
+
+  saveChanges() {
+    if (this.profileForm.invalid) {
+      this.profileForm.markAllAsTouched();
+      return;
+    }
+    if(this.profileForm){
+      this.userService.update(this.loggedAccount()!.id,this.profileForm.value)
+
+    }
+
+    
+    console.log('Updated profile:', this.profileForm.value);
+    this.toggleEdit();
+  }
+  
 }

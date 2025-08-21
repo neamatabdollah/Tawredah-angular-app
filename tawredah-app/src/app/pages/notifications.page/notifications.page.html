@@ -1,5 +1,13 @@
-<div class="notifications-container" data-aos="fade-up" data-aos-duration="1200" data-aos-easing="ease-in-out">
-  <h2>Notifications</h2>
+<!-- <app-navbar-general-component></app-navbar-general-component> -->
+
+<div
+  class="notifications-container"
+  data-aos="fade-up"
+  data-aos-duration="1200"
+  data-aos-easing="ease-in-out"
+>
+
+  <h1>Notifications</h1>
 
   @for (notification of notifications; track notification.id; let i =$index) {
   <div class="notification-card" [class.read]="notification.read" [class.unread]="!notification.read" data-aos="fade-up"

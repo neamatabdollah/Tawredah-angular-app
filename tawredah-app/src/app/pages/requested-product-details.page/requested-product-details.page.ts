@@ -41,7 +41,6 @@ interface Product {
     DividerModule,
     FooterComponent,
     SelectModule,
-    CurrencyPipe,
     RatingModule,
     CarouselModule,
     ProductCardComponent,],
@@ -100,7 +99,7 @@ reviews: Review[] = [
     {
       img: 'https://api.dicebear.com/9.x/adventurer/svg?seed=Felix',
       name: 'Dareen D., Café Owner',
-      rating: '4.8',      
+      rating: '4.8',
       totalReviews:'(1000+)',
       comment:
         'Ordering through Tawredah is so convenient. I can find all my supplies in one place, and the delivery team is always professional and on time.',
@@ -121,7 +120,7 @@ reviews: Review[] = [
       comment:
         'Even though my store is small, Tawredah treats me like a priority. The platform is easy to use and the support team is always responsive.',
     },
-    
+
     {
       img: 'https://api.dicebear.com/9.x/big-smile/svg?seed=Felix',
       name: 'Nour E., Bakery Owner',
@@ -130,7 +129,7 @@ reviews: Review[] = [
       comment:
         "The freshness of the products is outstanding. I trust Tawredah to deliver exactly what I need for my daily baking schedule.",
     },
-    
+
   ];
 
   showAll = false;
@@ -154,12 +153,12 @@ ngOnInit() {
       numScroll: 1
     },
     {
-      breakpoint: '991px', 
+      breakpoint: '991px',
       numVisible: 2,
       numScroll: 1
     },
     {
-      breakpoint: '767px', 
+      breakpoint: '767px',
       numVisible: 1,
       numScroll: 1
     }

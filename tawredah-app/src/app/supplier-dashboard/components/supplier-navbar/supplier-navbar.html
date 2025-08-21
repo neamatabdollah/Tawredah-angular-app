@@ -1,0 +1,193 @@
+<div class="supplier-navbar p-shadow-2">
+  <div class="navbar-content">
+    <!-- Left Section - Menu Toggle and Logo -->
+    <div class="nav-left">
+      <button pButton class="p-button-text p-button-rounded sidebar-toggle" (click)="toggleSidebar()">
+        <i class="pi pi-bars menu-icon"></i>
+      </button>
+      <div class="logo-container">
+        <a routerLink="/">
+          <img src="logoEnBlue/android-chrome-192x192.png" alt="Company Logo" class="logo" />
+        </a>
+      </div>
+    </div>
+
+    <!-- Right Section - Notifications and Company Dropdown -->
+    <div class="nav-right">
+      <!-- Notifications -->
+      <p-menu #notificationsMenu [model]="notificationItems" [popup]="true" class="notification-menu">
+        <ng-template pTemplate="item" let-item>
+          @if (item.separator) {
+          <li role="separator" class="p-menu-separator"></li>
+          } @else if (item.template === 'notificationItem') {
+          <div class="notification-item p-2 mb-2">
+            <div class="flex align-items-center gap-2">
+              <i [class]="'pi ' + item.data.icon" [ngClass]="'bg-' + item.data.severity"></i>
+              <div>
+                <h5 class="m-0">{{item.data.title}}</h5>
+                <p class="m-0 text-sm">{{item.data.message}}</p>
+                <span class="text-xs text-500">{{item.data.time}}</span>
+              </div>
+            </div>
+          </div>
+          } @else {
+          <a class="p-menuitem-link">
+            <span class="p-menuitem-icon" [class]="item.icon"></span>
+            <span class="p-menuitem-text">{{item.label}}</span>
+          </a>
+          }
+        </ng-template>
+      </p-menu>
+
+      <button pButton icon="pi pi-bell" class="p-button-text p-button-rounded notification-btn"
+        (click)="notificationsMenu.toggle($event)">
+        @if (unreadNotifications > 0) {
+        <span class="notification-badge">{{unreadNotifications}}</span>
+        }
+      </button>
+
+      <!-- Company Dropdown with Avatar and Name -->
+      <div class="company-dropdown" (click)="toggleCompanyDropdown($event)">
+        <div class="company-info">
+          <p-avatar icon="pi pi-user" shape="circle" size="large" styleClass="company-avatar"
+            [style]="{'background-color': '#007ad9', 'color': 'white'}"></p-avatar>
+          <span class="company-name">{{companyName}}</span>
+          <i class="pi pi-chevron-down dropdown-arrow desktop-arrow"></i>
+        </div>
+
+        <!-- Mobile Dropdown Arrow (Bottom Right) -->
+        <div class="mobile-dropdown-trigger" (click)="toggleCompanyDropdown($event)">
+          <i class="pi pi-chevron-down mobile-dropdown-arrow"></i>
+        </div>
+
+        @if (isCompanyDropdownOpen) {
+        <div class="dropdown-menu-company">
+          <!-- Current Menu Title with Back Button for Submenu -->
+          @if (currentSubmenu) {
+          <div class="menu-header">
+            <button class="back-button" (click)="goBackToMainMenu()">
+              <i class="pi pi-chevron-left"></i>
+            </button>
+            <h4 class="menu-title">{{getSubmenuTitle()}}</h4>
+          </div>
+          }
+
+          <div class="dropdown-divider"></div>
+
+          <!-- Main Menu -->
+          @if (!currentSubmenu) {
+          <!-- Profile -->
+          <a [routerLink]="'/main/profile'" class="dropdown-item">
+            <i class="pi pi-user"></i>
+            <span>Profile</span>
+          </a>
+
+          <!-- Appearance with arrow -->
+          <div class="dropdown-item appearance-item" (click)="openSubmenu('appearance')">
+            <i class="pi pi-palette"></i>
+            <span>Appearance</span>
+            <i class="pi pi-chevron-right appearance-arrow"></i>
+          </div>
+
+          <!-- Settings with arrow -->
+          <div class="dropdown-item" (click)="openSubmenu('settings')">
+            <i class="pi pi-cog"></i>
+            <span>Settings</span>
+            <i class="pi pi-chevron-right item-arrow"></i>
+          </div>
+
+          <!-- Help with arrow -->
+          <div class="dropdown-item" (click)="openSubmenu('help')">
+            <i class="pi pi-question-circle"></i>
+            <span>Help & Support</span>
+            <i class="pi pi-chevron-right item-arrow"></i>
+          </div>
+
+          <div class="dropdown-divider"></div>
+
+          <!-- Logout -->
+          <a class="dropdown-item logout-item" (click)="logout()">
+            <i class="pi pi-sign-out"></i>
+            <span>Logout</span>
+          </a>
+          }
+
+          <!-- Appearance Submenu -->
+          @if (currentSubmenu === 'appearance') {
+          <!-- Theme Options -->
+          <div class="theme-option" (click)="setTheme('light')">
+            <i class="pi pi-sun"></i>
+            <span>Light Mode</span>
+            @if (currentTheme === 'light') {
+            <i class="pi pi-check"></i>
+            }
+          </div>
+
+          <div class="theme-option" (click)="setTheme('dark')">
+            <i class="pi pi-moon"></i>
+            <span>Dark Mode</span>
+            @if (currentTheme === 'dark') {
+            <i class="pi pi-check"></i>
+            }
+          </div>
+
+          <div class="theme-option" (click)="setTheme('auto')">
+            <i class="pi pi-desktop"></i>
+            <span>System Default</span>
+            @if (currentTheme === 'auto') {
+            <i class="pi pi-check"></i>
+            }
+          </div>
+          }
+
+          <!-- Settings Submenu -->
+          @if (currentSubmenu === 'settings') {
+          <div class="submenu-item" (click)="navigateTo('/main/settings/profile')">
+            <i class="pi pi-user-edit"></i>
+            <span>Profile Settings</span>
+          </div>
+
+          <div class="submenu-item" (click)="navigateTo('/main/settings/notifications')">
+            <i class="pi pi-bell"></i>
+            <span>Notification Settings</span>
+          </div>
+
+          <div class="submenu-item" (click)="navigateTo('/main/settings/security')">
+            <i class="pi pi-shield"></i>
+            <span>Security</span>
+          </div>
+
+          <div class="submenu-item" (click)="navigateTo('/main/settings/privacy')">
+            <i class="pi pi-lock"></i>
+            <span>Privacy</span>
+          </div>
+          }
+
+          <!-- Help Submenu -->
+          @if (currentSubmenu === 'help') {
+          <div class="submenu-item" (click)="navigateTo('/main/help/faq')">
+            <i class="pi pi-question"></i>
+            <span>FAQ</span>
+          </div>
+
+          <div class="submenu-item" (click)="navigateTo('/main/help/contact')">
+            <i class="pi pi-envelope"></i>
+            <span>Contact Support</span>
+          </div>
+
+          <div class="submenu-item" (click)="navigateTo('/main/help/docs')">
+            <i class="pi pi-book"></i>
+            <span>Documentation</span>
+          </div>
+
+          <div class="submenu-item" (click)="navigateTo('/main/help/feedback')">
+            <i class="pi pi-comments"></i>
+            <span>Send Feedback</span>
+          </div>
+          }
+        </div>
+        }
+      </div>
+    </div>
+  </div>
+</div>
