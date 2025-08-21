@@ -1,0 +1,58 @@
+<div class="supplier-container">
+  <app-supplier-navbar [sidebarCollapsed]="sidebarCollapsed" [userName]="userName" [darkMode]="darkMode"
+    (sidebarToggled)="toggleSidebar()" (darkModeToggled)="toggleDarkMode()">
+  </app-supplier-navbar>
+
+  <app-supplier-sidebar [collapsed]="sidebarCollapsed" (collapsedToggled)="sidebarCollapsed = $event">
+  </app-supplier-sidebar>
+
+  <div class="main-content" [ngClass]="{'content-collapsed': sidebarCollapsed}">
+    <!-- Header -->
+
+
+    <!-- Dashboard Content -->
+    <div class="grid p-fluid">
+      <!-- KPI Cards -->
+      <div class="col-12 mb-4">
+        <app-kpi-cards></app-kpi-cards>
+      </div>
+
+      <!-- Charts Row -->
+      <div class="col-12 md:col-8 mb-4">
+        <app-sales-chart></app-sales-chart>
+      </div>
+      <div class="col-12 md:col-4 mb-4">
+        <app-product-distribution-chart></app-product-distribution-chart>
+      </div>
+
+      <!-- Revenue & Products -->
+      <div class="col-12 lg:col-6 mb-4">
+        <app-revenue-chart></app-revenue-chart>
+      </div>
+      <div class="col-12 lg:col-6 mb-4">
+        <app-top-products></app-top-products>
+      </div>
+
+      <!-- Best Selling & Orders -->
+      <div class="col-12 lg:col-6 mb-4">
+        <app-best-selling-products></app-best-selling-products>
+      </div>
+      <div class="col-12 lg:col-6 mb-4">
+        <app-recent-orders></app-recent-orders>
+      </div>
+
+      <!-- Inventory & Customization -->
+      <div class="col-12 lg:col-6 mb-4">
+        <app-inventory-status></app-inventory-status>
+      </div>
+      <div class="col-12 lg:col-6 mb-4">
+        <app-customization-requests></app-customization-requests>
+      </div>
+
+      <!-- Recent Activity -->
+      <div class="col-12">
+        <app-recent-activity></app-recent-activity>
+      </div>
+    </div>
+  </div>
+</div>
