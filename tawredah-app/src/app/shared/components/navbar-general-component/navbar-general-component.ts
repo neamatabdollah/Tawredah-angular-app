@@ -9,26 +9,37 @@ import { AuthService } from '../../../core/services/auth.service';
   imports: [RouterLink, CommonModule],
   templateUrl: './navbar-general-component.html',
   styleUrl: './navbar-general-component.scss',
-
 })
 export class NavbarGeneralComponent {
   isDarkMode = false;
   isMobile = false;
   isTablet = false;
   menuOpen = false;
-  private loginStore = inject(LoginStore)
+  private loginStore = inject(LoginStore);
   private router = inject(Router);
-  private authService = inject(AuthService)
-  isLoggedIn!: boolean
-  userName: string = "";
+  private authService = inject(AuthService);
+  isLoggedIn!: boolean;
+  userName: string = '';
   allNavItems = [
-
     { name: 'Home', menuName: 'Home', link: '/main', icon: 'pi pi-home' },
     {
-      name: 'Search',
-      menuName: 'Search',
-      link: '/main/search',
-      icon: 'pi pi-search',
+      name: 'Products',
+      menuName: 'Products',
+      link: '/search',
+      icon: 'pi pi-shopping-bag',
+    },
+    {
+      name: 'MarketPlace',
+      menuName: 'MarketPlace',
+      link: '/main/requested-products',
+      icon: 'pi pi-box',
+
+      //     { name: 'Home', menuName: 'Home', link: '/main', icon: 'pi pi-home' },
+      //     {
+      //       name: 'Search',
+      //       menuName: 'Search',
+      //       link: '/main/search',
+      //       icon: 'pi pi-search',
     },
     // {
     //   name: 'Services',
@@ -37,30 +48,49 @@ export class NavbarGeneralComponent {
     //   icon: 'pi pi-info-circle',
     // },
 
-    {
-      name: 'Wishlist',
-      menuName: 'Wishlist',
-      link: '/main/wishlist',
-      icon: 'pi pi-heart',
-    },
-    {
-      name: 'Cart',
-      menuName: 'Cart',
-      link: '/main/cart',
-      icon: 'pi pi-shopping-cart',
-    },
-    {
-      name: 'MarketPlace',
-      menuName: 'MarketPlace',
-      link: '/main/requested-products',
-      icon: 'pi pi-box',
-    },
-    {
-      name: 'Notifications',
-      menuName: '',
-      link: '/main/notifications',
-      icon: 'pi pi-bell',
-    },
+    // {
+    //   name: '',
+    //   menuName: '',
+    //   link: '/main/wishlist',
+    //   icon: 'pi pi-heart',
+    // },
+    // {
+    //   name: '',
+    //   menuName: '',
+    //   link: '/main/cart',
+    //   icon: 'pi pi-shopping-cart',
+    // },
+    // {
+    //   name: '',
+    //   menuName: '',
+    //   link: '/main/notifications',
+    //   icon: 'pi pi-bell',
+    // },
+    // =======
+    //     {
+    //       name: 'Wishlist',
+    //       menuName: 'Wishlist',
+    //       link: '/main/wishlist',
+    //       icon: 'pi pi-heart',
+    //     },
+    //     {
+    //       name: 'Cart',
+    //       menuName: 'Cart',
+    //       link: '/main/cart',
+    //       icon: 'pi pi-shopping-cart',
+    //     },
+    //     {
+    //       name: 'MarketPlace',
+    //       menuName: 'MarketPlace',
+    //       link: '/main/requested-products',
+    //       icon: 'pi pi-box',
+    //     },
+    //     {
+    //       name: 'Notifications',
+    //       menuName: '',
+    //       link: '/main/notifications',
+    //       icon: 'pi pi-bell',
+    //     },
     // { name: '', menuName: 'Settings', link: '/settings', icon: 'pi pi-cog' },
     { name: 'Login', menuName: 'Login', link: '/login', icon: 'pi pi-sign-in' },
     {
@@ -73,18 +103,18 @@ export class NavbarGeneralComponent {
 
   constructor() {
     effect(() => {
-      this.isLoggedIn = this.loginStore.isLogin()
-      this.userName = this.loginStore.loggedAccount()?.businessName ?? ''
-    })
+      this.isLoggedIn = this.loginStore.isLogin();
+      this.userName = this.loginStore.loggedAccount()?.businessName ?? '';
+    });
   }
 
   onInit() {
-    const token = localStorage.getItem("token")
+    const token = localStorage.getItem('token');
     if (token) {
-      if (token === "true") {
-        this.isLoggedIn = true
+      if (token === 'true') {
+        this.isLoggedIn = true;
       } else {
-        this.isLoggedIn = false
+        this.isLoggedIn = false;
       }
     }
   }
@@ -100,19 +130,65 @@ export class NavbarGeneralComponent {
   }
 
   get filteredMobileNavItems() {
-    if (this.isTabletOrMobile && this.isLoggedIn) {
-      // Remove login & register, add profile
-      return [
-        ...this.mainNavItems,
-        {
-          name: 'Profile',
-          menuName: 'Profile',
-          link: '/main/profile',
-          icon: 'pi pi-user',
-        },
-      ];
+    // if (this.isTabletOrMobile && this.isLoggedIn) {
+    //   // Remove login & register, add profile
+    //   return [
+    //     ...this.mainNavItems,
+    //     // {
+    //     //   name: 'Profile',
+    //     //   menuName: 'Profile',
+    //     //   link: '/main/profile',
+    //     //   icon: 'pi pi-user',
+    //     // },
+    //     // {
+    //     //   name: 'Logout',
+    //     //   menuName: 'Profile',
+    //     //   link: '/main/profile',
+    //     //   icon: 'pi pi-sign-out',
+    //     // },
+    //   ];
+    // }
+    // return this.allNavItems;
+
+    if (this.isTabletOrMobile) {
+      if (this.isLoggedIn) {
+        return [
+          { name: 'Home', link: '/main', icon: 'pi pi-home' },
+          { name: 'Products', link: '/search', icon: 'pi pi-shopping-bag' },
+          {
+            name: 'MarketPlace',
+            link: '/main/requested-products',
+            icon: 'pi pi-box',
+          },
+          { name: 'Profile', link: '/profile', icon: 'pi pi-user' },
+          { name: 'Logout', link: '', icon: 'pi pi-sign-out' }, // هيشتغل onclick
+        ];
+      } else {
+        return [
+          { name: 'Home', link: '/main', icon: 'pi pi-home' },
+          { name: 'Products', link: '/search', icon: 'pi pi-shopping-bag' },
+          {
+            name: 'MarketPlace',
+            link: '/main/requested-products',
+            icon: 'pi pi-box',
+          },
+          { name: 'Login', link: '/login', icon: 'pi pi-sign-in' },
+          { name: 'Register', link: '/register', icon: 'pi pi-user-plus' },
+        ];
+      }
+      //     if (this.isTabletOrMobile && this.isLoggedIn) {
+      //       // Remove login & register, add profile
+      //       return [
+      //         ...this.mainNavItems,
+      //         {
+      //           name: 'Profile',
+      //           menuName: 'Profile',
+      //           link: '/main/profile',
+      //           icon: 'pi pi-user',
+      //         },
+      //       ];
     }
-    return this.allNavItems;
+    return this.mainNavItems;
   }
 
   toggleTheme() {
@@ -157,11 +233,10 @@ export class NavbarGeneralComponent {
   logout() {
     // AuthService logout logic
     this.loginStore.setLogOut();
-    this.authService.logout()
-      .then(() => {
-        localStorage.removeItem('token');
-        this.router.navigateByUrl("/")
-      })
+    this.authService.logout().then(() => {
+      localStorage.removeItem('token');
+      this.router.navigateByUrl('/');
+    });
 
     this.isLoggedIn = false;
     this.isDropdownOpen = false;

@@ -1,51 +1,137 @@
-import { Component } from '@angular/core';
-import { NavbarGeneralComponent } from '../../shared/components/navbar-general-component/navbar-general-component';
+import { IProduct } from './../../core/models/product';
+import { Component, effect, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ButtonModule } from 'primeng/button';
 import { RouterLink } from '@angular/router';
 import { CartService } from '../../shared/services/cart-service';
-
+import { ProductsStore } from '../../core/store/products.store';
+import { ConfirmDialogModule } from 'primeng/confirmdialog';
+import { ConfirmationService } from 'primeng/api';
 @Component({
   selector: 'app-cart.page',
   imports: [
-    NavbarGeneralComponent,
     CommonModule,
     FormsModule,
     ButtonModule,
     RouterLink,
+    ConfirmDialogModule,
   ],
+  providers: [ConfirmationService],
   templateUrl: './cart.page.html',
   styleUrl: './cart.page.scss',
 })
 export class CartPage {
+  private _productsStore = inject(ProductsStore);
+  products = signal<IProduct[]>([]);
   cartItems = [
     {
-      id: 1,
-      name: 'Small Shipping Boxes',
-      price: 30,
-      quantity: 1,
-      image: 'https://m.media-amazon.com/images/I/71JH1di0GvL.jpg',
+      id: 'fxEf5ru2UJIu8cqEowtU',
+      name: 'Bamboo jar',
+      price: {
+        currency: 'USD',
+        discountTiers: [
+          {
+            minQty: 250,
+            percent: 5,
+          },
+          {
+            minQty: 500,
+            percent: 10,
+          },
+          {
+            minQty: 1250,
+            percent: 15,
+          },
+        ],
+        unit: 12.5,
+      },
+      imageUrl: [
+        'https://plus.unsplash.com/premium_photo-1661574818276-b71ad88fbd9c?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
+      ],
+      supplier: {
+        id: 'supp-5006',
+        name: 'Supplier 7',
+        rating: 4,
+      },
+      selectedTierIndex: 0,
     },
     {
-      id: 2,
-      name: 'Ceramic Scented Candle Cup',
-      price: 150,
-      quantity: 2,
-      image:
-        'https://image.made-in-china.com/2f0j00wuWqcByMiKbS/Creative-Ceramic-Scented-Candle-Cups.jpg',
+      id: 'LaGqOE1YAPHmmjHyNL69',
+      name: 'Bead Assortment Kit',
+      price: {
+        currency: 'USD',
+        discountTiers: [
+          {
+            minQty: 100,
+            percent: 5,
+          },
+          {
+            minQty: 300,
+            percent: 10,
+          },
+          {
+            minQty: 500,
+            percent: 15,
+          },
+        ],
+        unit: 12.5,
+      },
+      imageUrl: [
+        'https://images.unsplash.com/photo-1633060395373-75fdc9d1a734?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
+      ],
+      supplier: {
+        id: 'supp-8051',
+        name: 'Supplier 51',
+        rating: 4.6,
+      },
+      selectedTierIndex: 1,
     },
     {
-      id: 3,
-      name: 'Flower Candle Cup',
-      price: 200,
-      quantity: 2,
-      image:
-        'https://i.pinimg.com/736x/5c/06/a6/5c06a60d96cb578b270fb0b1a9ca37f5.jpg',
+      id: '0FmYHvnoQfWWC4w8CsC3',
+      name: 'Bottle of cologne',
+      price: {
+        currency: 'USD',
+        discountTiers: [
+          {
+            minQty: 250,
+            percent: 5,
+          },
+          {
+            minQty: 500,
+            percent: 10,
+          },
+          {
+            minQty: 1250,
+            percent: 15,
+          },
+        ],
+        unit: 7.36,
+      },
+      imageUrl: [
+        'https://plus.unsplash.com/premium_photo-1679064287763-0d05bc80f1a3?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
+      ],
+      supplier: {
+        id: 'supp-50010',
+        name: 'Supplier 11',
+        rating: 3.6,
+      },
+      selectedTierIndex: 2,
     },
   ];
 
-  constructor(private cartService: CartService) {}
+  constructor(
+    private cartService: CartService,
+    private confirmationService: ConfirmationService
+  ) {
+    effect(() => {
+      let storeProduct = this._productsStore.products();
+      if (storeProduct) {
+        this.products.set(storeProduct);
+      }
+      console.log(this.products());
+    });
+  }
 
   // shipping = 150;
 
@@ -54,7 +140,7 @@ export class CartPage {
     {
       id: 'ShipFast',
       name: 'ShipFast Couriers',
-      price: 60,
+      price: 5,
       rating: 4.0,
       time: '1–2 days',
       badge: 'Fastest',
@@ -62,7 +148,7 @@ export class CartPage {
     {
       id: 'EcoShip',
       name: 'EcoShip Logistics',
-      price: 50,
+      price: 4,
       rating: 4.5,
       time: '3–5 days',
       badge: 'Cheapest',
@@ -70,7 +156,7 @@ export class CartPage {
     {
       id: 'SwiftPost',
       name: 'SwiftPost',
-      price: 55,
+      price: 6,
       rating: 3.0,
       time: '2–4 days',
       badge: '',
@@ -94,20 +180,45 @@ export class CartPage {
     }
   }
 
-  removeFromCart(itemId: number): void {
-    // this.cartItems = this.cartItems.filter((item) => item.id !== itemId);
-    const element = document.getElementById(`cart-item-${itemId}`);
-    if (element) {
-      element.classList.add('removing'); // add fade-out class
-      setTimeout(() => {
-        this.cartItems = this.cartItems.filter((item) => item.id !== itemId);
-        this.cartService.setCartItems(this.cartItems);
-      }, 300);
-    } else {
-      // In case no animation, still remove & update
-      this.cartItems = this.cartItems.filter((item) => item.id !== itemId);
-      this.cartService.setCartItems(this.cartItems); // ✅ update service
-    }
+  removeFromCart(itemId: string, itemName: string): void {
+    // // this.cartItems = this.cartItems.filter((item) => item.id !== itemId);
+    // const element = document.getElementById(`cart-item-${itemId}`);
+    // if (element) {
+    //   element.classList.add('removing'); // add fade-out class
+    //   setTimeout(() => {
+    //     this.cartItems = this.cartItems.filter((item) => item.id !== itemId);
+    //     this.cartService.setCartItems(this.cartItems);
+    //   }, 300);
+    // } else {
+    //   // In case no animation, still remove & update
+    //   this.cartItems = this.cartItems.filter((item) => item.id !== itemId);
+    //   this.cartService.setCartItems(this.cartItems); // ✅ update service
+    // }
+    this.confirmationService.confirm({
+      message: `Are you sure you want to remove "${itemName}" from your cart?`,
+      header: 'Confirm Removal',
+      icon: 'pi pi-exclamation-triangle',
+      acceptButtonStyleClass: 'p-button-danger',
+      rejectButtonStyleClass: 'p-button-secondary p-button-outlined',
+      accept: () => {
+        const element = document.getElementById(`cart-item-${itemId}`);
+        if (element) {
+          element.classList.add('removing');
+          setTimeout(() => {
+            this.cartItems = this.cartItems.filter(
+              (item) => item.id !== itemId
+            );
+            this.cartService.setCartItems(this.cartItems);
+          }, 300);
+        } else {
+          this.cartItems = this.cartItems.filter((item) => item.id !== itemId);
+          this.cartService.setCartItems(this.cartItems);
+        }
+      },
+      reject: () => {
+        // do nothing if user cancels
+      },
+    });
   }
 
   get shippingCost(): number {
@@ -115,10 +226,14 @@ export class CartPage {
   }
 
   getSubtotal(): number {
-    return this.cartItems.reduce(
-      (sum, item) => sum + item.price * item.quantity,
-      0
-    );
+    return this.cartItems.reduce((sum, item) => {
+      const selectedTier = item.price.discountTiers[item.selectedTierIndex];
+      const unitPrice = item.price.unit;
+      const discountedUnitPrice =
+        unitPrice - (unitPrice * selectedTier.percent) / 100;
+
+      return sum + selectedTier.minQty * discountedUnitPrice;
+    }, 0);
   }
 
   getTotal(): number {
@@ -140,5 +255,23 @@ export class CartPage {
 
   updateShipping(price: number) {
     this.cartService.setShippingPrice(price);
+  }
+
+  // for product prices
+  getItemPrice(item: any): number {
+    const selectedTier = item.price.discountTiers[item.selectedTierIndex];
+    const unitPrice = item.price.unit;
+
+    // Apply discount on the unit price
+    const discountedUnitPrice =
+      unitPrice - (unitPrice * selectedTier.percent) / 100;
+
+    // Total price = discounted unit price * chosen minQty
+    return selectedTier.minQty * discountedUnitPrice;
+  }
+
+  onTierChange(item: any, tierIndex: number): void {
+    item.selectedTierIndex = tierIndex;
+    this.cartService.setCartItems(this.cartItems); // ✅ update service so total refreshes
   }
 }

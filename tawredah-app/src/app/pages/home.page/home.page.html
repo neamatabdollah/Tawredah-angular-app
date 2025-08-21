@@ -1,6 +1,8 @@
 <section class="home-page w-full">
-    <p-galleria [value]="images" [showIndicatorsOnItem]="true" [showThumbnails]="false" [showItemNavigators]="true"
-        [circular]="true" [autoPlay]="true" [containerStyle]="{ 'width': '100%'   }" class="galleria">
+    <p-galleria [value]="images"  [showIndicatorsOnItem]="true" [showThumbnails]="false"
+        [showItemNavigators]="true" [circular]="true" [autoPlay]="true" [containerStyle]="{ 'width': '100%'   }"
+        class="galleria">
+
 
         <ng-template pTemplate="item" let-item class="galleria-container">
             <img [src]="item.itemImageSrc" style="width: 100%; display: block; height: 70vh;" />

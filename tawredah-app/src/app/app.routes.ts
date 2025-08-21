@@ -49,11 +49,9 @@ export const routes: Routes = [
           ),
       },
       {
-        path: 'search',
-        loadComponent: () =>
-          import('./pages/search-page/search-page').then(
-            (m) => m.SearchPageComponent
-          ),
+        path:'productDetails',
+        loadComponent:()=> import('./pages/product-details.page/product-details-page/product-details-page').then(m=>m.ProductDetailsPage)
+
       },
       {
         path: 'cart',
