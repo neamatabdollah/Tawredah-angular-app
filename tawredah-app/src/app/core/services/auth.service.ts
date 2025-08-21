@@ -55,6 +55,7 @@ export class AuthService {
           personalPhoneNumber: user.phoneNumber || '',
           addresses:[
             {
+              id:'',
               government: '',
               city: '',
               street: '',
@@ -62,6 +63,7 @@ export class AuthService {
             }
           ],
           paymentMethods:[{
+            id:'',
             cardNumber:'',
             expiryDate:'',
             securityCode:'',
