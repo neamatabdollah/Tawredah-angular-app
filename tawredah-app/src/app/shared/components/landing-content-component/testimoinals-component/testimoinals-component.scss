@@ -4,13 +4,14 @@ p {
   margin-bottom: 0;
 }
 
+
 .testimonials-section {
   margin: 0 auto;
   text-align: center;
   position: relative;
 
   .section-title {
-    font-size: 3rem;
+    font-size: 2.5rem;
     position: relative;
     background: linear-gradient(to right,
         var(--brand-primary-color),
@@ -68,8 +69,7 @@ p {
         z-index: 0;
         filter: blur(2px);
         opacity: 0.7;
-        // border: 1px solid;
-
+        // border-left: 16px solid var(--brand-primary-color);
         &.active {
           transform: scale(1.05);
           box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
@@ -102,19 +102,17 @@ p {
         }
 
         .rating {
-          position: absolute;
-          background-color: var(--brand-primary-color);
-          right: 0px;
-          padding: 0.2rem 3rem;
-          color: #fff;
-          font-size: 1.2rem;
+          margin-left: auto;
+
 
           i {
             font-size: 1rem;
+            color:var(--brand-higlight-color);
           }
         }
       }
     }
+
 
     // .scroll-btn {
     //   display: flex;
@@ -154,9 +152,7 @@ p {
   .testimonials-section {
     padding: 3rem 1rem;
 
-    .section-title {
-      font-size: 1.75rem;
-    }
+
 
     .testimonial-scroll-container {
       margin: 0 2rem;
@@ -183,19 +179,18 @@ p {
 
 @media (max-width: 412px) {
   .testimonials-section {
-    padding: 2rem 1rem;
+    padding: 0rem;
+    width: 100%;
 
-    .section-title {
-      font-size: 1.25rem;
-    }
 
     .testimonial-scroll-container {
-      margin: 0 1.5rem;
-      gap: 1rem;
+      margin: 0;
+      // gap: 1rem;
+      padding: 0rem !important;
 
       .testimonial-card {
         flex: 0 0 100%;
-        padding: 0.5rem !important;
+        padding: 1rem !important;
 
         .avatar-circle {
           width: 25px !important;
@@ -204,11 +199,11 @@ p {
         }
 
         .testimonial-author {
-          font-size: 0.6rem;
+          font-size: 0.9rem;
         }
 
         .testimonial-text {
-          font-size: 0.4rem;
+          font-size: 0.8rem;
         }
       }
     }
@@ -219,7 +214,15 @@ p {
     height: 20px !important;
 
     i {
-      font-size: 0.65rem !important;
+      font-size: 0.3rem !important;
+    }
+  }
+    .section-overlay {
+    right: 0!important;
+    top: 5%!important;
+
+    i {
+      font-size: 10rem !important;
     }
   }
 }
