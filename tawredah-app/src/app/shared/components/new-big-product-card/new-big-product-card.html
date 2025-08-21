@@ -3,7 +3,7 @@
     <img [src]="product.imageUrl" [alt]="product.name" />
     <div class="overlay">
       <!-- Only wishlist icon -->
-      <button class="btn-icon wishlist">
+      <button class="btn-icon wishlist" (click)="addToWishList()">
         <i class="pi pi-heart"></i>
       </button>
     </div>
@@ -19,7 +19,7 @@
         </div>
       </div>
       <p class="price mb-0">
-        ${{ product.price.discountTiers[0].minQty }} - ${{ product.price.discountTiers[2].minQty }}
+        {{ product.price.discountTiers[0].minQty | usdToEgp }} - {{ product.price.discountTiers[2].minQty | usdToEgp }}
       </p>
       <p class="info-small">Min. order {{product.inventory.moq}}</p>
     </div>
@@ -27,5 +27,7 @@
       <button class="btn-action px-4 py-2">Add to Cart</button>
     </div>
   </div>
-x
+</div>
+<div class="card flex justify-center gap-2">
+  <p-toast />
 </div>

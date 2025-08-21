@@ -45,7 +45,7 @@ export class LoginPage {
 
   constructor() {
     // this._productsStore.filterByCategories("Crafting");
-    
+
     effect(() => {
       // this._productsStore.filterByCategories("Packaging");
       // this._productsStore.filterByCategories("Fabrics & Clothing");
@@ -120,11 +120,12 @@ export class LoginPage {
     if (this.loginForm.valid) {
       this._authService.login(this.loginForm.value.email, this.loginForm.value.password)
         .then(res => {
-          this._loginStore.getLoggedAccount(this.loginForm.value.email)
+          this._loginStore.setEmail(this.loginForm.value.email)
           console.log(this._loginStore.loggedAccount());
-          
+
           this.showContrast("Success", "Login Successfully")
           localStorage.setItem("token", "true")
+          localStorage.setItem("email", this.loginForm.value.email)
           this._loginStore.setLogIn()
           this._router.navigateByUrl('');
         })

@@ -1,13 +1,15 @@
 import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
 import { ButtonModule } from 'primeng/button';
-import { NavbarGeneralComponent } from '../../shared/components/navbar-general-component/navbar-general-component';
-import { ProductCardComponent } from '../../shared/components/product-card/product-card.component';
+import { LoginStore } from '../../core/store/login.store';
+import { ProductsService } from '../../core/services/products';
+import { IProduct } from '../../core/models/product';
 
 @Component({
   selector: 'app-wishlist.page',
+  standalone: true,
   imports: [
     CommonModule,
     RouterModule,
@@ -18,71 +20,32 @@ import { ProductCardComponent } from '../../shared/components/product-card/produ
   styleUrl: './wishlist.page.scss',
 })
 export class WishlistPage {
-  wishlistItems: any[] = [
-    {
-      id: 1,
-      name: 'Small Shipping Boxes',
-      price: 30,
-      image: 'https://m.media-amazon.com/images/I/71JH1di0GvL.jpg',
-    },
-    {
-      id: 2,
-      name: 'Ceramic Scented Candle Cup',
-      price: 150,
-      image:
-        'https://image.made-in-china.com/2f0j00wuWqcByMiKbS/Creative-Ceramic-Scented-Candle-Cups.jpg',
-    },
-    {
-      id: 3,
-      name: 'Flower Candle Cup',
-      price: 200,
-      image:
-        'https://i.pinimg.com/736x/5c/06/a6/5c06a60d96cb578b270fb0b1a9ca37f5.jpg',
-    },
-    {
-      id: 4,
-      name: 'Flower Candle Cup',
-      price: 200,
-      image:
-        'https://i.pinimg.com/736x/5c/06/a6/5c06a60d96cb578b270fb0b1a9ca37f5.jpg',
-    },
-    {
-      id: 5,
-      name: 'Flower Candle Cup',
-      price: 200,
-      image:
-        'https://i.pinimg.com/736x/5c/06/a6/5c06a60d96cb578b270fb0b1a9ca37f5.jpg',
-    },
-  ];
+  private loginStore = inject(LoginStore);
+  private productService = inject(ProductsService);
 
-  ngOnInit(): void {}
+  wishlistItems: IProduct[] = [];
 
-  // addToCart(item: any): void {
-  //   // Add to cart logic
-  //   console.log('Adding to cart:', item);
-  //   // Call CartService here
-  // }
+  async ngOnInit(): Promise<void> {
+    const wishList = this.loginStore.loggedAccount()?.wishListProducts;
+    console.log('Wish List IDs:', wishList);
 
-  removeFromWishlist(itemId: number): void {
-    // this.wishlistItems = this.wishlistItems.filter(
-    //   (item) => item.id !== itemId
-    // );
+    if (wishList && wishList.length > 0) {
+      const promises = wishList.map(id => this.productService.getProductsByIds(id));
+      const items = await Promise.all(promises);
+      console.log(items);
+      
+      this.wishlistItems = items.filter(item => item !== null) as IProduct[];
+      console.log('Wishlist Items:', this.wishlistItems);
+    }
+  }
 
+  removeFromWishlist(itemId: string): void {
     const element = document.getElementById(`wishlist-item-${itemId}`);
     if (element) {
-      element.classList.add('removing'); // add fade-out class
+      element.classList.add('removing');
       setTimeout(() => {
-        this.wishlistItems = this.wishlistItems.filter(
-          (item) => item.id !== itemId
-        );
-      }, 300); // wait for animation to finish before removing
+        this.wishlistItems = this.wishlistItems.filter(item => item.id !== itemId);
+      }, 300);
     }
-
-    // localStorage.setItem('wishlist', JSON.stringify(this.wishlistItems));
-
-    // If no items left, reset the initialized flag
-    // if (this.wishlistItems.length === 0) {
-    //   localStorage.removeItem('wishlistInitialized');
-    // }
   }
 }

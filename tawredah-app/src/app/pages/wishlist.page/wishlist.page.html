@@ -15,44 +15,22 @@
   </div>
 
   <!-- Wishlist Items -->
-  @if (wishlistItems.length > 0) {
-  <div
-    class="wishlist-items"
-    data-aos="fade-up"
-    data-aos-duration="1000"
-    data-aos-easing="ease-in-out"
-  >
-    @for (item of wishlistItems; track item.id; let i = $index) {
-    <div
-      class="wishlist-item"
-      [attr.id]="'wishlist-item-' + item.id"
-      data-aos="fade-up"
-      data-aos-duration="1000"
-      data-aos-easing="ease-in-out"
-    >
+  @if (wishlistItems) {
+  <div class="wishlist-items" data-aos="fade-up" data-aos-duration="1000" data-aos-easing="ease-in-out">
+    @for (item of wishlistItems; track $index; let i = $index) {
+    <div class="wishlist-item" [attr.id]="'wishlist-item-' + item?.id" data-aos="fade-up" data-aos-duration="1000"
+      data-aos-easing="ease-in-out">
       <div class="item-image">
-        <img [src]="item.image" [alt]="item.name" />
+        <img [src]="item?.imageUrl" [alt]="item?.name" />
       </div>
       <div class="item-details">
-        <h3>{{ item.name }}</h3>
-        <p class="price">{{ item.price | currency : "USD" }}</p>
+        <h3>{{ item?.name }}</h3>
+        <!-- <p class="price">{{ item.price | currency : "USD" }}</p> -->
         <div class="actions">
-          <button
-            pButton
-            type="button"
-            label="View Details"
-            icon="pi pi-info-circle"
-            class="add-btn"
-            routerLink="/productDetails"
-          ></button>
-          <button
-            pButton
-            type="button"
-            label=""
-            icon="pi pi-trash"
-            class="remove-btn"
-            (click)="removeFromWishlist(item.id)"
-          ></button>
+          <button pButton type="button" label="View Details" icon="pi pi-info-circle" class="add-btn"
+            routerLink="/productDetails"></button>
+          <button pButton type="button" label="" icon="pi pi-trash" class="remove-btn"></button>
+          <!-- (click)="removeFromWishlist(item?.id)" -->
         </div>
       </div>
     </div>

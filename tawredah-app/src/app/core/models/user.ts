@@ -26,6 +26,6 @@ export interface IUser {
     productsList?: IProduct[]; // Factory
     ordersList?: IOrder[]; // Factory & User
     rate?: number; // Factory
-    wishListProducts?: IProduct[]; // User
-    cartProducts?: IProduct[]; // User
+    wishListProducts?: string[]; // User
+    cartProducts?: string[]; // User
 }

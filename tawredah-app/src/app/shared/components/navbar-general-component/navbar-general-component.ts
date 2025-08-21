@@ -103,8 +103,10 @@ export class NavbarGeneralComponent {
 
   constructor() {
     effect(() => {
-      this.isLoggedIn = this.loginStore.isLogin();
-      this.userName = this.loginStore.loggedAccount()?.businessName ?? '';
+      if (this.loginStore.email()) {
+        this.isLoggedIn = this.loginStore.isLogin();
+        this.userName = this.loginStore.loggedAccount()?.businessName ?? '';
+      }
     });
   }
 
@@ -233,9 +235,11 @@ export class NavbarGeneralComponent {
   logout() {
     // AuthService logout logic
     this.loginStore.setLogOut();
+    this.loginStore.setEmail("")
     this.authService.logout().then(() => {
+      const currentUrl = this.router.url;
       localStorage.removeItem('token');
-      this.router.navigateByUrl('/');
+      window.location.reload();
     });
 
     this.isLoggedIn = false;
