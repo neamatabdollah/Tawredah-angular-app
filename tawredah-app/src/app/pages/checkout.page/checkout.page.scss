@@ -229,9 +229,9 @@
           margin-top: 1rem;
           // padding-top: 1rem;
           // padding-bottom: 1rem;
-          font-size: 1.3rem;
+          font-size: 1.3rem !important;
           i {
-            font-size: 1.2rem;
+            font-size: 1.2rem !important;
           }
         }
       }
@@ -277,16 +277,19 @@
         .summary-item {
           font-size: 0.9rem;
         }
+        .btn-container {
+          // width: 55%;
+          // margin-left: 45%;
+          .checkout-btn {
+            // width: 100%;
+            // margin-left: 0;
+            font-size: 0.9rem !important;
+            padding: 0.8rem;
+            margin-top: 0.5rem;
 
-        .checkout-btn {
-          width: 100%;
-          margin-left: 0;
-          font-size: 1rem;
-          padding: 0.8rem;
-          margin-top: 0.5rem;
-
-          i {
-            font-size: 1rem;
+            i {
+              font-size: 0.7rem;
+            }
           }
         }
       }
