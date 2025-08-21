@@ -6,6 +6,7 @@ import AOS from 'aos';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 
 import { RouterModule } from '@angular/router';
+
 import { LogosSliderComponentComponent } from "../logos-slider-component/logos-slider-component.component";
 import { NewBigProductCard } from "../new-big-product-card/new-big-product-card";
 import { ProductsStore } from '../../../core/store/products.store';
