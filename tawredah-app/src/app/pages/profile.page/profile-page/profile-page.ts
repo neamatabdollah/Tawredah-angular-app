@@ -1,7 +1,10 @@
-import { Component, inject } from '@angular/core';
+import { Component, effect, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, FormGroup, Validators, FormArray } from '@angular/forms';
 import { ButtonModule } from 'primeng/button';
+import { LoginStore } from '../../../core/store/login.store';
+import { IUser } from '../../../core/models/user';
+import { UsersService } from '../../../core/services/user.service';
 
 @Component({
   selector: 'app-profile-page',
@@ -11,30 +14,72 @@ import { ButtonModule } from 'primeng/button';
   styleUrl: './profile-page.css'
 })
 export class ProfilePage {
+  private loginStore = inject(LoginStore);
   profileForm!: FormGroup;
   isEditing = false;
-  fb =inject(FormBuilder);
-  ngOnInit() {
-    this.profileForm = this.fb.group({
-      firstName: ['Mohamed ', Validators.required],
-      lastName:['Attia',[Validators.required]],
-      email: ['Mohamedaatiya05@gmail.com', [Validators.required, Validators.email]],
-      personalPhoneNumber: ['01000919882', [Validators.required, Validators.pattern(/^01[0125][0-9]{8}$/)]],
-      avatar: ['https://i.pravatar.cc/150?u=avatar2'],
-      businessName: ['Tawredah',[Validators.required]],
-      businessPhoneNumber: ['01000919882', [Validators.required, Validators.pattern(/^01[0125][0-9]{8}$/)]],
-      paymentMethods: this.fb.array([
-        this.createPaymentMethod()
-      ]),
-      addresses: this.fb.array([
-        this.createAddress()
-      ])
-    });
+  fb = inject(FormBuilder);
+  loggedAccount = signal<IUser | null>(null);
+  isLoading = true;
+  userService=inject(UsersService);
 
-    this.profileForm.disable(); // disable form initially
+
+  constructor() {
+    effect(() => {
+      const account= this.loginStore.loggedAccount();
+      this.loggedAccount.set(account);
+
+      if (account && this.profileForm) {
+        console.log("XXX");
+        console.log(this.loggedAccount());
+        console.log(this.loginStore.loggedAccount());
+        this.populateForm(account);
+      }
+    })
   }
 
-  // Getters
+  ngOnInit() {
+    this.initializeForm();
+  }
+
+  initializeForm() {
+    this.profileForm = this.fb.group({
+      firstName: ['', Validators.required],
+      lastName: ['', [Validators.required]],
+      email: ['', [Validators.required, Validators.email]],
+      personalPhoneNumber: ['', [Validators.required, Validators.pattern(/^01[0125][0-9]{8}$/)]],
+      avatar: 'https://i.pravatar.cc/150?u=avatar2',
+      businessName: ['', [Validators.required]],
+      businessPhoneNumber: ['', [Validators.required, Validators.pattern(/^01[0125][0-9]{8}$/)]],
+      paymentMethods: this.fb.array([]),
+      addresses: this.fb.array([])
+    });
+    this.profileForm.disable();
+    this.isLoading = false;
+  }
+
+  populateForm(account: IUser) {
+    this.profileForm.patchValue({
+      firstName: account.firstName,
+      lastName: account.lastName,
+      email: account.email,
+      personalPhoneNumber: account.personalPhoneNumber,
+      avatar: 'https://i.pravatar.cc/150?u=avatar2',
+      businessName: account.businessName,
+      businessPhoneNumber: account.businessPhoneNumber,
+    });
+
+    // this.paymentMethods.clear();
+    //   account.paymentMethods.forEach((pm) => {
+    //     this.paymentMethods.push(this.createPaymentMethodGroup(pm));
+    //   });
+
+
+    this.addresses.clear();
+    account.addresses?.forEach((addr) => {
+      this.addresses.push(this.createAddressGroup(addr));
+    })
+  }
+
   get paymentMethods(): FormArray {
     return this.profileForm.get('paymentMethods') as FormArray;
   }
@@ -43,26 +88,26 @@ export class ProfilePage {
     return this.profileForm.get('addresses') as FormArray;
   }
 
-  createPaymentMethod(): FormGroup {
+  createPaymentMethodGroup(pm?: any): FormGroup {
     return this.fb.group({
-      cardNumber: ['', [Validators.required, Validators.pattern(/^(?:\d[ -]?){12,18}\d$/)]],
-      securityCode: ['', [Validators.required,Validators.pattern(/^\d{3,4}$/)]],
-      expiryDate: ['', [Validators.required,Validators.pattern(/^(0[1-9]|1[0-2])\/\d{2}$/)]]
+      cardNumber: [pm?.cardNumber || '', [Validators.required, Validators.pattern(/^(?:\d[ -]?){12,18}\d$/)]],
+      securityCode: [pm?.securityCode || '', [Validators.required, Validators.pattern(/^\d{3,4}$/)]],
+      expiryDate: [pm?.expiryDate || '', [Validators.required, Validators.pattern(/^(0[1-9]|1[0-2])\/\d{2}$/)]]
     });
   }
 
-  createAddress(): FormGroup {
+  createAddressGroup(addr?: any): FormGroup {
     return this.fb.group({
-      government:['',[Validators.required ]],
-      city:['',[Validators.required]],
-      street:['',[Validators.required]],
-      building:['',[Validators.required]]
+      government: [addr?.government || '', [Validators.required]],
+      city: [addr?.city || '', [Validators.required]],
+      street: [addr?.street || '', [Validators.required]],
+      building: [addr?.building || '', [Validators.required]]
     })
   }
 
   addPaymentMethod() {
     if (this.paymentMethods.length < 3) {
-      this.paymentMethods.push(this.createPaymentMethod());
+      this.paymentMethods.push(this.createPaymentMethodGroup());
     }
   }
 
@@ -75,7 +120,7 @@ export class ProfilePage {
   // Addresses
   addAddress() {
     if (this.addresses.length < 3) {
-      this.addresses.push(this.createAddress());
+      this.addresses.push(this.createAddressGroup());
     }
   }
 
@@ -87,20 +132,29 @@ export class ProfilePage {
 
   toggleEdit() {
     this.isEditing = !this.isEditing;
-    if (!this.isEditing) {
-      this.profileForm.disable();
-    } else {
+    if (this.isEditing) {
       this.profileForm.enable();
+    } else {
+      this.profileForm.disable();
+      if (this.loggedAccount()) {
+        this.populateForm(this.loggedAccount()!);
+      }
     }
   }
 
   saveChanges() {
-    if(this.profileForm.invalid){
+    if (this.profileForm.invalid) {
       this.profileForm.markAllAsTouched();
       return;
     }
-      console.log('Updated profile:', this.profileForm.value);
-      this.toggleEdit();
- 
+    if(this.profileForm){
+      this.userService.update(this.loggedAccount()!.id,this.profileForm.value)
+
+    }
+
+    
+    console.log('Updated profile:', this.profileForm.value);
+    this.toggleEdit();
   }
+  
 }
