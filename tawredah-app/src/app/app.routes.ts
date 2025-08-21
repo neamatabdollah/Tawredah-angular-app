@@ -15,8 +15,7 @@ export const routes: Routes = [
     children: [
       {
         path: '',
-        loadComponent: () =>
-          import('./pages/landing.page/landing.page').then((m) => m.LandingPage),
+        component: LandingPage
       },
       {
         path: 'about',

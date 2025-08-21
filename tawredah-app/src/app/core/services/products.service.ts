@@ -60,7 +60,7 @@ export class ProductsService {
     orderByField?: keyof IProduct;
     startAfterValue?: any;
   }): Promise<{ items: IProduct[]; lastValue?: any }> {
-    const pageSize = options?.pageSize ?? 20;
+    const pageSize = options?.pageSize ?? 80;
     const orderField = (options?.orderByField ?? 'name') as string;
 
     let q = query(this.colRef, orderBy(orderField), limit(pageSize));
