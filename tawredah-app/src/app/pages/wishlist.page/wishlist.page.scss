@@ -125,7 +125,7 @@
           font-size: 20px;
           color: var(--primary-color);
           display: -webkit-box; /* make it a flexible box */
-          -webkit-line-clamp: 1; /* limit to 2 lines */
+          -webkit-line-clamp: 1; /* limit to 1 lines */
           -webkit-box-orient: vertical; /* set vertical layout */
           overflow: hidden; /* hide extra text */
           text-overflow: ellipsis;
