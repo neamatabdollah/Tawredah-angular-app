@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { DividerModule } from 'primeng/divider';
 import { BadgeModule } from 'primeng/badge';
+import { ButtonModule } from 'primeng/button';
 import { KpiCardsComponent } from './components/kpi-cards/kpi-cards';
 import { SalesChartComponent } from './components/sales-chart/sales-chart';
 import { ProductDistributionChartComponent } from './components/product-distribution-chart/product-distribution-chart';
@@ -22,6 +23,7 @@ import { SupplierSidebarComponent } from './components/supplier-sidebar/supplier
     CommonModule,
     DividerModule,
     BadgeModule,
+    ButtonModule,
     KpiCardsComponent,
     SalesChartComponent,
     ProductDistributionChartComponent,
@@ -40,11 +42,22 @@ import { SupplierSidebarComponent } from './components/supplier-sidebar/supplier
 })
 export class SupplierDashboardComponent {
   sidebarCollapsed = false;
+  mobileDrawerVisible = false;
   userName = 'ABC Manufacturing';
   darkMode = false;
 
   toggleSidebar() {
     this.sidebarCollapsed = !this.sidebarCollapsed;
+  }
+
+  toggleMobileDrawer(newState: boolean) {
+    this.mobileDrawerVisible = newState;
+
+    if (newState) {
+      document.body.classList.add('overflow-hidden');
+    } else {
+      document.body.classList.remove('overflow-hidden');
+    }
   }
 
   toggleDarkMode() {

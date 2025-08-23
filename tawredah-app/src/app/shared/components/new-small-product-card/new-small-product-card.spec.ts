@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { NotificationsPage } from './notifications.page';
+import { NewSmallProductCard } from './new-small-product-card';
 
-describe('NotificationsPage', () => {
-  let component: NotificationsPage;
-  let fixture: ComponentFixture<NotificationsPage>;
+describe('NewSmallProductCard', () => {
+  let component: NewSmallProductCard;
+  let fixture: ComponentFixture<NewSmallProductCard>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [NotificationsPage]
+      imports: [NewSmallProductCard]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(NotificationsPage);
+    fixture = TestBed.createComponent(NewSmallProductCard);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

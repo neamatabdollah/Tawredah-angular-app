@@ -17,10 +17,10 @@
 }
 
 .login-page {
-  background-color: rgba(246, 246, 246, 0.8);
-  padding: 3rem;
+  background-color: rgba(255, 255, 255, 0.908);
+  /* padding: 3rem; */
   min-height: 560px;
-  width: 500px;
+  /* width: 500px; */
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -32,7 +32,7 @@
 }
 
 input {
-  border: none;
+  border: 1px solid #ccc;
 }
 
 .login-input {

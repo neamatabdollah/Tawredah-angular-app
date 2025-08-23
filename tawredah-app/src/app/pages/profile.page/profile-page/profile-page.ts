@@ -5,11 +5,16 @@ import { ButtonModule } from 'primeng/button';
 import { LoginStore } from '../../../core/store/login.store';
 import { IUser } from '../../../core/models/user';
 import { UsersService } from '../../../core/services/user.service';
+import { MessageService } from 'primeng/api';
+import { ToastModule } from 'primeng/toast';
+import { AuthService } from '../../../core/services/auth.service';
+
 
 @Component({
   selector: 'app-profile-page',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, ButtonModule],
+  imports: [CommonModule, ReactiveFormsModule, ButtonModule, ToastModule],
+  providers: [MessageService],
   templateUrl: './profile-page.html',
   styleUrl: './profile-page.css'
 })
@@ -20,12 +25,15 @@ export class ProfilePage {
   fb = inject(FormBuilder);
   loggedAccount = signal<IUser | null>(null);
   isLoading = true;
-  userService=inject(UsersService);
+  userService = inject(UsersService);
+  private _messageService = inject(MessageService)
+  authService = inject(AuthService)
+
 
 
   constructor() {
     effect(() => {
-      const account= this.loginStore.loggedAccount();
+      const account = this.loginStore.loggedAccount();
       this.loggedAccount.set(account);
 
       if (account && this.profileForm) {
@@ -72,10 +80,10 @@ export class ProfilePage {
       businessPhoneNumber: account.businessPhoneNumber,
     });
 
-    // this.paymentMethods.clear();
-    //   account.paymentMethods.forEach((pm) => {
-    //     this.paymentMethods.push(this.createPaymentMethodGroup(pm));
-    //   });
+    this.paymentMethods.clear();
+    account.paymentMethods?.forEach((pm) => {
+      this.paymentMethods.push(this.createPaymentMethodGroup(pm));
+    });
 
 
     this.addresses.clear();
@@ -94,6 +102,7 @@ export class ProfilePage {
 
   createPaymentMethodGroup(pm?: any): FormGroup {
     return this.fb.group({
+      id: [pm?.id || crypto.randomUUID()],
       cardNumber: [pm?.cardNumber || '', [Validators.required, Validators.pattern(/^(?:\d[ -]?){12,18}\d$/)]],
       securityCode: [pm?.securityCode || '', [Validators.required, Validators.pattern(/^\d{3,4}$/)]],
       expiryDate: [pm?.expiryDate || '', [Validators.required, Validators.pattern(/^(0[1-9]|1[0-2])\/\d{2}$/)]]
@@ -102,6 +111,7 @@ export class ProfilePage {
 
   createAddressGroup(addr?: any): FormGroup {
     return this.fb.group({
+      id: [addr?.id || crypto.randomUUID()],
       government: [addr?.government || '', [Validators.required]],
       city: [addr?.city || '', [Validators.required]],
       street: [addr?.street || '', [Validators.required]],
@@ -151,14 +161,27 @@ export class ProfilePage {
       this.profileForm.markAllAsTouched();
       return;
     }
-    if(this.profileForm){
-      this.userService.update(this.loggedAccount()!.id,this.profileForm.value)
-
-    }
-
-    
-    console.log('Updated profile:', this.profileForm.value);
-    this.toggleEdit();
+    const updatedData = this.profileForm.value;
+    this.userService.update(this.loggedAccount()!.id, updatedData).then(() => {
+      const newAccount = { ...this.loggedAccount()!, ...updatedData };
+      this.loginStore.setLoggedAccount(newAccount);
+      this.loggedAccount.set(newAccount);
+      console.log('Updated profile:', newAccount);
+      this.showContrast('Profile Updated', 'Your changes have been saved successfully.');
+      this.toggleEdit();
+    });
   }
-  
+
+  showContrast(summary: string, detail: string) {
+    this._messageService.add({ severity: 'secondary', summary, detail });
+  }
+
+  changePassword(email: string) {
+    this.authService.forgotPassword(email)
+      .then(res => {
+        this.showContrast('Info', 'If this email is correct, check your inbox!');
+      }).catch(err => {
+        this.showContrast('Error', 'Something went wrong!')
+      });
+  }
 }

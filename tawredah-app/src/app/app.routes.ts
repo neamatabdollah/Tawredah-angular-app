@@ -31,7 +31,7 @@ export const routes: Routes = [
           ),
       },
       {
-        path: 'productDetails',
+        path: 'productDetails/:id',
         loadComponent: () => import('./pages/product-details.page/product-details-page/product-details-page').then(m => m.ProductDetailsPage)
 
       },

@@ -43,8 +43,8 @@
   --color-secondary-option: #00BFA6;
 
   /* notifications */
-  --unread-notification: #ffecec;
-  --read-notification: #f0f8ff;
+  --unread-notification: #ffecec33;
+  --read-notification: rgba(240, 248, 255, 0.2);
 
 
   /* Font */
@@ -63,8 +63,8 @@
   --primary-color-dark: #000000;
 
   /* Button */
-  --secondary-btn: #00BFA6;
-  --secondary-btn-hover: #00A58F;
+  --secondary-btn: #FFFFFF;
+  --secondary-btn-hover: #F5F5F5;
 
   /* Background */
   --background-primary: #121212;
@@ -90,8 +90,8 @@
   --color-secondary-option: #00BFA6;
 
   /* notifications */
-  --unread-notification: #5a2a2a;
-  --read-notification: #0b241c;
+  --unread-notification: #5a2a2a33;
+  --read-notification: #0b241c33;
 
   /* Font */
   --font-family: 'poppins', sans-serif;

@@ -22,6 +22,21 @@ export const LoginStore = signalStore(
     withMethods((state) => {
         // const userService = inject(UsersService)
         return {
+<<<<<<< HEAD
+=======
+            async getLoggedAccount(email: string) {
+                userService.getUserByEmail(email).then(res => {
+                    if (res) {
+                        patchState(state, { loggedAccount: res });
+                        return;
+                    }
+                })
+
+            },
+            setLoggedAccount(user:IUser){
+                patchState(state,{loggedAccount:user})
+            },
+>>>>>>> 407a9bf9ff607708441504901a0863c932f626ff
 
             setLogIn() {
                 patchState(state, {
@@ -32,7 +47,11 @@ export const LoginStore = signalStore(
             setLogOut() {
                 patchState(state, {
                     isLogin: false,
+<<<<<<< HEAD
                     loggedAccount: null
+=======
+                    loggedAccount:null,
+>>>>>>> 407a9bf9ff607708441504901a0863c932f626ff
                 })
             },
 

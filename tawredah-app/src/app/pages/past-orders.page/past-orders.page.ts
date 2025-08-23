@@ -11,7 +11,7 @@ interface Order {
 }
 @Component({
   selector: 'app-past-orders.page',
-  imports: [CommonModule, NavbarGeneralComponent],
+  imports: [CommonModule],
   templateUrl: './past-orders.page.html',
   styleUrl: './past-orders.page.scss',
 })

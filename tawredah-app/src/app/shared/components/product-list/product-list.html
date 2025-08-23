@@ -1,4 +1,4 @@
-<div class="grid px-3">
+<div class="grid ">
   @for (prod of products(); track prod.id) {
   <div class="col-12 lg:col-6">
     <app-product-card-list [productData]="prod"></app-product-card-list>
@@ -12,5 +12,6 @@
 </div>
 </div>
 
-<p-paginator [rows]="rowsPerPage" [totalRecords]="totalCards" (onPageChange)="onPageChange($event)" [first]="first()"
-  class="no-bg-paginator" />
+
+
+  
