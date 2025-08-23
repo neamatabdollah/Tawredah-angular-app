@@ -10,6 +10,8 @@ export const roleActivatedGuard: CanActivateFn = (route, state) => {
   if (token === "true") {
     loginStore.setLogIn();
     console.log("Logged");
+    console.log(loginStore.loggedAccount());
+    
     return true;
   } else {
     loginStore.setLogOut();
