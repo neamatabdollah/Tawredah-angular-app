@@ -1,6 +1,5 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
-import { NavbarGeneralComponent } from '../../shared/components/navbar-general-component/navbar-general-component';
 
 interface Order {
   id: string;
