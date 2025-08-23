@@ -161,9 +161,9 @@
             background-color: var(--brand-primary-color);
             font-weight: 400 !important;
 
-            i {
-              // font-weight: 400 !important;
-            }
+            // i {
+            //   // font-weight: 400 !important;
+            // }
             &:hover {
               background-color: var(--brand-primary-color-hover);
             }
@@ -240,8 +240,6 @@
       .item-image {
         width: 177px !important;
         height: 120px !important;
-        img {
-        }
       }
       .item-details {
         padding: 2px;
