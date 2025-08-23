@@ -1,23 +1,26 @@
 <div class="supplier-container">
   <app-supplier-navbar [sidebarCollapsed]="sidebarCollapsed" [userName]="userName" [darkMode]="darkMode"
-    (sidebarToggled)="toggleSidebar()" (darkModeToggled)="toggleDarkMode()">
+    [mobileDrawerVisible]="mobileDrawerVisible" (sidebarToggled)="toggleSidebar()" (darkModeToggled)="toggleDarkMode()"
+    (mobileDrawerVisibleChange)="mobileDrawerVisible = $event" (mobileSidebarToggled)="toggleMobileDrawer($event)">
   </app-supplier-navbar>
 
-  <app-supplier-sidebar [collapsed]="sidebarCollapsed" (collapsedToggled)="sidebarCollapsed = $event">
+  <app-supplier-sidebar [collapsed]="sidebarCollapsed" [mobileDrawerVisible]="mobileDrawerVisible"
+    (collapsedToggled)="sidebarCollapsed = $event" (mobileDrawerVisibleChange)="mobileDrawerVisible = $event">
   </app-supplier-sidebar>
 
   <div class="main-content" [ngClass]="{'content-collapsed': sidebarCollapsed}">
-    <!-- Header -->
+    <div class="header flex justify-content-between align-items-center mb-4">
+      <div>
+        <h1 class="m-0">Dashboard</h1>
+        <span class="text-600">Welcome back, {{userName}}</span>
+      </div>
+    </div>
 
-
-    <!-- Dashboard Content -->
     <div class="grid p-fluid">
-      <!-- KPI Cards -->
       <div class="col-12 mb-4">
         <app-kpi-cards></app-kpi-cards>
       </div>
 
-      <!-- Charts Row -->
       <div class="col-12 md:col-8 mb-4">
         <app-sales-chart></app-sales-chart>
       </div>
@@ -25,7 +28,6 @@
         <app-product-distribution-chart></app-product-distribution-chart>
       </div>
 
-      <!-- Revenue & Products -->
       <div class="col-12 lg:col-6 mb-4">
         <app-revenue-chart></app-revenue-chart>
       </div>
@@ -33,7 +35,6 @@
         <app-top-products></app-top-products>
       </div>
 
-      <!-- Best Selling & Orders -->
       <div class="col-12 lg:col-6 mb-4">
         <app-best-selling-products></app-best-selling-products>
       </div>
@@ -41,7 +42,6 @@
         <app-recent-orders></app-recent-orders>
       </div>
 
-      <!-- Inventory & Customization -->
       <div class="col-12 lg:col-6 mb-4">
         <app-inventory-status></app-inventory-status>
       </div>
@@ -49,7 +49,6 @@
         <app-customization-requests></app-customization-requests>
       </div>
 
-      <!-- Recent Activity -->
       <div class="col-12">
         <app-recent-activity></app-recent-activity>
       </div>
