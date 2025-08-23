@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { WishlistPage } from './wishlist.page';
+import { NewRequestedCard } from './new-requested-card';
 
-describe('WishlistPage', () => {
-  let component: WishlistPage;
-  let fixture: ComponentFixture<WishlistPage>;
+describe('NewRequestedCard', () => {
+  let component: NewRequestedCard;
+  let fixture: ComponentFixture<NewRequestedCard>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [WishlistPage]
+      imports: [NewRequestedCard]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(WishlistPage);
+    fixture = TestBed.createComponent(NewRequestedCard);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

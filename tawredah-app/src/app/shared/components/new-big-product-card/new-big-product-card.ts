@@ -8,6 +8,7 @@ import { MessageService } from 'primeng/api';
 import { Toast } from 'primeng/toast';
 
 
+
 @Component({
   selector: 'app-new-big-product-card',
   imports: [CommonModule, UsdToEgpPipe, Toast],
@@ -72,6 +73,13 @@ export class NewBigProductCard {
     }
   }
 
+    private router = inject(Router);
+    
+  goToDetails(product:IProduct){
+    this.router.navigate(['/productDetails',product.id]);
+    console.log(product);
+    
+  }
 
   showContrast(summary: string, detail: string) {
     this._messageService.add({ severity: 'secondary', summary, detail });
