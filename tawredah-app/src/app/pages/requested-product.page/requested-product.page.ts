@@ -1,4 +1,4 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, effect, inject, OnInit } from '@angular/core';
 import { Counter } from "../../core/services/counter";
 import { CommonModule } from '@angular/common';
 import { MultiSelectModule } from 'primeng/multiselect';
@@ -11,7 +11,9 @@ import { RequestedCardComponent } from "../../shared/components/requested-card-c
 import { PaginatorModule, PaginatorState } from 'primeng/paginator';
 import { defineInjectable } from '@angular/core/primitives/di';
 import { Router } from '@angular/router';
-
+import { ProductsStore } from '../../core/store/products.store';
+import { IProduct } from '../../core/models/product';
+import { NewRequestedCard } from '../../shared/components/new-requested-card/new-requested-card';
 @Component({
   selector: 'app-requested-products.page',
   imports: [
@@ -23,12 +25,21 @@ import { Router } from '@angular/router';
     ButtonModule,
     RequestedCardComponent,
     PaginatorModule,
-  ],
+    NewRequestedCard
+],
 
   templateUrl: './requested-product.page.html',
-  styleUrl: './requested-product.page.css',
+  styleUrl: './requested-product.page.scss',
 })
 export class RequestedProductsPage implements OnInit {
+applySearch() {
+throw new Error('Method not implemented.');
+}
+onSearchChange($event: any) {
+throw new Error('Method not implemented.');
+}
+  private _productsStore = inject(ProductsStore);
+
 
   private router = inject(Router)
   // counter
@@ -47,36 +58,67 @@ export class RequestedProductsPage implements OnInit {
   // Products card
   items = [1, 2, 3, 4, 5, 6, 7, 8];
   private numberCounter = inject(Counter);
+searchInput: any;
+
+  constructor() {
+    effect(() => {
+      let prod = this._productsStore.products()
+      if (prod) {
+        this.productsByCategory = {
+          'Packaging': prod.filter(p => p.category.main === 'Packaging'),
+          'Fabrics & Clothing': prod.filter(p => p.category.main === 'Fabrics & Clothing'),
+          'Container': prod.filter(p => p.category.main === 'Container'),
+          'Crafting': prod.filter(p => p.category.main === 'Crafting')
+        };
+        console.log(this.productsByCategory);
+        
+      }
+    })
+  }
+
+get products() {
+  return (this.productsByCategory[this.selectedCategory] || []);
+}
+
+  selectCategory(category: string) {
+    this.selectedCategory = category;
+  }
 
   ngOnInit() {
     // Initialize the counter values with animation
     this.numberCounter.animateNumberSmooth(
       (value) => (this.productsMade = value),
       100,
-      1500
+      3000
     );
     this.numberCounter.animateNumberSmooth(
       (value) => (this.productsWaiting = value),
       500,
-      2000
+      3500
     );
     this.numberCounter.animateNumberSmooth(
       (value) => (this.factoriesHelping = value),
       20,
-      2500
+      4000
     );
-    // Initialize the categories
-    this.category = ['Packging', 'Glass', 'Plastics', 'Raw Materials'];
-    // Initialize Sort
-    this.sortOptions = [
-      'Trending',
-      'Upvotes: high to low',
-      'Upvotes: low to high',
-      'Most recent',
-      'Oldest',
-      'In production',
-    ];
   }
+
+categories = ['Container', 'Fabrics & Clothing', 'Packaging' , 'Crafting'];
+
+  selectedCategory = this.categories[0]; // default
+
+  productsByCategory: Record<string, IProduct[]> = {
+    'Container':[
+    ],
+    'Fabrics & Clothing': [
+    ],
+    'Packaging': [
+    ],
+    'Crafting': [
+    ]
+  };
+
+
   // Paginator
   // Initialize paginator state
   first: number = 0;
