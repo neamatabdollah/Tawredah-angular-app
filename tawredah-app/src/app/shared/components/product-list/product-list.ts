@@ -1,4 +1,4 @@
-import { Component, signal, Input, effect, inject, input } from '@angular/core';
+import { Component, signal, Input, effect, inject, input, output } from '@angular/core';
 import { ProductCardList } from '../product-card-list/product-card-list';
 import { PaginatorModule } from 'primeng/paginator';
 import { CommonModule } from '@angular/common';
@@ -14,13 +14,20 @@ import { IProduct } from '../../../core/models/product';
     ProductCardList,
     PaginatorModule,
     CommonModule,
-    PromoBannerComponent,
-  ],
+    PromoBannerComponent],
 })
 export class ProductListComponent {
   // @Input() showHeader = true;
   // @Input() showPromoBanner = true;
   products = input<IProduct[] | null>([]);
+  countToParent = output<string>();
+
+  constructor() {
+    effect(() => {
+      // this.productsCount.set();
+      this.countToParent.emit(this.products()?.length.toString() || "0");
+    })
+  }
 
   totalCards = 10;
   rowsPerPage = 16;

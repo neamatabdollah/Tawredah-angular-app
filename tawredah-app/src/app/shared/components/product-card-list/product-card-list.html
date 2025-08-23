@@ -13,9 +13,9 @@
               <h3 style="color: var(--primary-color)">{{productData()?.name}}</h3>
               <div class="flex align-items-center gap-1">
                 <i class="pi pi-star-fill text-sm" style="color: var(--brand-higlight-color)"></i> -->
-                <!-- <span class="text-sm" style="color: var(--primary-color)">{{productData()?.supplier?.rating}}</span> -->
-                <!-- <span class="text-xs" style="color: var(--secondary-color)">(1000+)</span> -->
-              <!-- </div>
+<!-- <span class="text-sm" style="color: var(--primary-color)">{{productData()?.supplier?.rating}}</span> -->
+<!-- <span class="text-xs" style="color: var(--secondary-color)">(1000+)</span> -->
+<!-- </div>
             </div>
             <p style="color: var(--secondary-color)">{{productData()?.description}}</p>
 
@@ -28,7 +28,7 @@
               }
             </div> -->
 
-            <!--
+<!--
             <div class="description-container mb-3" style="color: var(--secondary-color)">
               <p class="description-text m-0 line-height-3 text-sm">
                 This is a sample product description that should be limited to two lines.
@@ -36,7 +36,7 @@
               </p>
             </div> -->
 
-            <!-- <div class="flex justify-content-between align-items-end mt-3">
+<!-- <div class="flex justify-content-between align-items-end mt-3">
               <div class="flex align-items-center gap-2">
                 <span class="font-bold" style="color: var(--brand-primary-color)">{{productData()?.price?.unit}}</span>
                 <span class="line-through" style="color: var(--secondary-color)">499 EGP</span>
@@ -66,29 +66,37 @@
 
 <div class="fancy-card">
   <div class="card-image w-5">
-    <img [src]="productData()?.imageUrl" [alt]="productData()?.name" />
+    <img [src]="productData.imageUrl" [alt]="productData.name" />
 
   </div>
 
   <div class="py-3 px-4 w-full">
     <div class="card-info">
       <div class="flex align-items-center justify-content-between">
-        <h4>{{ productData()?.name }}</h4>
+        <h4>{{ productData.name }}</h4>
         <div>
-          <span class="rating-text pr-1">{{ productData()?.supplier?.rating }}</span>
+          <span class="rating-text pr-1">{{ productData.supplier.rating }}</span>
           <i class="pi pi-star-fill rating"></i>
         </div>
       </div>
       <p class="price mb-0">
-        ${{ productData()?.price?.discountTiers?.[0]?.minQty ?? '' }} - ${{ productData()?.price?.discountTiers?.[2]?.minQty ?? '' }}
+        {{ productData.price.discountTiers[0].minQty | usdToEgp }} -
+        {{ productData.price.discountTiers[2].minQty | usdToEgp }}
       </p>
-      <p class="info-small">Min. order {{productData()?.inventory?.moq}}</p>
+      <p class="info-small">Min. order {{productData.inventory.moq}}</p>
     </div>
     <div class="card-actions flex justify-content-between">
       <button class="btn-action px-4 py-2">Add to Cart</button>
-            <button class="btn-icon wishlist ml-auto">
+      <button class="btn-icon wishlist ml-auto" (click)="addToWishList()">
+        @if (isWished) {
+        <i class="pi pi-heart-fill"></i>
+        } @else {
         <i class="pi pi-heart"></i>
+        }
       </button>
     </div>
   </div>
+</div>
+<div class="card flex justify-center gap-2 ">
+  <p-toast class="mt-7" />
 </div>

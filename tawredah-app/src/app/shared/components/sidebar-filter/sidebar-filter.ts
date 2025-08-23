@@ -107,4 +107,9 @@ export class SidebarFilterComponent implements OnInit {
     document.querySelectorAll<HTMLInputElement>('input[type="checkbox"]').forEach(cb => cb.checked = false);
     this.filtersToParent.emit(this.filtersForm.value)
   }
+
+  ngOnDestroy() {
+    this.resetFilters();
+    window.removeEventListener('resize', () => this.checkScreen());
+  }
 }

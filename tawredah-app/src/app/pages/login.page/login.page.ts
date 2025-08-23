@@ -1,4 +1,4 @@
-import { Component, effect, inject, signal } from '@angular/core';
+import { AfterViewChecked, Component, effect, inject, signal } from '@angular/core';
 import { InputTextModule } from 'primeng/inputtext';
 import { FloatLabelModule } from 'primeng/floatlabel';
 import { FormBuilder, FormGroup, Validators, FormsModule } from '@angular/forms';
@@ -8,8 +8,9 @@ import { PasswordModule } from 'primeng/password';
 import { ButtonModule } from 'primeng/button';
 import { DividerModule } from 'primeng/divider';
 import { AuthService } from '../../core/services/auth.service';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { Tooltip } from 'primeng/tooltip';
+import { ToastModule } from 'primeng/toast';
 import { AnimateOnScrollModule } from 'primeng/animateonscroll';
 // import { UserStore } from '../../core/store/user.store';
 import { MessageService } from 'primeng/api';
@@ -22,7 +23,7 @@ import { ProductsService } from '../../core/services/products.service';
 import { IProduct } from '../../core/models/product';
 @Component({
   selector: 'app-login.page',
-  imports: [InputTextModule, FloatLabelModule, CommonModule, ReactiveFormsModule, FormsModule, Tooltip, PasswordModule, ButtonModule, DividerModule, AnimateOnScrollModule, Toast],
+  imports: [InputTextModule, FloatLabelModule, CommonModule, ToastModule, ReactiveFormsModule, FormsModule, Tooltip, PasswordModule, ButtonModule, DividerModule, AnimateOnScrollModule, Toast],
   templateUrl: './login.page.html',
   styleUrl: './login.page.css',
   providers: [MessageService]
@@ -31,13 +32,13 @@ import { IProduct } from '../../core/models/product';
 export class LoginPage {
   fb = inject(FormBuilder);
   private _router = inject(Router);
+  private _route = inject(ActivatedRoute);
   private _authService = inject(AuthService);
   // private _userStore = inject(UserStore);
   private _messageService = inject(MessageService)
   private _loginStore = inject(LoginStore)
   isForgetPass = signal(false)
   // emailForgetPass = signal<string>('');
-
   private _productsStore = inject(ProductsStore)
   private _productsService = inject(ProductsService)
 
@@ -66,6 +67,14 @@ export class LoginPage {
 
       // }
     })
+  }
+
+  ngAfterViewInit() {
+    this._route.queryParams.subscribe(params => {
+      if (params['message']) {
+        this.showContrast('Info', "You must be logged in to access that page.");
+      }
+    });
   }
 
   ngOnInit() {
@@ -109,6 +118,7 @@ export class LoginPage {
       localStorage.setItem("token", "true")
       this._loginStore.setLogIn()
       this._router.navigateByUrl('');
+
     })
   }
 
@@ -122,12 +132,13 @@ export class LoginPage {
         .then(res => {
           this._loginStore.setEmail(this.loginForm.value.email)
           console.log(this._loginStore.loggedAccount());
-
           this.showContrast("Success", "Login Successfully")
           localStorage.setItem("token", "true")
           localStorage.setItem("email", this.loginForm.value.email)
           this._loginStore.setLogIn()
-          this._router.navigateByUrl('');
+          setTimeout(() => {
+            this._router.navigateByUrl('');
+          }, 1000);
         })
         .catch(err => {
           if (err instanceof Error) {

@@ -1,4 +1,4 @@
-import { Component, output } from '@angular/core';
+import { Component, OnDestroy, output } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { InputGroup } from 'primeng/inputgroup';
 import { InputGroupAddonModule } from 'primeng/inputgroupaddon';
@@ -21,7 +21,7 @@ import { CommonModule } from '@angular/common';
   templateUrl: './search-bar.html',
   styleUrl: './search-bar.css',
 })
-export class SearchBar {
+export class SearchBar implements OnDestroy {
   images: string[] = [
     "https://images.unsplash.com/photo-1732928729959-2e8fdb5a5cd7?q=80&w=580&auto=format&fit=crop&ixlib=rb-4.1.0",
     "https://images.unsplash.com/photo-1660033572119-8ba516bda64b?q=80&w=580&auto=format&fit=crop&ixlib=rb-4.1.0",
@@ -36,11 +36,16 @@ export class SearchBar {
   ngOnInit() {
     this.intervalId = setInterval(() => {
       this.nextSlide();
-    }, 10000); // 10 seconds
+    }, 10000);
   }
 
   ngOnDestroy() {
-    clearInterval(this.intervalId);
+    this.searchInput = '';
+    this.searchToParent.emit('');
+
+    if (this.intervalId) {
+      clearInterval(this.intervalId);
+    }
   }
 
   nextSlide() {
@@ -63,6 +68,11 @@ export class SearchBar {
 
   onSearchChange(value: string): void {
     this.searchToParent.emit(this.searchInput);
+  }
 
+  onKeyPress(event: KeyboardEvent): void {
+    if (event.key === 'Enter') {
+      this.applySearch();
+    }
   }
 }

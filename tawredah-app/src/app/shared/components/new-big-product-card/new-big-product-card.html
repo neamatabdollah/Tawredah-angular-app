@@ -1,16 +1,8 @@
 <div class="fancy-card">
   <div class="card-image">
     <img [src]="product.imageUrl" [alt]="product.name" />
-<<<<<<< HEAD
-    <div class="overlay">
-      <!-- Only wishlist icon -->
-      <button class="btn-icon wishlist" (click)="addToWishList()">
-        <i class="pi pi-heart"></i>
-      </button>
-=======
     <div class="badge p-2">
       <span>Trending</span>
->>>>>>> 407a9bf9ff607708441504901a0863c932f626ff
     </div>
   </div>
 
@@ -30,15 +22,16 @@
     </div>
     <div class="card-actions flex justify-content-between">
       <button class="btn-action px-4 py-2">Add to Cart</button>
-      <button class="wishlist">
+      <button class="wishlist" (click)="addToWishList()">
+        @if (isWished) {
+        <i class="pi pi-heart-fill"></i>
+        } @else {
         <i class="pi pi-heart"></i>
+        }
       </button>
     </div>
   </div>
-<<<<<<< HEAD
 </div>
 <div class="card flex justify-center gap-2">
   <p-toast />
-=======
->>>>>>> 407a9bf9ff607708441504901a0863c932f626ff
 </div>

@@ -56,25 +56,19 @@ export class AuthService {
           personalPhoneNumber: user.phoneNumber || '',
           addresses: [
             {
-              id:'',
+              id: '',
               government: '',
               city: '',
               street: '',
               building: ''
             }
           ],
-<<<<<<< HEAD
+
           paymentMethods: [{
+            id: '',
             cardNumber: '',
             expiryDate: '',
             securityCode: '',
-=======
-          paymentMethods:[{
-            id:'',
-            cardNumber:'',
-            expiryDate:'',
-            securityCode:'',
->>>>>>> 407a9bf9ff607708441504901a0863c932f626ff
           }],
           avatarUrl: user.photoURL || '',
           role: 'user',

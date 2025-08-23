@@ -3,7 +3,6 @@ import { CommonModule } from '@angular/common';
 import { UsdToEgpPipe } from '../../pipes/usd-to-egp.pipe';
 import { UsersService } from '../../../core/services/user.service';
 import { LoginStore } from '../../../core/store/login.store';
-import { IProduct } from '../../../core/models/product';
 import { take } from 'rxjs';
 import { MessageService } from 'primeng/api';
 import { Toast } from 'primeng/toast';
@@ -23,10 +22,21 @@ export class NewBigProductCard {
   private token = localStorage.getItem("token");
   private email = localStorage.getItem("email")
   private _messageService = inject(MessageService)
+  isWished = false;
 
   constructor() {
     effect(() => {
+      if (this.token && this.email) {
+        const userId = this.userStore.loggedAccount()?.id;
+        const productId = this.product?.id;
 
+        if (!userId || !productId) return;
+
+        this.userService.get$(userId).pipe(take(1)).subscribe(user => {
+          const existingWishlist: string[] = user?.wishListProducts || [];
+          this.isWished = existingWishlist.includes(productId);
+        });
+      }
     })
   }
 
@@ -44,9 +54,11 @@ export class NewBigProductCard {
         if (existingWishlist.includes(productId)) {
           updatedWishlist = existingWishlist.filter(id => id !== productId);
           this.showContrast("Info", `${this.product.name} is removed from your wishlist`);
+          this.isWished = false;
         } else {
           updatedWishlist = [...existingWishlist, productId];
           this.showContrast("Info", `${this.product.name} is added to your wishlist`);
+          this.isWished = true;
         }
 
         this.userService.update(userId, { wishListProducts: updatedWishlist })
