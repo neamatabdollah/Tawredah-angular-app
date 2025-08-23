@@ -4,13 +4,13 @@ import {
   Input,
   Output,
   HostListener,
+  OnInit,
+  ElementRef,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { AvatarModule } from 'primeng/avatar';
 import { BadgeModule } from 'primeng/badge';
 import { ButtonModule } from 'primeng/button';
-import { MenuModule } from 'primeng/menu';
-import { MenuItem } from 'primeng/api';
 import { RouterModule, Router } from '@angular/router';
 
 @Component({
@@ -21,23 +21,26 @@ import { RouterModule, Router } from '@angular/router';
     AvatarModule,
     BadgeModule,
     ButtonModule,
-    MenuModule,
     RouterModule,
   ],
   templateUrl: './supplier-navbar.html',
   styleUrls: ['./supplier-navbar.css'],
 })
-export class SupplierNavbarComponent {
+export class SupplierNavbarComponent implements OnInit {
   @Input() sidebarCollapsed: boolean = false;
   @Input() userName: string = 'Supplier';
   @Input() userEmail: string = 'supplier@company.com';
   @Input() darkMode: boolean = false;
+  @Input() mobileDrawerVisible: boolean = false;
   @Output() sidebarToggled = new EventEmitter<void>();
+  @Output() mobileSidebarToggled = new EventEmitter<boolean>();
   @Output() darkModeToggled = new EventEmitter<void>();
   @Output() themeChanged = new EventEmitter<string>();
+  @Output() mobileDrawerVisibleChange = new EventEmitter<boolean>();
 
   companyName = 'ABC Manufacturing';
   isCompanyDropdownOpen = false;
+  isNotificationsMenuOpen = false;
   currentSubmenu: string | null = null;
   currentTheme = 'light';
 
@@ -56,56 +59,73 @@ export class SupplierNavbarComponent {
       icon: 'pi-exclamation-triangle',
       severity: 'warning',
     },
-  ];
-
-  notificationItems: MenuItem[] = [
     {
-      label: 'Notifications',
-      items: [
-        {
-          template: 'notificationItem',
-          data: this.notifications[0],
-        },
-        {
-          template: 'notificationItem',
-          data: this.notifications[1],
-        },
-        {
-          separator: true,
-        },
-        {
-          label: 'View All Notifications',
-          icon: 'pi pi-list',
-        },
-      ],
+      title: 'Payment Received',
+      message: 'Payment for order #12345 has been received',
+      time: '3 days ago',
+      icon: 'pi-credit-card',
+      severity: 'success',
     },
   ];
 
-  constructor(private router: Router) {}
+  constructor(private router: Router, private elementRef: ElementRef) {}
+
+  ngOnInit() {
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme === 'dark') {
+      this.applyDarkMode(true);
+    } else if (savedTheme === 'light') {
+      this.applyDarkMode(false);
+    } else {
+      const prefersDark = window.matchMedia(
+        '(prefers-color-scheme: dark)'
+      ).matches;
+      this.applyDarkMode(prefersDark);
+    }
+  }
 
   get unreadNotifications(): number {
     return this.notifications.length;
-  }
-
-  getSubmenuTitle(): string {
-    switch (this.currentSubmenu) {
-      case 'appearance':
-        return 'Appearance';
-      case 'settings':
-        return 'Settings';
-      case 'help':
-        return 'Help & Support';
-      default:
-        return '';
-    }
   }
 
   toggleSidebar() {
     this.sidebarToggled.emit();
   }
 
-  toggleDarkMode() {
+  toggleMobileSidebar() {
+    const newState = !this.mobileDrawerVisible;
+    this.mobileDrawerVisibleChange.emit(newState);
+    this.mobileSidebarToggled.emit(newState);
+  }
+
+  toggleNotificationsMenu(event: Event) {
+    event.stopPropagation();
+    this.isNotificationsMenuOpen = !this.isNotificationsMenuOpen;
+  }
+
+  viewAllNotifications() {
+    this.router.navigate(['/notifications']);
+    this.isNotificationsMenuOpen = false;
+  }
+
+  toggleTheme() {
+    this.darkMode = !this.darkMode;
+    this.applyDarkMode(this.darkMode);
     this.darkModeToggled.emit();
+    localStorage.setItem('theme', this.darkMode ? 'dark' : 'light');
+  }
+
+  applyDarkMode(isDark: boolean) {
+    this.darkMode = isDark;
+    const element = document.documentElement;
+
+    if (isDark) {
+      element.classList.add('my-add-dark');
+      element.setAttribute('data-theme', 'dark');
+    } else {
+      element.classList.remove('my-add-dark');
+      element.setAttribute('data-theme', 'light');
+    }
   }
 
   toggleCompanyDropdown(event: Event) {
@@ -116,36 +136,51 @@ export class SupplierNavbarComponent {
     }
   }
 
-  openSubmenu(submenu: string) {
-    event?.stopPropagation();
-    this.currentSubmenu = submenu;
-  }
-
-  goBackToMainMenu() {
-    this.currentSubmenu = null;
-  }
-
-  setTheme(theme: string) {
-    this.currentTheme = theme;
-    this.themeChanged.emit(theme);
-  }
-
-  navigateTo(path: string) {
-    this.router.navigate([path]);
-    this.isCompanyDropdownOpen = false;
-    this.currentSubmenu = null;
-  }
-
   logout() {
-    // Add your logout logic here
     console.log('Logout clicked');
     this.isCompanyDropdownOpen = false;
     this.currentSubmenu = null;
   }
 
-  // Close dropdown when clicking outside
   @HostListener('document:click', ['$event'])
   onDocumentClick(event: Event) {
+    const target = event.target as HTMLElement;
+    const notificationMenu =
+      this.elementRef.nativeElement.querySelector('.notification-menu');
+    const notificationBtn =
+      this.elementRef.nativeElement.querySelector('.notification-btn');
+    const companyDropdown = this.elementRef.nativeElement.querySelector(
+      '.company-dropdown-container'
+    );
+
+    // إغلاق قائمة الشركة عند النقر خارجها
+    if (
+      this.isCompanyDropdownOpen &&
+      companyDropdown &&
+      !companyDropdown.contains(target)
+    ) {
+      this.isCompanyDropdownOpen = false;
+      this.currentSubmenu = null;
+    }
+
+    // إغلاق قائمة الإشعارات عند النقر خارجها
+    if (
+      this.isNotificationsMenuOpen &&
+      notificationMenu &&
+      notificationBtn &&
+      !notificationBtn.contains(target) &&
+      !notificationMenu.contains(target)
+    ) {
+      this.isNotificationsMenuOpen = false;
+    }
+  }
+
+  @HostListener('document:keydown.escape')
+  onEscapeKey() {
+    if (this.isNotificationsMenuOpen) {
+      this.isNotificationsMenuOpen = false;
+    }
+
     if (this.isCompanyDropdownOpen) {
       this.isCompanyDropdownOpen = false;
       this.currentSubmenu = null;
