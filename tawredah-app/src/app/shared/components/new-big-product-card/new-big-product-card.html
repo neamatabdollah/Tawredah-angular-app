@@ -1,11 +1,8 @@
 <div class="fancy-card">
   <div class="card-image">
-    <img [src]="product.imageUrl[0]" [alt]="product.name" (click)="goToDetails(product)"/>
-    <div class="overlay">
-      <!-- Only wishlist icon -->
-      <button class="btn-icon wishlist">
-        <i class="pi pi-heart"></i>
-      </button>
+    <img [src]="product.imageUrl[0]" [alt]="product.name" />
+    <div class="badge p-2">
+      <span>Trending</span>
 
     </div>
   </div>
