@@ -28,14 +28,35 @@ export class NotificationsPage {
       title: 'New Discount',
       message: 'Get 20% off your next purchase.',
       time: 'Yesterday',
-      read: true,
+      read: false,
     },
     {
       id: 3,
       title: 'Welcome!',
       message: 'Thanks for joining Tawredah!',
       time: '2 days ago',
-      read: false,
+      read: true,
+    },
+    {
+      id: 4,
+      title: 'Order Delivered',
+      message: 'Your order #12345 has been delivered successfully.',
+      time: '3 days ago',
+      read: true,
+    },
+    {
+      id: 5,
+      title: 'Password Changed',
+      message: 'Your account password was updated recently.',
+      time: '5 days ago',
+      read: true,
+    },
+    {
+      id: 6,
+      title: 'New Product Alert',
+      message: 'Check out our latest arrivals in electronics.',
+      time: '1 week ago',
+      read: true,
     },
   ];
 
