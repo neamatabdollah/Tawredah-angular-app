@@ -3,17 +3,10 @@ import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
 import { ButtonModule } from 'primeng/button';
-import { NavbarGeneralComponent } from '../../shared/components/navbar-general-component/navbar-general-component';
-import { ProductCardComponent } from '../../shared/components/product-card/product-card.component';
 
 @Component({
   selector: 'app-wishlist.page',
-  imports: [
-    CommonModule,
-    RouterModule,
-    FormsModule,
-    ButtonModule,
-  ],
+  imports: [CommonModule, RouterModule, FormsModule, ButtonModule],
   templateUrl: './wishlist.page.html',
   styleUrl: './wishlist.page.scss',
 })

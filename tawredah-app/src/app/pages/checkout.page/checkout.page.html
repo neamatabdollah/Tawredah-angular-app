@@ -201,15 +201,15 @@
         <h3>Order Summary</h3>
         <div class="summary-item">
           <span>Subtotal</span>
-          <span>{{ getSubtotal() | currency : "USD" }}</span>
+          <span>{{ getSubtotal() | currency : "EGP" }}</span>
         </div>
         <div class="summary-item">
           <span>Shipping</span>
-          <span>{{ shippingPrice | currency : "USD" }}</span>
+          <span>{{ shippingPrice | currency : "EGP" }}</span>
         </div>
         <div class="summary-item total">
           <span>Total</span>
-          <span>{{ getTotal() | currency : "USD" }}</span>
+          <span>{{ getTotal() | currency : "EGP" }}</span>
         </div>
         <div class="btn-container">
           <button

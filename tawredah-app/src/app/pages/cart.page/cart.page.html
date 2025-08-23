@@ -92,7 +92,7 @@
             <div class="option-details">
               <div class="option-main">
                 <span class="company">{{ option.name }}</span>
-                <span class="price">{{ option.price | currency : "USD" }}</span>
+                <span class="price">{{ option.price | currency : "EGP" }}</span>
               </div>
               <div class="option-sub">
                 <span class="stars">⭐ {{ option.rating }}</span>
@@ -121,15 +121,15 @@
         <h3>Order Summary</h3>
         <div class="summary-item">
           <span>Subtotal</span>
-          <span>{{ getSubtotal() | currency : "USD" }}</span>
+          <span>{{ getSubtotal() | currency : "EGP" }}</span>
         </div>
         <div class="summary-item">
           <span>Shipping</span>
-          <span>{{ shippingCost | currency : "USD" }}</span>
+          <span>{{ shippingCost | currency : "EGP" }}</span>
         </div>
         <div class="summary-item total">
           <span>Total</span>
-          <span>{{ getTotal() | currency : "USD" }}</span>
+          <span>{{ getTotal() | currency : "EGP" }}</span>
         </div>
         <button
           type="button"
