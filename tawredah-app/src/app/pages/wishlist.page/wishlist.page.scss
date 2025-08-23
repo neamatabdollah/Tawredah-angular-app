@@ -74,7 +74,7 @@
   .wishlist-items {
     display: flex;
     flex-wrap: wrap;
-    width: 100%;
+    width: 80%;
     margin: auto;
     gap: 1.5rem;
     justify-content: space-around;
@@ -91,7 +91,7 @@
       transition: opacity 0.3s ease, transform 0.3s ease;
 
       /* Blurred background effect */
-      background: rgba(255, 255, 255, 0.2); // transparent glass effect
+      background: rgba(255, 255, 255, 0.2);
       backdrop-filter: blur(4px);
       -webkit-backdrop-filter: blur(4px);
 
@@ -104,26 +104,38 @@
       }
 
       .item-image {
+        width: 240px;
+        height: 180px;
         padding: 0;
+        overflow: hidden; // hides the rest of the image
+
         img {
-          width: 300px;
-          height: 285px;
+          width: 100%;
+          height: 100%;
           object-fit: cover;
+          object-position: center; // focuses on the middle
           border-radius: 1rem 1rem 0 0;
         }
       }
 
       .item-details {
-        padding: 20px;
+        padding: 15px;
+        width: 100%;
 
         h3 {
-          font-size: 24px;
+          font-size: 20px;
           color: var(--primary-color);
+          display: -webkit-box; /* make it a flexible box */
+          -webkit-line-clamp: 1; /* limit to 1 lines */
+          line-clamp: 1; /* standard property for compatibility */
+          -webkit-box-orient: vertical; /* set vertical layout */
+          overflow: hidden; /* hide extra text */
+          text-overflow: ellipsis;
         }
 
         .price {
-          font-size: 20px;
-          font-weight: 600;
+          font-size: 14px;
+          // font-weight: 600;
           color: var(--secondary-color);
           margin-bottom: 0.95rem;
         }
@@ -147,6 +159,11 @@
 
           .add-btn {
             background-color: var(--brand-primary-color);
+            font-weight: 400 !important;
+
+            // i {
+            //   // font-weight: 400 !important;
+            // }
             &:hover {
               background-color: var(--brand-primary-color-hover);
             }
@@ -215,34 +232,42 @@
 
   .wishlist-items {
     margin-top: 2rem !important;
+    width: 90%;
 
     .wishlist-item {
       width: 30% !important;
 
       .item-image {
-        img {
-          width: 220px !important;
-          height: 220px !important;
-        }
+        width: 177px !important;
+        height: 120px !important;
       }
       .item-details {
-        padding: 5px;
+        padding: 2px;
 
         h3 {
-          font-size: 18px !important;
-          height: 46px !important;
+          font-size: 16px !important;
+          // height: 46px !important;
         }
 
         .price {
-          font-size: 16px;
+          font-size: 12px !important;
         }
         .actions {
-          gap: 5px;
+          gap: 3px;
           .add-btn {
-            font-size: 14px !important;
+            font-size: 10px !important;
+            i {
+              margin-right: -5px;
+              font-size: 10px !important;
+            }
           }
-          .remove-btn {
-            padding: 0.4rem !important;
+
+          .add-btn {
+            padding: 4px !important;
+          }
+
+          button.remove-btn {
+            padding: 2px 0 !important;
           }
         }
       }
@@ -286,12 +311,15 @@
 
       .item-image {
         // padding: 0;
+        width: 140px !important;
+        height: 120px !important;
+        border-radius: 1rem 0 0 1rem !important;
+
         img {
           display: block;
-          width: 150px !important;
-          height: 160px !important;
+
           // object-fit: cover;
-          border-radius: 1rem 0 0 1rem !important;
+          // border-radius: 1rem 0 0 1rem !important;
         }
       }
 
@@ -299,12 +327,19 @@
         width: 90% !important;
         h3 {
           font-size: 16px !important;
-          height: auto !important;
+          // height: auto !important;
         }
         .price {
-          font-size: 14px !important;
+          font-size: 12px !important;
         }
         .actions {
+          .add-btn {
+            font-size: 12px !important;
+            i {
+              margin-right: 0;
+              font-size: 12px !important;
+            }
+          }
           .remove-btn {
             color: var(--background-error) !important;
             background-color: transparent !important;

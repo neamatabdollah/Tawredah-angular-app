@@ -29,7 +29,7 @@ export class CartPage {
       id: 'fxEf5ru2UJIu8cqEowtU',
       name: 'Bamboo jar',
       price: {
-        currency: 'USD',
+        currency: 'EGP',
         discountTiers: [
           {
             minQty: 250,
@@ -60,7 +60,7 @@ export class CartPage {
       id: 'LaGqOE1YAPHmmjHyNL69',
       name: 'Bead Assortment Kit',
       price: {
-        currency: 'USD',
+        currency: 'EGP',
         discountTiers: [
           {
             minQty: 100,
@@ -91,7 +91,7 @@ export class CartPage {
       id: '0FmYHvnoQfWWC4w8CsC3',
       name: 'Bottle of cologne',
       price: {
-        currency: 'USD',
+        currency: 'EGP',
         discountTiers: [
           {
             minQty: 250,
@@ -140,7 +140,7 @@ export class CartPage {
     {
       id: 'ShipFast',
       name: 'ShipFast Couriers',
-      price: 5,
+      price: 50,
       rating: 4.0,
       time: '1–2 days',
       badge: 'Fastest',
@@ -148,7 +148,7 @@ export class CartPage {
     {
       id: 'EcoShip',
       name: 'EcoShip Logistics',
-      price: 4,
+      price: 55,
       rating: 4.5,
       time: '3–5 days',
       badge: 'Cheapest',
@@ -156,7 +156,7 @@ export class CartPage {
     {
       id: 'SwiftPost',
       name: 'SwiftPost',
-      price: 6,
+      price: 60,
       rating: 3.0,
       time: '2–4 days',
       badge: '',

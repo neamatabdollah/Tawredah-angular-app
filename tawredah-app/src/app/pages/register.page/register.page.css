@@ -29,18 +29,6 @@ input {
   max-width: 250px;
 }
 
-@media (max-width:768px) {
-  .password-error {
-    max-width: 320px;
-  }
-}
-
-@media (max-width:412px) {
-  .password-error {
-    max-width: 250px;
-  }
-}
-
 .address-container {
   border: 0.5px solid rgb(212, 207, 207);
   padding: 15px 10px 0 10px;
@@ -62,7 +50,7 @@ input {
 
 .scroll {
   padding-inline: 1rem;
-  max-height: 33rem;
+  max-height: 23rem;
 }
 
 .scroll::-webkit-scrollbar {
@@ -109,12 +97,6 @@ b:hover {
   padding: 0.5rem;
   border-radius: 50%;
   background-color: rgba(255, 255, 255, 0.5);
-}
-
-@media (max-width: 412px) {
-  .navigator-btn {
-    scale: 0.75;
-  }
 }
 
 .navigator-btn:hover {
@@ -194,7 +176,21 @@ b:hover {
   /* transition: 0.5s ease-in-out; */
 }
 
-@media (max-width: 412px) {
+@media (max-width:768px) {
+  .password-error {
+    max-width: 320px;
+  }
+}
+
+@media (max-width:412px) {
+  .password-error {
+    max-width: 250px;
+  }
+
+  .navigator-btn {
+    scale: 0.75;
+  }
+
   .register-page {
     width: 100%;
     padding: 0;
@@ -225,8 +221,8 @@ b:hover {
     display: none;
   }
 
-  form{
+  form {
     justify-content: space-between;
   }
-  
+
 }
