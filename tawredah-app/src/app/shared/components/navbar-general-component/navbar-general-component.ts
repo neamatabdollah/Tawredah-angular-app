@@ -33,65 +33,13 @@ export class NavbarGeneralComponent {
       menuName: 'MarketPlace',
       link: '/requested-products',
       icon: 'pi pi-box',
-
-      //     { name: 'Home', menuName: 'Home', link: '/main', icon: 'pi pi-home' },
-      //     {
-      //       name: 'Search',
-      //       menuName: 'Search',
-      //       link: '/main/search',
-      //       icon: 'pi pi-search',
     },
-    // {
-    //   name: 'Services',
-    //   menuName: 'Services',
-    //   link: '/services',
-    //   icon: 'pi pi-info-circle',
-    // },
-
-    // {
-    //   name: '',
-    //   menuName: '',
-    //   link: '/main/wishlist',
-    //   icon: 'pi pi-heart',
-    // },
-    // {
-    //   name: '',
-    //   menuName: '',
-    //   link: '/main/cart',
-    //   icon: 'pi pi-shopping-cart',
-    // },
-    // {
-    //   name: '',
-    //   menuName: '',
-    //   link: '/main/notifications',
-    //   icon: 'pi pi-bell',
-    // },
-    // =======
-    //     {
-    //       name: 'Wishlist',
-    //       menuName: 'Wishlist',
-    //       link: '/main/wishlist',
-    //       icon: 'pi pi-heart',
-    //     },
-    //     {
-    //       name: 'Cart',
-    //       menuName: 'Cart',
-    //       link: '/main/cart',
-    //       icon: 'pi pi-shopping-cart',
-    //     },
-    //     {
-    //       name: 'MarketPlace',
-    //       menuName: 'MarketPlace',
-    //       link: '/main/requested-products',
-    //       icon: 'pi pi-box',
-    //     },
-    //     {
-    //       name: 'Notifications',
-    //       menuName: '',
-    //       link: '/main/notifications',
-    //       icon: 'pi pi-bell',
-    //     },
-    // { name: '', menuName: 'Settings', link: '/settings', icon: 'pi pi-cog' },
+    {
+      name: 'Orders',
+      menuName: 'Orders',
+      link: '/pastorders',
+      icon: 'pi pi-clone',
+    },
     { name: 'Login', menuName: 'Login', link: '/login', icon: 'pi pi-sign-in' },
     {
       name: 'Register',
@@ -130,26 +78,6 @@ export class NavbarGeneralComponent {
   }
 
   get filteredMobileNavItems() {
-    // if (this.isTabletOrMobile && this.isLoggedIn) {
-    //   // Remove login & register, add profile
-    //   return [
-    //     ...this.mainNavItems,
-    //     // {
-    //     //   name: 'Profile',
-    //     //   menuName: 'Profile',
-    //     //   link: '/main/profile',
-    //     //   icon: 'pi pi-user',
-    //     // },
-    //     // {
-    //     //   name: 'Logout',
-    //     //   menuName: 'Profile',
-    //     //   link: '/main/profile',
-    //     //   icon: 'pi pi-sign-out',
-    //     // },
-    //   ];
-    // }
-    // return this.allNavItems;
-
     if (this.isTabletOrMobile) {
       if (this.isLoggedIn) {
         return [
@@ -160,8 +88,13 @@ export class NavbarGeneralComponent {
             link: '/requested-products',
             icon: 'pi pi-box',
           },
+          {
+            name: 'Orders',
+            link: '/pastorders',
+            icon: 'pi pi-clone',
+          },
           { name: 'Profile', link: '/profile', icon: 'pi pi-user' },
-          { name: 'Logout', link: '', icon: 'pi pi-sign-out' }, // هيشتغل onclick
+          { name: 'Logout', link: '', icon: 'pi pi-sign-out' },
         ];
       } else {
         return [
@@ -176,28 +109,11 @@ export class NavbarGeneralComponent {
           { name: 'Register', link: '/register', icon: 'pi pi-user-plus' },
         ];
       }
-      //     if (this.isTabletOrMobile && this.isLoggedIn) {
-      //       // Remove login & register, add profile
-      //       return [
-      //         ...this.mainNavItems,
-      //         {
-      //           name: 'Profile',
-      //           menuName: 'Profile',
-      //           link: '/main/profile',
-      //           icon: 'pi pi-user',
-      //         },
-      //       ];
     }
     return this.mainNavItems;
   }
 
   toggleTheme() {
-    // this.isDarkMode = !this.isDarkMode;
-    // const navbar = document.querySelector('.navbar');
-    // if (navbar) {
-    //   navbar.classList.toggle('dark', this.isDarkMode);
-    // }
-
     const element = document.querySelector('html');
     if (element) {
       element.classList.toggle('my-add-dark');
