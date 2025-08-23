@@ -1,8 +1,10 @@
 import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
+import { Component, effect, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { RouterModule } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
 import { ButtonModule } from 'primeng/button';
+import { IProduct } from '../../core/models/product';
+import { ProductsStore } from '../../core/store/products.store';
 
 @Component({
   selector: 'app-wishlist.page',
@@ -11,56 +13,148 @@ import { ButtonModule } from 'primeng/button';
   styleUrl: './wishlist.page.scss',
 })
 export class WishlistPage {
+  private _productsStore = inject(ProductsStore);
+  products = signal<IProduct[]>([]);
   wishlistItems: any[] = [
     {
-      id: 1,
-      name: 'Small Shipping Boxes',
-      price: 30,
-      image: 'https://m.media-amazon.com/images/I/71JH1di0GvL.jpg',
+      id: 'fxEf5ru2UJIu8cqEowtU',
+      name: 'Bamboo jar',
+      price: {
+        currency: 'EGP',
+        discountTiers: [
+          {
+            minQty: 250,
+            percent: 5,
+          },
+          {
+            minQty: 500,
+            percent: 10,
+          },
+          {
+            minQty: 1250,
+            percent: 15,
+          },
+        ],
+        unit: 12.5,
+      },
+      imageUrl: [
+        'https://plus.unsplash.com/premium_photo-1661574818276-b71ad88fbd9c?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
+      ],
+      supplier: {
+        id: 'supp-5006',
+        name: 'Supplier 7',
+        rating: 4,
+      },
+      selectedTierIndex: 0,
     },
     {
-      id: 2,
-      name: 'Ceramic Scented Candle Cup',
-      price: 150,
-      image:
-        'https://image.made-in-china.com/2f0j00wuWqcByMiKbS/Creative-Ceramic-Scented-Candle-Cups.jpg',
+      id: 'LaGqOE1YAPHmmjHyNL69',
+      name: 'Bead Assortment Kit',
+      price: {
+        currency: 'EGP',
+        discountTiers: [
+          {
+            minQty: 100,
+            percent: 5,
+          },
+          {
+            minQty: 300,
+            percent: 10,
+          },
+          {
+            minQty: 500,
+            percent: 15,
+          },
+        ],
+        unit: 12.5,
+      },
+      imageUrl: [
+        'https://images.unsplash.com/photo-1633060395373-75fdc9d1a734?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
+      ],
+      supplier: {
+        id: 'supp-8051',
+        name: 'Supplier 51',
+        rating: 4.6,
+      },
+      selectedTierIndex: 1,
     },
     {
-      id: 3,
-      name: 'Flower Candle Cup',
-      price: 200,
-      image:
-        'https://i.pinimg.com/736x/5c/06/a6/5c06a60d96cb578b270fb0b1a9ca37f5.jpg',
+      id: '0FmYHvnoQfWWC4w8CsC3',
+      name: 'Bottle of cologne',
+      price: {
+        currency: 'EGP',
+        discountTiers: [
+          {
+            minQty: 250,
+            percent: 5,
+          },
+          {
+            minQty: 500,
+            percent: 10,
+          },
+          {
+            minQty: 1250,
+            percent: 15,
+          },
+        ],
+        unit: 7.36,
+      },
+      imageUrl: [
+        'https://plus.unsplash.com/premium_photo-1679064287763-0d05bc80f1a3?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
+      ],
+      supplier: {
+        id: 'supp-50010',
+        name: 'Supplier 11',
+        rating: 3.6,
+      },
+      selectedTierIndex: 2,
     },
     {
-      id: 4,
-      name: 'Flower Candle Cup',
-      price: 200,
-      image:
-        'https://i.pinimg.com/736x/5c/06/a6/5c06a60d96cb578b270fb0b1a9ca37f5.jpg',
-    },
-    {
-      id: 5,
-      name: 'Flower Candle Cup',
-      price: 200,
-      image:
-        'https://i.pinimg.com/736x/5c/06/a6/5c06a60d96cb578b270fb0b1a9ca37f5.jpg',
+      id: '6LgDcpDYK3y1qdXoVk94',
+      name: 'Cosmetics dispenser',
+      price: {
+        currency: 'EGP',
+        discountTiers: [
+          {
+            minQty: 250,
+            percent: 5,
+          },
+          {
+            minQty: 500,
+            percent: 10,
+          },
+          {
+            minQty: 1250,
+            percent: 15,
+          },
+        ],
+        unit: 11.21,
+      },
+      imageUrl: [
+        'https://plus.unsplash.com/premium_photo-1661595019887-54e67f27ede3?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
+      ],
+      supplier: {
+        id: 'supp-5028',
+        name: 'Middle East Glass Manufacturing Co. (MEG Sadat)',
+        rating: 4.6,
+      },
+      selectedTierIndex: 0,
     },
   ];
 
+  constructor() {
+    effect(() => {
+      let storeProduct = this._productsStore.products();
+      if (storeProduct) {
+        this.products.set(storeProduct);
+      }
+      console.log(this.products());
+    });
+  }
+
   ngOnInit(): void {}
 
-  // addToCart(item: any): void {
-  //   // Add to cart logic
-  //   console.log('Adding to cart:', item);
-  //   // Call CartService here
-  // }
-
   removeFromWishlist(itemId: number): void {
-    // this.wishlistItems = this.wishlistItems.filter(
-    //   (item) => item.id !== itemId
-    // );
-
     const element = document.getElementById(`wishlist-item-${itemId}`);
     if (element) {
       element.classList.add('removing'); // add fade-out class
@@ -70,12 +164,23 @@ export class WishlistPage {
         );
       }, 300); // wait for animation to finish before removing
     }
+  }
 
-    // localStorage.setItem('wishlist', JSON.stringify(this.wishlistItems));
+  getPriceRange(item: any): { min: number; max: number } {
+    const unit = item.price.unit;
+    const discounts = item.price.discountTiers.map(
+      (t: any) => unit - (unit * t.percent) / 100
+    );
 
-    // If no items left, reset the initialized flag
-    // if (this.wishlistItems.length === 0) {
-    //   localStorage.removeItem('wishlistInitialized');
-    // }
+    const min = Math.min(...discounts);
+    const max = unit; // original price without discount
+    return { min, max };
+  }
+
+  private router = inject(Router);
+
+  goToDetails(product: IProduct) {
+    this.router.navigate(['/productDetails', product.id]);
+    console.log(product);
   }
 }

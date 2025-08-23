@@ -31,11 +31,18 @@
       data-aos-easing="ease-in-out"
     >
       <div class="item-image">
-        <img [src]="item.image" [alt]="item.name" />
+        <img [src]="item.imageUrl" [alt]="item.name" />
       </div>
       <div class="item-details">
         <h3>{{ item.name }}</h3>
-        <p class="price">{{ item.price | currency : "EGP" }}</p>
+        <!-- <p class="price">{{ item.price | currency : "EGP" }}</p> -->
+
+        <div class="price">
+          {{ getPriceRange(item).min | number : "1.2-2" | currency : "EGP" }}
+          –
+          {{ getPriceRange(item).max | number : "1.2-2" | currency : "EGP" }}
+        </div>
+
         <div class="actions">
           <button
             pButton
@@ -43,7 +50,7 @@
             label="View Details"
             icon="pi pi-info-circle"
             class="add-btn"
-            routerLink="/productDetails"
+            (click)="goToDetails(item)"
           ></button>
           <button
             pButton
