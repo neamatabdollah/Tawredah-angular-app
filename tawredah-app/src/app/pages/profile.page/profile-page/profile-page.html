@@ -4,10 +4,10 @@
     <div class="flex flex-column justify-content-center align-items-center pt-3">
         <div class="avatar-container">
             <div>
+         <div class="flex justify-content-center align-items-center">
             <img [src]="getAvatarUrl()" class="object-cover profile-img" alt="avatar" />
-
             </div>
-
+            </div>
             <!-- Avatar change controls -->
             @if (isEditing) {
             <div class="">
@@ -15,7 +15,7 @@
                 <button pButton type="button" icon="pi pi-camera" class="p-button-rounded p-button-info avatar-controls"
                     (click)="startAvatarChange()" pTooltip="Change photo" tooltipPosition="top"></button>
                 } @else {
-                <div class="avatar-edit-controls">
+                <div class="avatar-edit-controls pt-3">
                     <p-fileUpload mode="basic" name="avatar" accept="image/*" chooseLabel="Upload New"
                         (onSelect)="onAvatarUpload($event)" class="mr-2"></p-fileUpload>
                     <button pButton type="button" icon="pi pi-times" class="p-button-rounded p-button-danger ml-2"
@@ -38,7 +38,7 @@
         </div>
     </div>
     <!-- Personal Info -->
-    <div class="w-full max-w-xl bg-white shadow-md rounded-lg container-fluid">
+    <div class="w-full max-w-xl  shadow-md rounded-lg container-fluid">
 
         <form [formGroup]="profileForm" class="space-y-4 grid">
             <div class="col-12 md:col-6 p-5 left-info">

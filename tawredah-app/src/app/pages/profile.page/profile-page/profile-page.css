@@ -171,6 +171,9 @@ transform: scale(1.2);
   margin: auto;
   border-radius: 12px;
   margin: 20px auto;
+       background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px)
 }
 
 .profile-container {
