@@ -11,7 +11,7 @@ interface Order {
 }
 @Component({
   selector: 'app-past-orders.page',
-  imports: [CommonModule, NavbarGeneralComponent],
+  imports: [CommonModule],
   templateUrl: './past-orders.page.html',
   styleUrl: './past-orders.page.scss',
 })
@@ -26,21 +26,21 @@ export class PastOrdersPage implements OnInit {
         date: new Date('2025-07-10'),
         status: 'Delivered',
         itemsCount: 3,
-        total: 120,
+        total: 1200,
       },
       {
         id: 'B456',
         date: new Date('2025-06-21'),
         status: 'Cancelled',
         itemsCount: 1,
-        total: 40,
+        total: 1400,
       },
       {
         id: 'C789',
         date: new Date('2025-05-15'),
         status: 'Pending',
         itemsCount: 5,
-        total: 200,
+        total: 2000,
       },
     ];
   }

@@ -3,6 +3,7 @@
     <img [src]="product.imageUrl[0]" [alt]="product.name" />
     <div class="badge p-2">
       <span>Trending</span>
+
     </div>
   </div>
 
@@ -20,11 +21,9 @@
       </p>
       <p class="info-small">Min. order {{product.inventory.moq}}</p>
     </div>
-    <div class="card-actions flex justify-content-between">
-      <button class="btn-action px-4 py-2">Add to Cart</button>
-      <button class="wishlist">
-        <i class="pi pi-heart"></i>
-      </button>
+    <div class="card-actions">
+      <button class="btn-action px-4 py-2" (click)="goToDetails(product)">Add to Cart</button>
+
     </div>
   </div>
 </div>
