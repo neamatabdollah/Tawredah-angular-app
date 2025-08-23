@@ -159,6 +159,11 @@
 
           .add-btn {
             background-color: var(--brand-primary-color);
+            font-weight: 400 !important;
+
+            i {
+              // font-weight: 400 !important;
+            }
             &:hover {
               background-color: var(--brand-primary-color-hover);
             }
@@ -227,34 +232,44 @@
 
   .wishlist-items {
     margin-top: 2rem !important;
+    width: 90%;
 
     .wishlist-item {
       width: 30% !important;
 
       .item-image {
+        width: 177px !important;
+        height: 120px !important;
         img {
-          width: 220px !important;
-          height: 220px !important;
         }
       }
       .item-details {
-        padding: 5px;
+        padding: 2px;
 
         h3 {
-          font-size: 18px !important;
+          font-size: 16px !important;
           // height: 46px !important;
         }
 
         .price {
-          font-size: 12px;
+          font-size: 12px !important;
         }
         .actions {
-          gap: 5px;
+          gap: 3px;
           .add-btn {
-            font-size: 14px !important;
+            font-size: 10px !important;
+            i {
+              margin-right: -5px;
+              font-size: 10px !important;
+            }
           }
-          .remove-btn {
-            padding: 0.4rem !important;
+
+          .add-btn {
+            padding: 4px !important;
+          }
+
+          button.remove-btn {
+            padding: 2px 0 !important;
           }
         }
       }
@@ -298,12 +313,15 @@
 
       .item-image {
         // padding: 0;
+        width: 140px !important;
+        height: 120px !important;
+        border-radius: 1rem 0 0 1rem !important;
+
         img {
           display: block;
-          width: 150px !important;
-          height: 160px !important;
+
           // object-fit: cover;
-          border-radius: 1rem 0 0 1rem !important;
+          // border-radius: 1rem 0 0 1rem !important;
         }
       }
 
@@ -314,9 +332,16 @@
           // height: auto !important;
         }
         .price {
-          font-size: 10px !important;
+          font-size: 12px !important;
         }
         .actions {
+          .add-btn {
+            font-size: 12px !important;
+            i {
+              margin-right: 0;
+              font-size: 12px !important;
+            }
+          }
           .remove-btn {
             color: var(--background-error) !important;
             background-color: transparent !important;

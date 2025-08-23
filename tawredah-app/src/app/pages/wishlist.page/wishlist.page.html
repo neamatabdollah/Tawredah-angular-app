@@ -37,21 +37,20 @@
         <h3>{{ item.name }}</h3>
         <!-- <p class="price">{{ item.price | currency : "EGP" }}</p> -->
 
-        <div class="price">
-          {{ getPriceRange(item).min | number : "1.2-2" | currency : "EGP" }}
-          –
-          {{ getPriceRange(item).max | number : "1.2-2" | currency : "EGP" }}
-        </div>
+        <p class="price">
+          {{ getPriceRange(item).min | number : "1.0-2" }}–{{ getPriceRange(item).max | number : "1.0-2"
+          }}{{ item.price.currency }}
+        </p>
 
         <div class="actions">
           <button
             pButton
             type="button"
-            label="View Details"
-            icon="pi pi-info-circle"
             class="add-btn"
             (click)="goToDetails(item)"
-          ></button>
+          >
+            <i class="pi pi-info-circle"></i> View Details
+          </button>
           <button
             pButton
             type="button"

@@ -167,16 +167,20 @@ export class WishlistPage {
   }
 
   getPriceRange(item: any): { min: number; max: number } {
-    const unit = item.price.unit;
-    const discounts = item.price.discountTiers.map(
-      (t: any) => unit - (unit * t.percent) / 100
-    );
+    const unitPrice = item.price.unit;
 
-    const min = Math.min(...discounts);
-    const max = unit; // original price without discount
+    const prices = item.price.discountTiers.map((tier: any) => {
+      const discountedUnitPrice = unitPrice - (unitPrice * tier.percent) / 100;
+      return tier.minQty * discountedUnitPrice;
+    });
+
+    const min = Math.min(...prices);
+    const max = Math.max(...prices);
+
     return { min, max };
   }
 
+  // navigate to product details page
   private router = inject(Router);
 
   goToDetails(product: IProduct) {
