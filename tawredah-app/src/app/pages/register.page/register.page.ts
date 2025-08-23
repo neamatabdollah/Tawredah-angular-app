@@ -137,8 +137,7 @@ export class RegisterPage {
     const newUser = {
       ...formValue,
       avatarUrl: '/favicon_io-icon/android-chrome-512x512.png',
-      address: [this.registerForm.controls['address'].value],
-      
+      addresses: [this.registerForm.controls['address'].value],
       subscribe: false,
       products: [{}],
       password: '',
