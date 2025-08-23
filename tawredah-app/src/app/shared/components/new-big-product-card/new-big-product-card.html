@@ -1,11 +1,8 @@
 <div class="fancy-card">
   <div class="card-image">
     <img [src]="product.imageUrl" [alt]="product.name" />
-    <div class="overlay">
-      <!-- Only wishlist icon -->
-      <button class="btn-icon wishlist">
-        <i class="pi pi-heart"></i>
-      </button>
+    <div class="badge p-2">
+      <span>Trending</span>
     </div>
   </div>
 
@@ -23,9 +20,11 @@
       </p>
       <p class="info-small">Min. order {{product.inventory.moq}}</p>
     </div>
-    <div class="card-actions">
+    <div class="card-actions flex justify-content-between">
       <button class="btn-action px-4 py-2">Add to Cart</button>
+      <button class="wishlist">
+        <i class="pi pi-heart"></i>
+      </button>
     </div>
   </div>
-x
 </div>
