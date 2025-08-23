@@ -29,8 +29,8 @@ export class NavbarGeneralComponent {
       icon: 'pi pi-shopping-bag',
     },
     {
-      name: 'MarketPlace',
-      menuName: 'MarketPlace',
+      name: 'Requests',
+      menuName: 'Requests',
       link: '/requested-products',
       icon: 'pi pi-box',
     },
@@ -84,7 +84,7 @@ export class NavbarGeneralComponent {
           { name: 'Home', link: '', icon: 'pi pi-home' },
           { name: 'Products', link: '/products', icon: 'pi pi-shopping-bag' },
           {
-            name: 'MarketPlace',
+            name: 'Requests',
             link: '/requested-products',
             icon: 'pi pi-box',
           },
@@ -101,7 +101,7 @@ export class NavbarGeneralComponent {
           { name: 'Home', link: '', icon: 'pi pi-home' },
           { name: 'Products', link: '/products', icon: 'pi pi-shopping-bag' },
           {
-            name: 'MarketPlace',
+            name: 'Requests',
             link: '/requested-products',
             icon: 'pi pi-box',
           },
