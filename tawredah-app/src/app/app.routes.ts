@@ -11,6 +11,20 @@ export const routes: Routes = [
   {
     path: 'supplier',
     component: SupplierLayoutComponent,
+    children: [
+      // {
+      //   path: '',
+      //   // component: Dats
+      // },
+      {
+        path: 'pastorders',
+        // canActivate: [roleActivatedGuard],
+        loadComponent: () =>
+          import('./pages/supplier/recent-orders.page/recent-orders.page').then(
+            (m) => m.RecentOrdersPage
+          ),
+      },
+    ]
   },
 
   // Main Layout

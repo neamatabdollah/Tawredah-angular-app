@@ -1,18 +1,48 @@
 import { CommonModule } from '@angular/common';
+
 import { Component, effect, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
 import { ButtonModule } from 'primeng/button';
+import { LoginStore } from '../../core/store/login.store';
+import { ProductsService } from '../../core/services/products';
 import { IProduct } from '../../core/models/product';
-import { ProductsStore } from '../../core/store/products.store';
 
 @Component({
   selector: 'app-wishlist.page',
-  imports: [CommonModule, RouterModule, FormsModule, ButtonModule],
+  standalone: true,
+  imports: [
+    CommonModule,
+    RouterModule,
+    FormsModule,
+    ButtonModule,
+  ],
+
   templateUrl: './wishlist.page.html',
   styleUrl: './wishlist.page.scss',
 })
 export class WishlistPage {
+  private loginStore = inject(LoginStore);
+  private productService = inject(ProductsService);
+
+  wishlistItems: IProduct[] = [];
+
+  async ngOnInit(): Promise<void> {
+    const wishList = this.loginStore.loggedAccount()?.wishListProducts;
+    console.log('Wish List IDs:', wishList);
+
+    if (wishList && wishList.length > 0) {
+      const promises = wishList.map(id => this.productService.getProductsByIds(id));
+      const items = await Promise.all(promises);
+      console.log(items);
+      
+      this.wishlistItems = items.filter(item => item !== null) as IProduct[];
+      console.log('Wishlist Items:', this.wishlistItems);
+    }
+  }
+
+  removeFromWishlist(itemId: string): void {
+
   private _productsStore = inject(ProductsStore);
   products = signal<IProduct[]>([]);
   wishlistItems: any[] = [
@@ -157,13 +187,12 @@ export class WishlistPage {
   removeFromWishlist(itemId: number): void {
     const element = document.getElementById(`wishlist-item-${itemId}`);
     if (element) {
-      element.classList.add('removing'); // add fade-out class
+      element.classList.add('removing');
       setTimeout(() => {
-        this.wishlistItems = this.wishlistItems.filter(
-          (item) => item.id !== itemId
-        );
-      }, 300); // wait for animation to finish before removing
+        this.wishlistItems = this.wishlistItems.filter(item => item.id !== itemId);
+      }, 300);
     }
+
   }
 
   getPriceRange(item: any): { min: number; max: number } {

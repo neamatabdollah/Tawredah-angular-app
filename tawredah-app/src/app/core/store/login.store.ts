@@ -3,21 +3,26 @@ import { patchState, signalStore, withHooks, withMethods, withState } from '@ngr
 import { UsersService } from '../services/user.service';
 import { IUser } from '../models/user';
 // import { UserStore } from './user.store';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop'; // For cleanup
+
 
 const loggedAcc: IUser | null = null;
 export const LoginStore = signalStore(
     { providedIn: 'root' },
     withState<{
         loggedAccount: IUser | null,
-        isLogin: boolean
+        isLogin: boolean,
+        email: string
     }>({
         loggedAccount: loggedAcc,
-        isLogin: false
+        isLogin: false,
+        email: ''
     }),
 
     withMethods((state) => {
         const userService = inject(UsersService)
         return {
+
             async getLoggedAccount(email: string) {
                 userService.getUserByEmail(email).then(res => {
                     if (res) {
@@ -27,8 +32,8 @@ export const LoginStore = signalStore(
                 })
 
             },
-            setLoggedAccount(user:IUser){
-                patchState(state,{loggedAccount:user})
+            setLoggedAccount(user: IUser) {
+                patchState(state, { loggedAccount: user })
             },
 
             setLogIn() {
@@ -40,22 +45,48 @@ export const LoginStore = signalStore(
             setLogOut() {
                 patchState(state, {
                     isLogin: false,
-                    loggedAccount:null,
+
+                    loggedAccount: null,
                 })
-            }
+            },
+
+            setEmail(email: string) {
+                patchState(state, {
+                    email
+                })
+            },
         };
     }),
 
     withHooks({
-        onInit() {
-            effect(() => {
+        onInit(state) {
+            const userService = inject(UsersService);
+            const destroy$ = takeUntilDestroyed();
 
-            })
+            const emailLocalStorage = localStorage.getItem('email');
+
+            effect(() => {
+                const currentEmail = state.email() || emailLocalStorage;
+
+                if (currentEmail) {
+                    userService.getUserByEmail(currentEmail).then(res => {
+                        if (res) {
+                            userService.get$(res.id)
+                                .pipe(destroy$)
+                                .subscribe(updatedUser => {
+                                    patchState(state, { loggedAccount: updatedUser as IUser });
+                                });
+
+                            patchState(state, { isLogin: true });
+                        }
+                    });
+                }
+            });
         },
 
-        onDestroy() { 
+        onDestroy() {
             console.log("Logged out from Store");
-            
+
         }
     })
 );

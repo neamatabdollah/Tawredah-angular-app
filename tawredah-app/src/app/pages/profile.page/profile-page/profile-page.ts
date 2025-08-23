@@ -47,6 +47,10 @@ export class ProfilePage {
 
   ngOnInit() {
     this.initializeForm();
+
+    console.log(this.loginStore.email());
+    console.log(this.loginStore.loggedAccount());
+    
   }
 
   initializeForm() {

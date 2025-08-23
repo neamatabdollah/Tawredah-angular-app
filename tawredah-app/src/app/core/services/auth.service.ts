@@ -32,6 +32,7 @@ export class AuthService {
 
   // Firebase Logout Method
   async logout() {
+    this._loginStore.setEmail("");
     return signOut(this._auth)
   }
 
@@ -53,20 +54,21 @@ export class AuthService {
           email: user.email || '',
           businessPhoneNumber: user.phoneNumber || '',
           personalPhoneNumber: user.phoneNumber || '',
-          addresses:[
+          addresses: [
             {
-              id:'',
+              id: '',
               government: '',
               city: '',
               street: '',
               building: ''
             }
           ],
-          paymentMethods:[{
-            id:'',
-            cardNumber:'',
-            expiryDate:'',
-            securityCode:'',
+
+          paymentMethods: [{
+            id: '',
+            cardNumber: '',
+            expiryDate: '',
+            securityCode: '',
           }],
           avatarUrl: user.photoURL || '',
           role: 'user',
@@ -77,9 +79,9 @@ export class AuthService {
         this._usersService.list({ role: "user" }).then(res => {
           if (!res.items.some(u => u.email === userData.email)) {
             this._usersService.create(userData);
-            this._loginStore.getLoggedAccount(userData.email)
+            this._loginStore.setEmail(userData.email)
           } else {
-            this._loginStore.getLoggedAccount(userData.email)
+            this._loginStore.setEmail(userData.email)
           }
         })
       })

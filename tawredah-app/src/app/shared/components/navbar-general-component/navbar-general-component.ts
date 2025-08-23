@@ -34,12 +34,12 @@ export class NavbarGeneralComponent {
       link: '/requested-products',
       icon: 'pi pi-box',
     },
-    {
-      name: 'Orders',
-      menuName: 'Orders',
-      link: '/pastorders',
-      icon: 'pi pi-clone',
-    },
+    // {
+    //   name: 'Orders',
+    //   menuName: 'Orders',
+    //   link: '/pastorders',
+    //   icon: 'pi pi-clone',
+    // },
     { name: 'Login', menuName: 'Login', link: '/login', icon: 'pi pi-sign-in' },
     {
       name: 'Register',
@@ -48,11 +48,16 @@ export class NavbarGeneralComponent {
       icon: 'pi pi-user-plus',
     },
   ];
+  wishListCount = 0;
+
 
   constructor() {
     effect(() => {
-      this.isLoggedIn = this.loginStore.isLogin();
-      this.userName = this.loginStore.loggedAccount()?.businessName ?? '';
+      if (this.loginStore.email()) {
+        this.isLoggedIn = this.loginStore.isLogin();
+        this.userName = this.loginStore.loggedAccount()?.businessName ?? '';
+        this.wishListCount = this.loginStore.loggedAccount()?.wishListProducts?.length ?? 0;
+      }
     });
   }
 
@@ -88,11 +93,11 @@ export class NavbarGeneralComponent {
             link: '/requested-products',
             icon: 'pi pi-box',
           },
-          {
-            name: 'Orders',
-            link: '/pastorders',
-            icon: 'pi pi-clone',
-          },
+          // {
+          //   name: 'Orders',
+          //   link: '/pastorders',
+          //   icon: 'pi pi-clone',
+          // },
           { name: 'Profile', link: '/profile', icon: 'pi pi-user' },
           { name: 'Logout', link: '', icon: 'pi pi-sign-out' },
         ];
@@ -149,9 +154,11 @@ export class NavbarGeneralComponent {
   logout() {
     // AuthService logout logic
     this.loginStore.setLogOut();
+    this.loginStore.setEmail("")
     this.authService.logout().then(() => {
+      const currentUrl = this.router.url;
       localStorage.removeItem('token');
-      this.router.navigateByUrl('/');
+      window.location.reload();
     });
 
     this.isLoggedIn = false;

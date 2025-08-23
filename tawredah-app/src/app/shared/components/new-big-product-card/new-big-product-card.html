@@ -17,13 +17,23 @@
         </div>
       </div>
       <p class="price mb-0">
-        ${{ product.price.discountTiers[0].minQty }} - ${{ product.price.discountTiers[2].minQty }}
+        {{ product.price.discountTiers[0].minQty | usdToEgp }} - {{ product.price.discountTiers[2].minQty | usdToEgp }}
       </p>
       <p class="info-small">Min. order {{product.inventory.moq}}</p>
     </div>
-    <div class="card-actions">
+    <div class="card-actions flex justify-content-between">
       <button class="btn-action px-4 py-2" (click)="goToDetails(product)">Add to Cart</button>
+      <button class="wishlist" (click)="addToWishList()">
+        @if (isWished) {
+        <i class="pi pi-heart-fill"></i>
+        } @else {
+        <i class="pi pi-heart"></i>
+        }
+      </button>
 
     </div>
   </div>
+</div>
+<div class="card flex justify-center gap-2">
+  <p-toast />
 </div>

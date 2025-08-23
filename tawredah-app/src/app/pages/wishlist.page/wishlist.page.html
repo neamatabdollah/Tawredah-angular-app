@@ -15,22 +15,13 @@
   </div>
 
   <!-- Wishlist Items -->
-  @if (wishlistItems.length > 0) {
-  <div
-    class="wishlist-items"
-    data-aos="fade-up"
-    data-aos-duration="1000"
-    data-aos-easing="ease-in-out"
-  >
-    @for (item of wishlistItems; track item.id; let i = $index) {
-    <div
-      class="wishlist-item"
-      [attr.id]="'wishlist-item-' + item.id"
-      data-aos="fade-up"
-      data-aos-duration="1000"
-      data-aos-easing="ease-in-out"
-    >
+  @if (wishlistItems) {
+  <div class="wishlist-items" data-aos="fade-up" data-aos-duration="1000" data-aos-easing="ease-in-out">
+    @for (item of wishlistItems; track $index; let i = $index) {
+    <div class="wishlist-item" [attr.id]="'wishlist-item-' + item?.id" data-aos="fade-up" data-aos-duration="1000"
+      data-aos-easing="ease-in-out">
       <div class="item-image">
+
         <img [src]="item.imageUrl" [alt]="item.name" />
       </div>
       <div class="item-details">

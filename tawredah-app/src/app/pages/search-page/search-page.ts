@@ -27,6 +27,7 @@ export class SearchPageComponent {
   private productsStore = inject(ProductsStore)
   private productsService = inject(ProductsService)
   products!: IProduct[] | null
+  productCount = signal(0);
   filters = signal<IFilter>({ categories: [], moqs: [], state: [], suppliers: [] })
   constructor() {
     effect(() => {
@@ -46,6 +47,11 @@ export class SearchPageComponent {
     this.productsStore.setSearch(data);
   }
 
+  handleCountFromChild(count: any): void {
+    this.productCount.set(+count);
+    console.log("Product count updated to:", this.productCount());
+  }
+
   private setRandomTagsOnce(): void {
     const products = this.productsStore.products();
     if (!products) return;
@@ -63,7 +69,6 @@ export class SearchPageComponent {
         tags.push('new');
       }
 
-      // ✅ Update backend only if tags changed
       if (tags.length !== (product.status?.tags?.length || 0)) {
         this.productsService.update(product.id, {
           ...product,

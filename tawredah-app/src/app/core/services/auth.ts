@@ -61,6 +61,7 @@ export class AuthService {
       .then(() => {
         alert("Logout Successfully");
         localStorage.removeItem('token');
+        localStorage.removeItem('email');
       })
       .catch(err => {
         alert(err.message);
