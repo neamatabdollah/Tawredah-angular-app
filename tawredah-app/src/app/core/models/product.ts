@@ -51,4 +51,5 @@ export interface IProduct {
     };
     createdAt: any;
     updatedAt: any;
+    vote?:number;
 }
