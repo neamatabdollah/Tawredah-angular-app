@@ -14,7 +14,7 @@
 </app-supplier-sidebar> -->
 
 <p-card
-  header="My Products List"
+  header="Products List"
   class="card-container"
   [ngClass]="{ expanded: sidebarCollapsed }"
 >
@@ -34,6 +34,7 @@
         <th class="header">Description</th>
         <th class="header">Category</th>
         <th class="header">Material</th>
+        <th class="header">Stock</th>
         <th class="header">Price (EGP)</th>
         <th class="header">Dimensions(W*H*L)</th>
       </tr>
@@ -42,12 +43,15 @@
     <ng-template pTemplate="body" let-order>
       <tr (click)="selectOrder(order)" class="clickable-row">
         <td class="py-3 data">{{ order.id }}</td>
-        <td class="data"><img class="product-img" src="{{ order.imageUrl }}" alt="" /></td>
+        <td class="data">
+          <img class="product-img" src="{{ order.imageUrl }}" alt="" />
+        </td>
 
         <td class="data">{{ order.name }}</td>
         <td class="data">{{ order.description }}</td>
         <td class="data">{{ order.category.sub }}</td>
         <td class="data">{{ order.specs.material }}</td>
+        <td class="data">{{ order.inventory.stock }}</td>
 
         <td class="data">
           {{
