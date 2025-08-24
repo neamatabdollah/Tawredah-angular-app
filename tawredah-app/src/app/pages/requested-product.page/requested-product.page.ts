@@ -1,4 +1,4 @@
-import { Component, effect, inject, OnInit } from '@angular/core';
+import { Component, effect, inject, input, OnInit } from '@angular/core';
 import { Counter } from "../../core/services/counter";
 import { CommonModule } from '@angular/common';
 import { MultiSelectModule } from 'primeng/multiselect';
@@ -16,7 +16,9 @@ import { IProduct } from '../../core/models/product';
 import { NewRequestedCard } from '../../shared/components/new-requested-card/new-requested-card';
 import { Tooltip } from "primeng/tooltip";
 import { RequestedService } from '../../core/services/requested.service';
-import { toSignal } from '@angular/core/rxjs-interop'; 
+import { toSignal } from '@angular/core/rxjs-interop';
+import { NewBigProductCard } from "../../shared/components/new-big-product-card/new-big-product-card";
+import { ExtraNewRequestedCard } from "../../shared/components/extra-new-requested-card/extra-new-requested-card";
 @Component({
   selector: 'app-requested-products.page',
   imports: [
@@ -30,43 +32,39 @@ import { toSignal } from '@angular/core/rxjs-interop';
     PaginatorModule,
     NewRequestedCard,
     Tooltip,
-    
-],
+    NewBigProductCard,
+    ExtraNewRequestedCard
+  ],
 
   templateUrl: './requested-product.page.html',
   styleUrl: './requested-product.page.scss',
 })
 export class RequestedProductsPage implements OnInit {
-  requestedService=inject(RequestedService)
-  requestedProducts = toSignal(this.requestedService.getRequestedProducts(), { initialValue: [] as IProduct[] });
+  private router = inject(Router)
 
-applySearch() {
-throw new Error('Method not implemented.');
-}
-onSearchChange($event: any) {
-throw new Error('Method not implemented.');
-}
+
+
+  requestedService = inject(RequestedService)
+  requestedProducts = toSignal(this.requestedService.getRequestedProducts(), { initialValue: [] as any[] });
+
+  applySearch() {
+    throw new Error('Method not implemented.');
+  }
+  onSearchChange($event: any) {
+    throw new Error('Method not implemented.');
+  }
   private _productsStore = inject(ProductsStore);
 
 
-  private router = inject(Router)
   // counter
   productsMade = 0;
   productsWaiting = 0;
   factoriesHelping = 0;
 
-  // categories dropdown
-  category!: string[];
-  selectedCategories!: string[];
-
-  // Sort dropdown
-  sortOptions!: string[];
-  sortChosen!: string[];
 
   // Products card
-  items = [1, 2, 3, 4, 5, 6, 7, 8];
   private numberCounter = inject(Counter);
-searchInput: any;
+  searchInput: any;
 
   constructor() {
     effect(() => {
@@ -79,14 +77,14 @@ searchInput: any;
           'Crafting': prod.filter(p => p.category.main === 'Crafting')
         };
         console.log(this.productsByCategory);
-        
+
       }
     })
   }
 
-get products() {
-  return (this.productsByCategory[this.selectedCategory] || []);
-}
+  get products() {
+    return (this.productsByCategory[this.selectedCategory] || []);
+  }
 
   selectCategory(category: string) {
     this.selectedCategory = category;
@@ -111,12 +109,12 @@ get products() {
     );
   }
 
-categories = ['Container', 'Fabrics & Clothing', 'Packaging' , 'Crafting'];
+  categories = ['Container', 'Fabrics & Clothing', 'Packaging', 'Crafting'];
 
   selectedCategory = this.categories[0]; // default
 
   productsByCategory: Record<string, IProduct[]> = {
-    'Container':[
+    'Container': [
     ],
     'Fabrics & Clothing': [
     ],
@@ -127,17 +125,17 @@ categories = ['Container', 'Fabrics & Clothing', 'Packaging' , 'Crafting'];
   };
 
 
-  // Paginator
-  // Initialize paginator state
-  first: number = 0;
-  rows: number = 10;
 
-  onPageChange(event: PaginatorState) {
-    this.first = event.first ?? 0;
-    this.rows = event.rows ?? 10;
-  }
 
-  toForm(){
+get filteredRequestedProducts() {
+  const all = this.requestedProducts() || [];
+  return all.filter(p => p.category === this.selectedCategory);
+}
+
+
+
+
+  toForm() {
     this.router.navigateByUrl("/requested-products-form")
   }
 }

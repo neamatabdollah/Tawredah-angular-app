@@ -122,7 +122,7 @@ export const routes: Routes = [
           ),
       },
       {
-        path: 'requested-products-details',
+        path: 'requested-products-details/:id',
         loadComponent: () =>
           import(
             './pages/requested-product-details.page/requested-product-details.page'
