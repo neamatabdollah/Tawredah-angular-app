@@ -349,7 +349,6 @@ padding: 2rem 0;
   }
 
   .categories {
-    justify-content: center;
     margin-bottom: 2rem;
 
     .category-chip {
@@ -523,4 +522,27 @@ h2{
 .latest-products-section {
   padding: 3rem 0;
 }
+}
+
+@media screen  and (max-width: 768px) and (min-width: 413px){
+
+  .text-hidden-md{
+    display: none;
+  }
+  .hero-title{
+    font-size: 4.5rem;
+  }
+  .hero-subsubtitle{
+    font-size: 2rem;
+  }
+}
+
+@media screen  and (max-width: 412px){
+
+  .text-hidden-sm{
+    display: none;
+  }
+  .hero-title{
+    font-size: 3.5rem;
+  }
 }
