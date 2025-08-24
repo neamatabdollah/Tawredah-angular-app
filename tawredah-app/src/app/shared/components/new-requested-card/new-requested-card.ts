@@ -9,7 +9,7 @@ import { CommonModule } from '@angular/common';
 })
 export class NewRequestedCard {
     @Input() product: any;
-      upvotes= 120;
+    upvotes= 120;
 
       upvoteClicked = false;
   upvoteProduct(product: any) {

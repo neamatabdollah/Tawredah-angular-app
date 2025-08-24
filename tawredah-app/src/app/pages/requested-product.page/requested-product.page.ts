@@ -14,6 +14,9 @@ import { Router } from '@angular/router';
 import { ProductsStore } from '../../core/store/products.store';
 import { IProduct } from '../../core/models/product';
 import { NewRequestedCard } from '../../shared/components/new-requested-card/new-requested-card';
+import { Tooltip } from "primeng/tooltip";
+import { RequestedService } from '../../core/services/requested.service';
+import { toSignal } from '@angular/core/rxjs-interop'; 
 @Component({
   selector: 'app-requested-products.page',
   imports: [
@@ -25,13 +28,18 @@ import { NewRequestedCard } from '../../shared/components/new-requested-card/new
     ButtonModule,
     RequestedCardComponent,
     PaginatorModule,
-    NewRequestedCard
+    NewRequestedCard,
+    Tooltip,
+    
 ],
 
   templateUrl: './requested-product.page.html',
   styleUrl: './requested-product.page.scss',
 })
 export class RequestedProductsPage implements OnInit {
+  requestedService=inject(RequestedService)
+  requestedProducts = toSignal(this.requestedService.getRequestedProducts(), { initialValue: [] as IProduct[] });
+
 applySearch() {
 throw new Error('Method not implemented.');
 }

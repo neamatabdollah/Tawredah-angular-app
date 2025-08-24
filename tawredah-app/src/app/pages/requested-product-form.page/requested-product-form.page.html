@@ -118,8 +118,8 @@
           <p class="text-lg font-semibold mb-4">Product Images</p>
           <p class="text-sm mb-4">You can upload multiple images of the product. Maximum size for each image is 1MB.</p>
           <p-toast />
-          <p-fileupload name="myfile[]" url="https://www.primefaces.org/cdn/api/upload.php" [multiple]="true"
-            accept="image/*" maxFileSize="1000000" (onUpload)="onTemplatedUpload()"
+          <!-- <p-fileupload name="myfile[]" url="https://www.primefaces.org/cdn/api/upload.php" [multiple]="true"
+            accept="image/*" maxFileSize="100000000000000"  
             (onSelect)="onSelectedFiles($event)">
             <ng-template #header let-files let-chooseCallback="chooseCallback" let-clearCallback="clearCallback"
               let-uploadCallback="uploadCallback">
@@ -154,7 +154,7 @@
                       <div>{{ formatSize(file.size) }}</div>
                       <p-badge value="Pending" severity="warn" />
                       <p-button icon="pi pi-times"
-                        (click)="onRemoveTemplatingFile($event, file, removeFileCallback, index)" [outlined]="true"
+                        (click)="onRemoveTemplatingFile($event, file, removeFileCallback, i)" [outlined]="true"
                         [rounded]="true" severity="danger" />
                     </div>
                   </div>
@@ -171,7 +171,7 @@
                         }}</span>
                       <div>{{ formatSize(file.size) }}</div>
                       <p-badge value="Completed" class="mt-4" severity="success" />
-                      <p-button icon="pi pi-times" (onClick)="removeUploadedFileCallback(index)" [outlined]="true"
+                      <p-button icon="pi pi-times" (onClick)="removeUploadedFileCallback(i)" [outlined]="true"
                         [rounded]="true" severity="danger" />
                     </div>
                   </div>
@@ -185,7 +185,25 @@
                 <p class="mt-6 mb-0">Drag and drop files to here to upload.</p>
               </div>
             </ng-template>
-          </p-fileupload>
+          </p-fileupload> -->
+
+          <p-fileupload 
+  name="demo[]" 
+  [multiple]="true"
+  accept="image/*"
+  maxFileSize="1000000"
+  mode="advanced"
+
+    (onSelect)="onSelectedFiles($event)"
+  (onRemove)="onRemoveTemplatingFile($event)"
+  (onClear)="onClearTemplatingUpload()"
+  (onUpload)="onTemplatedUpload()"
+>
+  <ng-template #empty>
+    <div>Drag and drop files to here to upload.</div>
+  </ng-template>
+</p-fileupload>
+
         </div>
 
 
