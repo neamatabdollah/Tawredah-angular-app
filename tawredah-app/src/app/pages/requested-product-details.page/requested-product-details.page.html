@@ -1,126 +1,77 @@
-<div class=" grid product-details-container  pt-5 m-0 ">
-    <div class="col-12 md:col-6">
-        <p-galleria [value]="images" [showThumbnails]="true" [thumbnailsPosition]="'bottom'"
-            [containerStyle]="{ 'max-width': '100%' }" [numVisible]="4">
-            <ng-template pTemplate="item" let-item>
-                <img [src]="item.itemImageSrc" class="main-image" />
-            </ng-template>
-            <ng-template pTemplate="thumbnail" let-item>
-                <img [src]="item.thumbnailImageSrc" class="thumb-image px-3" />
-            </ng-template>
-        </p-galleria>
+<div>
+  <div
+    class="flex flex-wrap product-details-container align-content-center pt-5 m-0 lg:justify-content-evenly md:justify-content-evenly">
+    
+    <!-- Left Side (Images) -->
+    <div class="lg:w-5 md:w-6 sm:w-full">
+      <p-galleria 
+        [value]="product()?.images" 
+        [showThumbnails]="product()?.images?.length > 1"
+        [thumbnailsPosition]="'bottom'" 
+        [containerStyle]="{ 'max-width': '100%' }" 
+        [numVisible]="4">
+        
+        <ng-template pTemplate="item" let-item>
+          <img [src]="item" class="main-image" />
+        </ng-template>
+
+        <ng-template pTemplate="thumbnail" let-item>
+          <img [src]="item" class="thumb-image px-3" />
+        </ng-template>
+      </p-galleria>
     </div>
 
-    <div class="col-12 md:col-6">
-        <h2 class="product-title">Glass set 12 pieces</h2>
+    <!-- Right Side (Details) -->
+    <div class="lg:w-5 md:w-5 sm:w-full align-content-center lg:pt-0 md:pt-0 sm:pt-4">
+      <h2 class="product-title">{{ product()?.name }}</h2>
 
+      <p class="description">
+        {{ product()?.description }}
+      </p>
 
-        <p class="description">
-            Elevate your table setting with this elegant 6-piece glass set, crafted from high-quality,
-            lead-free glass. Each piece boasts a timeless silhouette that fits comfortably in your hand,
-            making every sip a pleasure.
-        </p>
-
-        <div class="flex gap-2 flex-wrap mb-3">
-            <p-tag value="Watched"></p-tag>
-            <p-tag value="Trending" severity="success"></p-tag>
-        </div>
-
-
-
-        <div class="">
-            <h4>Recommendations:</h4>
-            <p><span class="font-bold">Colors: </span>Red, Brown, Green</p>
-            <ul><span class="font-bold">Sizes: </span>
-                <li>Large (20cm x 30cm x 35cm)</li>
-                <li>Medium (15cm x 20cm x 25cm)</li>
-                <li>Small (10cm x 15cm x 20cm)</li>
-            </ul>
-            <p class="pt-3"><span class="font-bold">Extras: </span>Red, Brown, Green</p>
-
-        </div>
-
-        <div class="flex align-items-center w-full mt-5 ">
-                @if (upvoteClicked) {
-
-
-                <button class="btn-gold w-full" (click)="upvoteProduct(product)" data-aos="fade-in">{{product.upvotes}} Upvoted<i
-                        class="pi pi-thumbs-up-fill pl-2" style="color: var(--color-highlight)"></i></button>
-
-
-                } @else { <button class="btn-primary w-full" (click)="upvoteProduct(product)">{{product.upvotes}} Upvotes<i
-                        class="pi pi-thumbs-up-fill pl-2"></i></button>
-                }
-        </div>
-
-    </div>
-    <div class="flex justify-content-between w-11 mr-auto">
-        <div>
-        <h4 class="mt-4">Item Specs</h4>
-        <div class="specs grid">
-            <div class="col-12 md:col-6">
-                <div class="item-specs"><span>Category</span> <strong>Packaging</strong></div>
-            </div>
-            <div class="col-12 md:col-6">
-                <div class="item-specs"><span>Material</span> <strong>Glass</strong></div>
-            </div>
-            <div class="col-12 md:col-6">
-                <div class="item-specs"><span>Sub</span><strong></strong> <strong>Bottles</strong></div>
-            </div>
-            <div class="col-12 md:col-6">
-                <div class="item-specs"><span>No. of Pieces</span> <strong>12 Pieces</strong></div>
-            </div>
-        </div>
-        </div>
-
-        <div>
-        <h4 class="mt-4">Package Dimensions</h4>
-        <div class="specs grid">
-            <div class="col-12 md:col-6">
-                <div class="item-specs"><span>Length</span> <strong>15 cm</strong></div>
-            </div>
-            <div class="col-12 md:col-6">
-                <div class="item-specs"><span>Weight</span> <strong>1 KG</strong></div>
-            </div>
-            <div class="col-12 md:col-6">
-                <div class="item-specs"><span>Width</span> <strong>10 cm</strong></div>
-            </div>
-            <div class="col-12 md:col-6">
-                <div class="item-specs"><span>Height</span> <strong>20 cm</strong></div>
-            </div>
-        </div>
-        </div>
-    </div>
-    <div class="extra pt-3 w-full">
-        <h3>Extra Information</h3>
-        <ul class="px-5">
-            <li>Extra Information on product 1 Extra Information on product 1Extra Information on product 1 Extra
-                Information on product 1 Extra Information on product 1</li>
-            <li>Extra Information on product 2 Extra Information on product 1 Extra Information on product 1 Extra
-                Information on product 1</li>
-            <li>Extra Information on product 2 Extra Information on product 1 Extra Information on product 1 Extra
-                Information on product 1</li>
+      <div>
+        <h4>Recommendations:</h4>
+        <p><span class="font-bold">Colors: </span>Red, Brown, Green</p>
+        <ul>
+          <span class="font-bold">Sizes: </span>
+          <li>Height: {{ product()?.productHeight }}</li>
+          <li>Width: {{ product()?.productWidth }}</li>
+          <li>Length: {{ product()?.productLength }}</li>
+          <li>Weight: {{ product()?.productWeight }}</li>
         </ul>
-    </div>
+        <p class="pt-3"><span class="font-bold">Extras: </span>Red, Brown, Green</p>
+      </div>
 
+      <div class="flex align-items-center w-full mt-5">
+        @if (upvoteClicked) {
+          <button 
+            class="btn-gold w-full" 
+            (click)="upvoteProduct(product())" 
+            data-aos="fade-in">
+            120 Upvoted
+            <i class="pi pi-thumbs-up-fill pl-2" style="color: var(--color-highlight)"></i>
+          </button>
+        } @else {
+          <button 
+            class="btn-primary w-full" 
+            (click)="upvoteProduct(product())">
+            120 Upvotes
+            <i class="pi pi-thumbs-up-fill pl-2"></i>
+          </button>
+        }
+      </div>
+    </div>
+  </div>
+
+  <!-- Extra Info -->
+  <div class="extra py-5 w-10 m-auto">
+    <h3>Extra Information</h3>
+    <p>{{ product()?.extraInfo }}</p>
+  </div>
 </div>
 
-
-<div class="container">
-    <div class="similar-product pt-5">
-        <div class="flex justify-content-between align-items-center">
-            <h2>Similar products</h2>
+<!-- Similar Products -->
+    <div class="p-5">
+    <h3 class="pl-8">Similar products</h3>
+    <app-similar-product-slider [items]="requestedProducts()"></app-similar-product-slider>
         </div>
-        <div class=" ">
-            <div class="requested-card-container">
-                <p-carousel [value]="images" [numVisible]="4" [numScroll]="1" [circular]="true"
-                    [responsiveOptions]="responsiveOptions">
-                    <ng-template pTemplate="item">
-                        <app-product-card />
-                    </ng-template>
-                </p-carousel>
-            </div>
-        </div>
-    </div>
-</div>
-<app-footer-component />
