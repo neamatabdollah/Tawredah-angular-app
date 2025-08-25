@@ -91,11 +91,7 @@ export class SupplierSidebarComponent implements OnChanges {
       document.body.classList.remove('overflow-hidden');
     }
   }
-
-  // دالة الترقية إلى Pro
   upgradeToPro() {
     console.log('Upgrading to Pro version...');
-    // يمكنك إضافة منطق الترقية هنا
-    // مثل التوجيه إلى صفحة الدفع أو فتح نموذج الترقية
   }
 }
