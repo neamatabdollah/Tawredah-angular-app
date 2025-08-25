@@ -6,12 +6,8 @@ import { TagModule } from 'primeng/tag';
 
 @Component({
   selector: 'app-products-list.page',
-  imports: [
-    CommonModule,
-    CardModule,
-    TableModule,
-    TagModule,
-  ],
+  imports: [CommonModule, CardModule, TableModule, TagModule],
+
   templateUrl: './products-list.page.html',
   styleUrl: './products-list.page.css',
 })
@@ -99,7 +95,6 @@ export class ProductsListPage {
         stock: 17500,
       },
     },
-
     {
       id: '0003',
       name: 'Cosmetics bottle',
@@ -140,7 +135,6 @@ export class ProductsListPage {
         stock: 13400,
       },
     },
-
     {
       id: '0004',
       name: 'Containers Product 11',
@@ -183,7 +177,7 @@ export class ProductsListPage {
       },
     },
     {
-      id: '0001',
+      id: '0005',
       name: 'Cosmetics bottle',
       description: 'Glass bottle for serums and oils',
       category: {
@@ -222,7 +216,7 @@ export class ProductsListPage {
       },
     },
     {
-      id: '0002',
+      id: '0006',
       name: 'Bottle of cologne',
       description: 'bottle of cologne perfume',
       category: {
@@ -260,9 +254,8 @@ export class ProductsListPage {
         stock: 17500,
       },
     },
-
     {
-      id: '0003',
+      id: '0007',
       name: 'Cosmetics bottle',
       description: 'plastic spray bottle',
       category: {
@@ -301,9 +294,8 @@ export class ProductsListPage {
         stock: 13400,
       },
     },
-
     {
-      id: '0004',
+      id: '0008',
       name: 'Containers Product 11',
       description:
         'Containers product description for item 11 with subcategory Bottles.',
@@ -344,7 +336,7 @@ export class ProductsListPage {
       },
     },
     {
-      id: '0001',
+      id: '0009',
       name: 'Cosmetics bottle',
       description: 'Glass bottle for serums and oils',
       category: {
@@ -383,7 +375,7 @@ export class ProductsListPage {
       },
     },
     {
-      id: '0002',
+      id: '0010',
       name: 'Bottle of cologne',
       description: 'bottle of cologne perfume',
       category: {
@@ -421,9 +413,8 @@ export class ProductsListPage {
         stock: 17500,
       },
     },
-
     {
-      id: '0003',
+      id: '0011',
       name: 'Cosmetics bottle',
       description: 'plastic spray bottle',
       category: {
@@ -462,9 +453,8 @@ export class ProductsListPage {
         stock: 13400,
       },
     },
-
     {
-      id: '0004',
+      id: '0012',
       name: 'Containers Product 11',
       description:
         'Containers product description for item 11 with subcategory Bottles.',
