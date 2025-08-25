@@ -9,8 +9,15 @@ import { AuthActivatedGuard } from './core/guards/Auth-activated.guard';
 import { redirectIfLoggedGuard } from './core/guards/redirectIfLogged.guard';
 import { roleActivatedGuard } from './core/guards/role-activated.guard';
 import { InventoryPageComponent } from './pages/supplier/inventory-page/inventory-page';
+import { AdminLayoutComponent } from './layout/admin.layout/admin.layout/admin.layout.component';
 
 export const routes: Routes = [
+
+  // Admin Layout
+  {
+    path:'admin',
+    component:AdminLayoutComponent
+  },
 
   // ✅ Supplier Layout (Factories)
   {

@@ -29,15 +29,16 @@ export class NewBigProductCard {
   private _messageService = inject(MessageService)
   private notificationService = inject(NotificationService)
   isWished = false;
+  role = '';
 
   constructor() {
     effect(() => {
       if (this.token && this.email) {
         const userId = this.userStore.loggedAccount()?.id;
         const productId = this.product?.id;
-        
-        if (!userId || !productId) return;
 
+        if (!userId || !productId) return;
+        this.role = this.userStore.loggedAccount()!.role;
         this.userService.get$(userId).pipe(take(1)).subscribe(user => {
           const existingWishlist: string[] = user?.wishListProducts || [];
           this.isWished = existingWishlist.includes(productId);

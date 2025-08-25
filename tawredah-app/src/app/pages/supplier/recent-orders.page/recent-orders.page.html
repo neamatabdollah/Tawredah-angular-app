@@ -26,13 +26,13 @@
           <td class="data">{{ order.customer }}</td>
           <td class="data">{{ order.date }}</td>
           <td class="data">
-            {{ order.amount | currency : "USD" : "symbol" : "1.0-0" }}
+            {{ order.amount}} EGP
           </td>
           <td class="data">
             <p-tag [value]="order.status" [severity]="getSeverity(order.status)"></p-tag>
           </td>
         </tr>
-<!-- <app-supplier-navbar
+        <!-- <app-supplier-navbar
   [sidebarCollapsed]="sidebarCollapsed"
   [userName]="userName"
   [darkMode]="darkMode"

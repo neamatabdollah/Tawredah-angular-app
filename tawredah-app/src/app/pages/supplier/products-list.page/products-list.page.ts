@@ -1,5 +1,6 @@
 import { CommonModule } from '@angular/common';
-import { Component, HostListener } from '@angular/core';
+import { Component, HostListener, inject } from '@angular/core';
+import { Router } from '@angular/router';
 import { CardModule } from 'primeng/card';
 import { TableModule } from 'primeng/table';
 import { TagModule } from 'primeng/tag';
@@ -19,6 +20,7 @@ export class ProductsListPage {
   sidebarCollapsed = false;
   userName = 'ABC Manufacturing';
   darkMode = false;
+  private router = inject(Router)
 
   recentOrders = [
     {
@@ -564,5 +566,9 @@ export class ProductsListPage {
     }
 
     this.selectedOrder = null;
+  }
+
+  toProductId(id: string){
+    this.router.navigateByUrl(`productDetails/${id}`)
   }
 }

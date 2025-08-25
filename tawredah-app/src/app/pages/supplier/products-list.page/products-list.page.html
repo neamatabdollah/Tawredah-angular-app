@@ -13,19 +13,9 @@
 >
 </app-supplier-sidebar> -->
 
-<p-card
-  header="Products List"
-  class="card-container"
-  [ngClass]="{ expanded: sidebarCollapsed }"
->
-  <p-table
-    [value]="recentOrders"
-    [rows]="5"
-    [paginator]="true"
-    class="p-datatable-sm"
-    [scrollable]="true"
-    scrollHeight="flex"
-  >
+<p-card header="Products List" class="card-container" [ngClass]="{ expanded: sidebarCollapsed }">
+  <p-table [value]="recentOrders" [rows]="5" [paginator]="true" class="p-datatable-sm" [scrollable]="true"
+    scrollHeight="flex">
     <ng-template pTemplate="header" class="table-header">
       <tr>
         <th class="header" pSortableColumn="id">ID</th>
@@ -44,7 +34,7 @@
       <tr (click)="selectOrder(order)" class="clickable-row">
         <td class="py-3 data">{{ order.id }}</td>
         <td class="data">
-          <img class="product-img" src="{{ order.imageUrl }}" alt="" />
+          <img class="product-img" src="{{ order.imageUrl }}" alt="" (click)="toProductId(order.id)" />
         </td>
 
         <td class="data">{{ order.name }}</td>
@@ -55,15 +45,15 @@
 
         <td class="data">
           {{
-            order.price.discountTiers[0].minQty *
-              order.price.unit *
-              ((100 - order.price.discountTiers[0].percent) / 100)
+          order.price.discountTiers[0].minQty *
+          order.price.unit *
+          ((100 - order.price.discountTiers[0].percent) / 100) | currency : "EGP" : "symbol" : "1.0-0"
           }}
           -
           {{
-            order.price.discountTiers[2].minQty *
-              order.price.unit *
-              ((100 - order.price.discountTiers[2].percent) / 100)
+          order.price.discountTiers[2].minQty *
+          order.price.unit *
+          ((100 - order.price.discountTiers[2].percent) / 100) | currency : "EGP" : "symbol" : "1.0-0"
           }}
         </td>
         <td class="data">
