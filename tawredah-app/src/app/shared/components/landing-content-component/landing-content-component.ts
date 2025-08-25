@@ -60,7 +60,7 @@ export class LandingContentComponent implements OnInit {
         };
         // console.log(this.productsByCategory);
         console.log(this._loginStore.loggedAccount());
-        
+
       }
     })
   }

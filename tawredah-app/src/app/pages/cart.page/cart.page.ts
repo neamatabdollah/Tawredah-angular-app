@@ -21,10 +21,8 @@ import { OrderService } from '../../core/services/order.service';
     CommonModule,
     FormsModule,
     ButtonModule,
-    RouterLink,
     ConfirmDialogModule,
     ToastModule,
-    UsdToEgpPipe
   ],
   providers: [ConfirmationService, MessageService],
   templateUrl: './cart.page.html',

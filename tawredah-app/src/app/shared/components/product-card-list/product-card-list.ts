@@ -14,7 +14,6 @@ import { NotificationService } from '../../../core/services/notification.service
   selector: 'app-product-card-list',
   imports: [
     CommonModule,
-    UsdToEgpPipe,
     Toast
   ],
   templateUrl: './product-card-list.html',

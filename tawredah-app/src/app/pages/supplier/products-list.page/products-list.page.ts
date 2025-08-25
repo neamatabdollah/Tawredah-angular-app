@@ -1,21 +1,38 @@
 import { CommonModule } from '@angular/common';
-import { Component, HostListener } from '@angular/core';
+import { Component, HostListener, inject, OnInit, signal } from '@angular/core';
+import { doc, Firestore, getDoc } from '@angular/fire/firestore';
 import { CardModule } from 'primeng/card';
 import { TableModule } from 'primeng/table';
 import { TagModule } from 'primeng/tag';
+import { ProductsStore } from '../../../core/store/products.store';
+import { LoginStore } from '../../../core/store/login.store';
 
 @Component({
   selector: 'app-products-list.page',
   imports: [CommonModule, CardModule, TableModule, TagModule],
-
   templateUrl: './products-list.page.html',
   styleUrl: './products-list.page.css',
 })
 export class ProductsListPage {
   sidebarCollapsed = false;
-  userName = 'ABC Manufacturing';
+  userName = 'Butterfly';
   darkMode = false;
+  factoryId = 'XnDchqjKQjLZ1nNsThZl';
 
+  private _loginStore = inject(LoginStore);
+  private _productsStore = inject(ProductsStore);
+
+  factoryProductIds: string[] = [];
+
+  ngOnInit() {
+    const factory = this._loginStore.loggedAccount();
+    if (factory?.productsList?.length) {
+      this._productsStore.loadByIds(factory.productsList.map((p) => p.id));
+    }
+  }
+  get products() {
+    return this._productsStore.products();
+  }
   recentOrders = [
     {
       id: '0001',
@@ -485,18 +502,6 @@ export class ProductsListPage {
         'https://images.unsplash.com/photo-1636602032556-48bab7e0e895?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
       ],
 
-      specs: {
-        dimensions: { width: 13, height: 13, length: 5 },
-        material: 'Lavandula angustifolia',
-        weight: 0.47,
-      },
-      inventory: {
-        stock: 10900,
-      },
-    },
-  ];
-
-  // order details
   steps = ['Review', 'Production', 'Shipping', 'Pending', 'Done'];
   selectedOrder: any = null;
 

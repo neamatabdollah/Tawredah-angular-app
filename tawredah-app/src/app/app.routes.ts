@@ -37,7 +37,7 @@ export const routes: Routes = [
       {
         path: 'profile',
         loadComponent: () =>
-          import('./pages/profile.page/profile-page/profile-page').then(m => m.ProfilePage),
+          import('./pages/supplier/profile.page/profile-page/profile-page').then(m => m.ProfilePage),
       },
       {
         path: 'add-product',
