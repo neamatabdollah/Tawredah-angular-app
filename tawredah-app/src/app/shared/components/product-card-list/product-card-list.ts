@@ -30,7 +30,7 @@ export class ProductCardList {
   private router = inject(Router);
   private notificationService = inject(NotificationService)
   isWished = false;
-
+  role = ""
   constructor() {
     effect(() => {
       if (this.token && this.email) {
@@ -38,7 +38,7 @@ export class ProductCardList {
         const productId = this.productData?.id;
 
         if (!userId || !productId) return;
-
+        this.role = this.userStore.loggedAccount()!.role;
         this.userService.get$(userId).pipe(take(1)).subscribe(user => {
           const existingWishlist: string[] = user?.wishListProducts || [];
           this.isWished = existingWishlist.includes(productId);

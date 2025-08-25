@@ -19,6 +19,7 @@ import { RequestedService } from '../../core/services/requested.service';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NewBigProductCard } from "../../shared/components/new-big-product-card/new-big-product-card";
 import { ExtraNewRequestedCard } from "../../shared/components/extra-new-requested-card/extra-new-requested-card";
+import { LoginStore } from '../../core/store/login.store';
 @Component({
   selector: 'app-requested-products.page',
   imports: [
@@ -41,9 +42,8 @@ import { ExtraNewRequestedCard } from "../../shared/components/extra-new-request
 })
 export class RequestedProductsPage implements OnInit {
   private router = inject(Router)
-
-
-
+  private loginStore = inject(LoginStore)
+  role = ""
   requestedService = inject(RequestedService)
   requestedProducts = toSignal(this.requestedService.getRequestedProducts(), { initialValue: [] as any[] });
 
@@ -77,7 +77,10 @@ export class RequestedProductsPage implements OnInit {
           'Crafting': prod.filter(p => p.category.main === 'Crafting')
         };
         console.log(this.productsByCategory);
+      }
 
+      if (this.loginStore.loggedAccount()!.role) {
+        this.role = this.loginStore.loggedAccount()!.role
       }
     })
   }
@@ -127,10 +130,10 @@ export class RequestedProductsPage implements OnInit {
 
 
 
-get filteredRequestedProducts() {
-  const all = this.requestedProducts() || [];
-  return all.filter(p => p.category === this.selectedCategory);
-}
+  get filteredRequestedProducts() {
+    const all = this.requestedProducts() || [];
+    return all.filter(p => p.category === this.selectedCategory);
+  }
 
 
 

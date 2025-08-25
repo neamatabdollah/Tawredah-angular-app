@@ -1,5 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { Component, HostListener, inject } from '@angular/core';
+import { Router } from '@angular/router';
 import { CardModule } from 'primeng/card';
 import { TableModule } from 'primeng/table';
 import { TagModule } from 'primeng/tag';
@@ -18,6 +19,7 @@ export class ProductsListPage {
   sidebarCollapsed = false;
   userName = 'Butterfly';
   darkMode = false;
+  private router = inject(Router)
   userService=inject(UsersService);
   productService=inject(ProductsService)
   loginStore=inject(LoginStore);
@@ -119,5 +121,9 @@ async loadProducts() {
     }
 
     this.selectedOrder = null;
+  }
+
+  toProductId(id: string){
+    this.router.navigateByUrl(`productDetails/${id}`)
   }
 }

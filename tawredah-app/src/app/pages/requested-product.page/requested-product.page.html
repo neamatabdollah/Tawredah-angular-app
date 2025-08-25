@@ -69,7 +69,7 @@
                             <input placeholder="Search..." [(ngModel)]="searchInput"
                                 (ngModelChange)="onSearchChange($event)" />
                             <button variant="text" (click)="applySearch()"><i class="pi pi-search"></i></button>
-                            <button class="addFormBtn ml-2" (click)="toForm()"> <i class="pi pi-plus cursor-pointer" pTooltip="Request Product" tooltipPosition="top"></i></button>
+                            <button class="addFormBtn ml-2" (click)="toForm()" [disabled]="role != `user`? true: false"> <i class="pi pi-plus cursor-pointer" pTooltip="Request Product" tooltipPosition="top"></i></button>
                         </div>
                     </div>
                 </div>
