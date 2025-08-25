@@ -30,7 +30,9 @@
       </div>
     </div>
     }@else {
+    <!-- @if (userRole === "factory") { -->
     <h2 class="text-center p-3 w-full bg-blue-100 border-round-2xl">Edit {{product()?.name}} </h2>
+    <!-- } -->
     <div class="flex gap-2 w-full pb-3 edit-mode-btn justify-content-center align-items-center">
       <button class="px-4 py-2 bg-blue-700  w-3/4" (click)="saveEdit()">
         Save edit
@@ -67,8 +69,11 @@
     @if (!isEditing) {
     <div class="flex justify-content-between align-items-center">
       <h2 class="product-title">{{ product()?.name }}</h2>
-      <button class="edit-btn px-4 py-2 btn-primary" (click)="enableEdit()"><i class="pi pi-pencil text-white"></i> Edit
+      @if (userRole === 'factory') {
+      <button class="edit-btn px-4 py-2 btn-primary" (click)="enableEdit()">
+        <i class="pi pi-pencil text-white"></i> Edit
       </button>
+      }
     </div>
 
     <div class="rating flex align-items-center gap-2">
@@ -98,8 +103,19 @@
 
     @if (!isEditing) {
     <div class="flex gap-2 flex-wrap mb-3">
-      <p-tag value="Trending"></p-tag>
+      @for (item of product()?.status?.tags; track item) {
+      @switch (item) {
+      @case ("popular") {
+      <p-tag value="Popular" severity="primary"></p-tag>
+      }
+      @case ("best-seller") {
       <p-tag value="Best Seller" severity="success"></p-tag>
+      }
+      @case ("new"){
+      <p-tag value="Best Seller" severity="danger"></p-tag>
+      }
+      }
+      }
     </div>
 
     <div class="flex flex-column pt-3">
@@ -112,11 +128,11 @@
               <span class="quantity">{{ tier.minQty }}+ pieces</span>
               <p-divider layout="vertical" type="solid"></p-divider>
               <span class="unit-price">
-                {{ calculateDiscountedUnitPrice(tier) | currency:product()?.price?.currency:'symbol':'1.2-2' }}/piece
+                {{ calculateDiscountedUnitPrice(tier).toFixed(2)}} EGP/piece
               </span>
             </div>
             <span class="total-price">
-              Total: {{ calculateTotalPrice(tier) | currency:product()?.price?.currency:'symbol':'1.2-2' }}
+              Total: {{ calculateTotalPrice(tier).toFixed(2) }} EGP
             </span>
           </div>
         </ng-template>
@@ -127,11 +143,11 @@
               <span class="quantity">{{ tier.minQty }}+ pieces</span>
               <p-divider layout="vertical" type="solid"></p-divider>
               <span class="unit-price">
-                {{ calculateDiscountedUnitPrice(tier) | currency:product()?.price?.currency:'symbol':'1.2-2' }}/piece
+                {{ calculateDiscountedUnitPrice(tier).toFixed(2) }} EGP/piece
               </span>
             </div>
             <span class="total-price">
-              Total: {{ calculateTotalPrice(tier) | currency:product()?.price?.currency:'symbol':'1.2-2' }}
+              Total: {{ calculateTotalPrice(tier).toFixed(2) }} EGP
             </span>
           </div>
         </ng-template>
@@ -394,10 +410,16 @@
     @if (!isEditing) {
     <div class="flex align-items-center mt-3 gap-2">
       <div class="col-11">
-        <p-button label="Add to Cart" [style]="{ width: '100%'  }" />
+        <p-button label="Add to Cart" [style]="{ width: '100%'  }" (click)="submit()" />
       </div>
       <div class="col-1">
-        <p-button icon="pi pi-heart" severity="secondary" text [style]="{ border: '0.25px solid gray' }" />
+        @if(isWished){
+        <p-button icon="pi pi-heart-fill" severity="secondary" text [style]="{ border: '0.25px solid gray' }"
+          (click)="addToWishList()" />
+        } @else{
+        <p-button icon="pi pi-heart" severity="secondary" text [style]="{ border: '0.25px solid gray' }"
+          (click)="addToWishList()" />
+        }
       </div>
     </div>
     <hr class="my-3" />
@@ -455,4 +477,7 @@
 
     </div>
   </div>
+</div>
+<div class="card flex justify-center gap-2">
+  <p-toast />
 </div>

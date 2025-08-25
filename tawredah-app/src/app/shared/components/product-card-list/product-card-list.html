@@ -67,7 +67,7 @@
 <div class="fancy-card">
   <div class="card-image w-5">
 
-    <img [src]="productData()?.imageUrl?.[0]" [alt]="productData()?.name" />
+    <img [src]="productData.imageUrl[0]" [alt]="productData.name" />
 
 
   </div>
@@ -82,13 +82,13 @@
         </div>
       </div>
       <p class="price mb-0">
-        {{ productData.price.discountTiers[0].minQty | usdToEgp }} -
-        {{ productData.price.discountTiers[2].minQty | usdToEgp }}
+        {{ price(0) }} -
+        {{ price(2)}} EGP
       </p>
       <p class="info-small">Min. order {{productData.inventory.moq}}</p>
     </div>
     <div class="card-actions flex justify-content-between">
-      <button class="btn-action px-4 py-2">Add to Cart</button>
+      <button class="btn-action px-4 py-2" (click)="goToDetails(productData)">Add to Cart</button>
       <button class="btn-icon wishlist ml-auto" (click)="addToWishList()">
         @if (isWished) {
         <i class="pi pi-heart-fill"></i>

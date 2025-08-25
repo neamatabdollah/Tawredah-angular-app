@@ -1,3 +1,4 @@
+import { INotification } from "./notification";
 import { IOrder } from "./order";
 import { IProduct } from "./product";
 
@@ -10,17 +11,17 @@ export interface IUser {
     businessPhoneNumber: string;
     personalPhoneNumber: string;
     addresses: [{
-        id:string;
+        id: string;
         government: string;
         city: string;
         street: string;
         building: string;
     }];
-    paymentMethods?:[{
-        id:string;
-        cardNumber:string,
-        securityCode:string,
-        expiryDate:string
+    paymentMethods?: [{
+        id: string;
+        cardNumber: string,
+        securityCode: string,
+        expiryDate: string
     }]
     avatarUrl?: string;
     role: 'user' | 'factory';
@@ -29,5 +30,6 @@ export interface IUser {
     ordersList?: IOrder[]; // Factory & User
     rate?: number; // Factory
     wishListProducts?: string[]; // User
-    cartProducts?: string[]; // User
+    cartProducts?: IProduct[]; // User
+    notifications?: INotification[]
 }

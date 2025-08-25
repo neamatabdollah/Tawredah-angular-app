@@ -62,12 +62,10 @@ export const LoginStore = signalStore(
         onInit(state) {
             const userService = inject(UsersService);
             const destroy$ = takeUntilDestroyed();
-
             const emailLocalStorage = localStorage.getItem('email');
 
             effect(() => {
                 const currentEmail = state.email() || emailLocalStorage;
-
                 if (currentEmail) {
                     userService.getUserByEmail(currentEmail).then(res => {
                         if (res) {
@@ -76,7 +74,6 @@ export const LoginStore = signalStore(
                                 .subscribe(updatedUser => {
                                     patchState(state, { loggedAccount: updatedUser as IUser });
                                 });
-
                             patchState(state, { isLogin: true });
                         }
                     });

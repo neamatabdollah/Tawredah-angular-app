@@ -3,135 +3,127 @@ import { AuthLayout } from './layout/auth.layout/auth.layout';
 import { LandingPage } from './pages/landing.page/landing.page';
 import { formDeactivationGuard } from './core/guards/form-deactivation.guard';
 import { HomeLayoutComponent } from './layout/home.layout/home.layout.component';
-import { roleActivatedGuard } from './core/guards/role-activated.guard';
 import { SupplierLayoutComponent } from './layout/supplier.layout/supplier.layout.component';
+import { DashboardPageComponent } from './pages/supplier/dashboard-page/dashboard-page';
+import { AuthActivatedGuard } from './core/guards/Auth-activated.guard';
+import { redirectIfLoggedGuard } from './core/guards/redirectIfLogged.guard';
+import { roleActivatedGuard } from './core/guards/role-activated.guard';
 
 export const routes: Routes = [
 
+  // ✅ Supplier Layout (Factories)
   {
     path: 'supplier',
     component: SupplierLayoutComponent,
+    canActivate: [AuthActivatedGuard, roleActivatedGuard],
+    data: { roles: ['factory'] },
     children: [
-      // {
-      //   path: '',
-      //   // component: Dats
-      // },
+      { path: '', component: DashboardPageComponent },
       {
         path: 'pastorders',
-        // canActivate: [roleActivatedGuard],
         loadComponent: () =>
-          import('./pages/supplier/recent-orders.page/recent-orders.page').then(
-            (m) => m.RecentOrdersPage
-          ),
+          import('./pages/supplier/recent-orders.page/recent-orders.page').then(m => m.RecentOrdersPage),
       },
+      {
+        path: 'custom-requests',
+        loadComponent: () =>
+          import('./pages/supplier/customization-requests-page/customization-requests-page').then(m => m.CustomizationRequestsPageComponent),
+      },
+      {
+        path: 'inventory',
+        loadComponent: () =>
+          import('./pages/supplier/inventory-page/inventory-page').then(m => m.InventoryPageComponent),
+      },
+      {
+        path: 'profile',
+        loadComponent: () =>
+          import('./pages/profile.page/profile-page/profile-page').then(m => m.ProfilePage),
+      },
+
+      // ✅ Supplier Not Found (only for suppliers)
+      // {
+      //   path: '**',
+      //   loadComponent: () =>
+      //     import('./pages/supplier/not-found-supplier/not-found-supplier').then(m => m.NotFoundSupplierComponent),
+      // }
     ]
   },
 
-  // Main Layout
+  // ✅ User Layout
   {
     path: '',
     component: HomeLayoutComponent,
     children: [
-      {
-        path: '',
-        component: LandingPage
-      },
+      { path: '', component: LandingPage, canActivate: [redirectIfLoggedGuard] },
       {
         path: 'profile',
-        canActivate: [roleActivatedGuard],
+        canActivate: [AuthActivatedGuard, roleActivatedGuard],
+        data: { roles: ['user'] }, // Only normal users
         loadComponent: () =>
-          import('./pages/profile.page/profile-page/profile-page').then(
-            (m) => m.ProfilePage
-          ),
+          import('./pages/profile.page/profile-page/profile-page').then(m => m.ProfilePage),
       },
       {
         path: 'productDetails/:id',
-        loadComponent: () => import('./pages/product-details.page/product-details-page/product-details-page').then(m => m.ProductDetailsPage)
-
+        canActivate: [AuthActivatedGuard],
+        loadComponent: () =>
+          import('./pages/product-details.page/product-details-page/product-details-page').then(m => m.ProductDetailsPage),
       },
       {
         path: 'cart',
-        canActivate: [roleActivatedGuard],
+        canActivate: [AuthActivatedGuard],
         loadComponent: () =>
-          import('./pages/cart.page/cart.page').then((m) => m.CartPage),
+          import('./pages/cart.page/cart.page').then(m => m.CartPage),
       },
       {
         path: 'notifications',
-        canActivate: [roleActivatedGuard],
+        canActivate: [AuthActivatedGuard],
         loadComponent: () =>
-          import('./pages/notifications.page/notifications.page').then(
-            (m) => m.NotificationsPage
-          ),
+          import('./pages/notifications.page/notifications.page').then(m => m.NotificationsPage),
       },
       {
         path: 'checkout',
-        canActivate: [roleActivatedGuard],
+        canActivate: [AuthActivatedGuard],
         loadComponent: () =>
-          import('./pages/checkout.page/checkout.page').then(
-            (m) => m.CheckoutPage
-          ),
+          import('./pages/checkout.page/checkout.page').then(m => m.CheckoutPage),
       },
       {
         path: 'pastorders',
-        canActivate: [roleActivatedGuard],
+        canActivate: [AuthActivatedGuard],
         loadComponent: () =>
-          import('./pages/past-orders.page/past-orders.page').then(
-            (m) => m.PastOrdersPage
-          ),
+          import('./pages/past-orders.page/past-orders.page').then(m => m.PastOrdersPage),
       },
       {
-        path: 'products',
+        path: 'products', // ✅ No guard → open for everyone
         loadComponent: () =>
-          import('./pages/search-page/search-page').then(
-            (m) => m.SearchPageComponent
-          ),
+          import('./pages/search-page/search-page').then(m => m.SearchPageComponent),
       },
       {
         path: 'wishlist',
-        canActivate: [roleActivatedGuard],
+        canActivate: [AuthActivatedGuard],
         loadComponent: () =>
-          import('./pages/wishlist.page/wishlist.page').then((m) => m.WishlistPage),
+          import('./pages/wishlist.page/wishlist.page').then(m => m.WishlistPage),
       },
       {
-        path: 'checkout',
-        canActivate: [roleActivatedGuard],
+        path: 'requested-products', // ✅ No guard → open for everyone
         loadComponent: () =>
-          import('./pages/checkout.page/checkout.page').then((m) => m.CheckoutPage),
-      },
-      {
-        path: 'requested-products',
-        loadComponent: () =>
-          import('./pages/requested-product.page/requested-product.page').then(
-            (m) => m.RequestedProductsPage
-          ),
+          import('./pages/requested-product.page/requested-product.page').then(m => m.RequestedProductsPage),
       },
       {
         path: 'requested-products-form',
-        canActivate: [roleActivatedGuard],
+        canActivate: [AuthActivatedGuard],
         loadComponent: () =>
-          import('./pages/requested-product-form.page/requested-product-form.page').then(
-            (m) => m.RequestedProductFormPage
-          ),
+          import('./pages/requested-product-form.page/requested-product-form.page').then(m => m.RequestedProductFormPage),
       },
       {
-        path: 'profile',
-        canActivate: [roleActivatedGuard],
+        path: 'requested-products-details', // ✅ Open for all
         loadComponent: () =>
-          import('./pages/profile.page/profile-page/profile-page').then(
-            (m) => m.ProfilePage
-          ),
-      },
-      {
-        path: 'requested-products-details',
-        loadComponent: () =>
-          import(
-            './pages/requested-product-details.page/requested-product-details.page'
-          ).then((m) => m.RequestedProductDetailsPage),
+          import('./pages/requested-product-details.page/requested-product-details.page').then(m => m.RequestedProductDetailsPage),
       },
     ]
   },
-  // Auth layout group
 
+
+  // ✅ Auth Layout
   {
     path: '',
     component: AuthLayout,
@@ -139,33 +131,28 @@ export const routes: Routes = [
       {
         path: 'login',
         loadComponent: () =>
-          import('./pages/login.page/login.page').then((m) => m.LoginPage),
+          import('./pages/login.page/login.page').then(m => m.LoginPage),
       },
       {
         path: 'register',
         canDeactivate: [formDeactivationGuard],
         loadComponent: () =>
-          import('./pages/register.page/register.page').then(
-            (m) => m.RegisterPage
-          ),
+          import('./pages/register.page/register.page').then(m => m.RegisterPage),
       },
     ],
   },
 
-  // Not Found Layout
+  // ✅ Unauthorized Page
   {
     path: 'not-authorized',
     loadComponent: () =>
-      import('./pages/not-autherized.page/not-autherized.page.component').then(
-        (m) => m.NotAutherizedPageComponent
-      ),
+      import('./pages/not-autherized.page/not-autherized.page.component').then(m => m.NotAutherizedPageComponent),
   },
-  // Not Found Layout
+
+  // ✅ Global Fallback (if nothing matches at all)
   {
     path: '**',
     loadComponent: () =>
-      import('./pages/not-found.page/not-found.page').then(
-        (m) => m.NotFoundPage
-      ),
-  },
+      import('./pages/not-found.page/not-found.page').then(m => m.NotFoundPage),
+  }
 ];

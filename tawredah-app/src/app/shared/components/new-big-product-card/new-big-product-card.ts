@@ -6,6 +6,9 @@ import { LoginStore } from '../../../core/store/login.store';
 import { take } from 'rxjs';
 import { MessageService } from 'primeng/api';
 import { Toast } from 'primeng/toast';
+import { Router } from '@angular/router';
+import { IProduct } from '../../../core/models/product';
+import { NotificationService } from '../../../core/services/notification.service';
 
 
 
@@ -17,12 +20,13 @@ import { Toast } from 'primeng/toast';
   providers: [MessageService]
 })
 export class NewBigProductCard {
-  @Input() product: any;
+  @Input() product!: IProduct;
   private userService = inject(UsersService)
   private userStore = inject(LoginStore)
   private token = localStorage.getItem("token");
   private email = localStorage.getItem("email")
   private _messageService = inject(MessageService)
+  private notificationService = inject(NotificationService)
   isWished = false;
 
   constructor() {
@@ -30,7 +34,7 @@ export class NewBigProductCard {
       if (this.token && this.email) {
         const userId = this.userStore.loggedAccount()?.id;
         const productId = this.product?.id;
-
+        
         if (!userId || !productId) return;
 
         this.userService.get$(userId).pipe(take(1)).subscribe(user => {
@@ -55,30 +59,36 @@ export class NewBigProductCard {
         if (existingWishlist.includes(productId)) {
           updatedWishlist = existingWishlist.filter(id => id !== productId);
           this.showContrast("Info", `${this.product.name} is removed from your wishlist`);
+          this.notificationService.info(`${this.product.name} is removed from your wishlist`);
           this.isWished = false;
         } else {
           updatedWishlist = [...existingWishlist, productId];
           this.showContrast("Info", `${this.product.name} is added to your wishlist`);
+          this.notificationService.success(`${this.product.name} is added to your wishlist`, { sourceType: 'product', sourceId: productId, route: `/wishlist` });
           this.isWished = true;
         }
 
         this.userService.update(userId, { wishListProducts: updatedWishlist })
           .then(() => console.log('Wishlist updated successfully'))
           .catch(error => console.error('Error updating wishlist', error));
-
-        console.log(updatedWishlist);
       });
     } else {
       this.showContrast("Error", "You're not logged in!");
     }
   }
 
-    private router = inject(Router);
-    
-  goToDetails(product:IProduct){
-    this.router.navigate(['/productDetails',product.id]);
+  private router = inject(Router);
+
+  goToDetails(product: IProduct) {
+    this.router.navigate(['/productDetails', product.id]);
     console.log(product);
-    
+  }
+
+  price(index: number = 0): string {
+    const moq = this.product.price.discountTiers[index].minQty
+    const percent = this.product.price.discountTiers[index].percent
+    const priceAfterDiscount = moq * (1 - percent / 100);
+    return (priceAfterDiscount * this.product.price.unit).toFixed(1);
   }
 
   showContrast(summary: string, detail: string) {

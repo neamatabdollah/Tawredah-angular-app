@@ -51,4 +51,10 @@ export interface IProduct {
     };
     createdAt: any;
     updatedAt: any;
+    selectedOptions?: {
+        color?: string;
+        size?: string;
+        other?: string;
+        tier? :IDiscountTier;
+    }
 }

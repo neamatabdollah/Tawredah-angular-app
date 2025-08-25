@@ -17,7 +17,7 @@
         </div>
       </div>
       <p class="price mb-0">
-        {{ product.price.discountTiers[0].minQty | usdToEgp }} - {{ product.price.discountTiers[2].minQty | usdToEgp }}
+        {{ price(0) }} - {{ price(2) }} EGP
       </p>
       <p class="info-small">Min. order {{product.inventory.moq}}</p>
     </div>

@@ -10,7 +10,6 @@ export class UsdToEgpPipe implements PipeTransform {
     if (!value && value !== 0) return '';
     const rate = customRate || this.exchangeRate;
     const egpValue = value * rate;
-    return `${egpValue.toFixed(2)} EGP`;
+  return `${egpValue.toFixed(1)} EGP`;
   }
-
 }

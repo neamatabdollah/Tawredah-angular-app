@@ -1,5 +1,5 @@
 
-import { Component, inject, signal } from '@angular/core';
+import { Component, effect, inject, signal } from '@angular/core';
 import { CommonModule, CurrencyPipe } from '@angular/common';
 import { FormsModule, ReactiveFormsModule, FormBuilder, FormGroup, FormArray, Validators } from '@angular/forms';
 import { FileUploadModule } from 'primeng/fileupload';
@@ -15,11 +15,15 @@ import { TextareaModule } from 'primeng/textarea';
 import { InputText } from "primeng/inputtext";
 import { InputNumber } from "primeng/inputnumber";
 import { IProduct } from '../../../core/models/product';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { ProductsStore } from '../../../core/store/products.store';
 import { ProductsService } from '../../../core/services/products.service';
 import { MessageService } from 'primeng/api';
 import { ToastModule } from 'primeng/toast';
+import { LoginStore } from '../../../core/store/login.store';
+import { take } from 'rxjs';
+import { UsersService } from '../../../core/services/user.service';
+import { NotificationService } from '../../../core/services/notification.service';
 
 interface Review {
   img: any;
@@ -59,24 +63,32 @@ interface PriceOption {
   ],
   templateUrl: './product-details-page.html',
   styleUrl: './product-details-page.css',
+  providers: [MessageService]
 })
 export class ProductDetailsPage {
-  // [x: string]: any;
   private fb = inject(FormBuilder);
   private route = inject(ActivatedRoute);
   private productsStore = inject(ProductsStore);
   private ProductsService = inject(ProductsService);
   private messageService = inject(MessageService);
-
-
+  private loginStore = inject(LoginStore)
+  public userRole: string | null = null;
+  private _messageService = inject(MessageService)
+  private router = inject(Router);
   productId: string | null = null;
   product = signal<IProduct | null>(null);
   form!: FormGroup;
   isEditing = false;
   loading = false;
+  private token = localStorage.getItem("token");
+  private email = localStorage.getItem("email")
+  private userStore = inject(LoginStore)
+  private userService = inject(UsersService)
+  private notificationService = inject(NotificationService)
+  isWished = false;
 
   selectedTier: any = null;
-  selectedCurrency: string = 'USD';
+  selectedCurrency: string = 'EGP';
   currencyOptions = [
     { name: 'US Dollar', code: 'USD' },
     { name: 'Euro', code: 'EUR' },
@@ -97,7 +109,6 @@ export class ProductDetailsPage {
   newColor = '';
   newSize = '';
   newExtra = '';
-
   showAll = false;
   reviews: Review[] = [
     {
@@ -126,7 +137,7 @@ export class ProductDetailsPage {
   responsiveOptions: any[] = [];
 
   constructor() {
-const id = this.route.snapshot.paramMap.get('id');
+    const id = this.route.snapshot.paramMap.get('id');
     if (id) {
       this.productId = id;
       const foundProduct = this.productsStore.products()?.find(p => p.id === id) ?? null;
@@ -141,8 +152,24 @@ const id = this.route.snapshot.paramMap.get('id');
       }
 
     }
-  }
 
+    effect(() => {
+      let loggedAcc = this.loginStore.loggedAccount()
+      if (loggedAcc) {
+        this.userRole = loggedAcc.role;
+      }
+
+      // effect(() => {
+      // const loggedAcc = this.loginStore.loggedAccount();
+      const productId = this.productId;
+
+      if (loggedAcc && productId) {
+        const wishList = loggedAcc.wishListProducts || [];
+        this.isWished = wishList.includes(productId);
+      }
+      // });
+    })
+  }
 
   // Function to convert File to Base64
   private fileToBase64(file: File): Promise<string> {
@@ -397,5 +424,102 @@ const id = this.route.snapshot.paramMap.get('id');
 
   cancelEdit() {
     this.isEditing = false;
+  }
+
+  addToWishList() {
+    if (this.token && this.email) {
+      const userId = this.userStore.loggedAccount()?.id;
+      const productId = this.productId;
+
+      if (!userId || !productId) return;
+
+      this.userService.get$(userId).pipe(take(1)).subscribe(user => {
+        const existingWishlist: string[] = user?.wishListProducts || [];
+        let updatedWishlist: string[];
+
+        if (existingWishlist.includes(productId)) {
+          updatedWishlist = existingWishlist.filter(id => id !== productId);
+          this.showContrast("Info", `${this.product.name} is removed from your wishlist`);
+          this.isWished = false;
+        } else {
+          updatedWishlist = [...existingWishlist, productId];
+          this.showContrast("Info", `${this.product.name} is added to your wishlist`);
+          this.isWished = true;
+        }
+
+        this.userService.update(userId, { wishListProducts: updatedWishlist })
+          .then(() => console.log('Wishlist updated successfully'))
+          .catch(error => console.error('Error updating wishlist', error));
+      });
+    } else {
+      this.showContrast("Error", "You're not logged in!");
+    }
+  }
+
+
+  addToCart(productData: any) {
+    if (this.token && this.email) {
+      const userId = this.userStore.loggedAccount()?.id;
+
+      if (!userId || !productData) return;
+
+      this.userService.get$(userId).pipe(take(1)).subscribe(user => {
+        const existingCart: any[] = user?.cartProducts || [];
+        let updatedCart: any[];
+
+        // Check if the product (with same ID) already exists in cart
+        const existingIndex = existingCart.findIndex(item => item.id === productData.id);
+
+        if (existingIndex !== -1) {
+          // Update the existing product with new data
+          updatedCart = [...existingCart];
+          updatedCart[existingIndex] = productData;
+          this.showContrast("Success", `${productData.name} in your cart was updated`);
+          this.notificationService.success(`${productData.name} in your cart was updated`);
+
+        } else {
+          // Add new product with options
+          updatedCart = [...existingCart, productData];
+          this.showContrast("Success", `${productData.name} is added to your cart`);
+          this.notificationService.success(`${productData.name} is added to your cart`, { sourceType: 'product', sourceId: productData.id, route: `/cart` });
+        }
+
+        this.userService.update(userId, { cartProducts: updatedCart })
+          .then(() => console.log('Cart updated successfully', updatedCart))
+          .catch(error => console.error('Error updating cart', error));
+      });
+    } else {
+      this.showContrast("Error", "You're not logged in!");
+    }
+  }
+
+  price(index: number = 0): string {
+    const moq = this.product()!.price.discountTiers[index].minQty
+    const percent = this.product()!.price.discountTiers[index].percent
+    const priceAfterDiscount = moq * (1 - percent / 100);
+    return (priceAfterDiscount * this.product()!.price.unit).toFixed(1);
+  }
+
+  showContrast(summary: string, detail: string) {
+    this._messageService.add({ severity: 'secondary', summary, detail });
+  }
+
+  submit() {
+    const data = {
+      ...this.product(),
+      selectedOptions: {
+        color: this.selectedColor,
+        size: this.selectedSize,
+        tier: this.selectedTier,
+        extra: this.selectedExtra
+      }
+    }
+
+    if (this.selectedColor && this.selectedSize && this.selectedTier && this.selectedExtra) {
+      this.addToCart(data);
+      this.router.navigate(['/cart']);
+    } else {
+      this.showContrast("Error", "Please select all options before adding to cart");
+    }
   }
 }

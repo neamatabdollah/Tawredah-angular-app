@@ -1,16 +1,16 @@
 import { Component } from '@angular/core';
-import { SupplierDashboardComponent } from '../../pages/supplier-dashboard/supplier-dashboard';
-import { SupplierSidebarComponent } from "../../shared/components/supplier-sidebar/supplier-sidebar";
-import { SupplierNavbarComponent } from "../../shared/components/supplier-navbar/supplier-navbar";
+
 import { RouterOutlet } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { DividerModule } from 'primeng/divider';
 import { BadgeModule } from 'primeng/badge';
 import { ButtonModule } from 'primeng/button';
+import { SupplierSidebarComponent } from '../../shared/components/supplier/supplier-sidebar/supplier-sidebar';
+import { SupplierNavbarComponent } from '../../shared/components/supplier/supplier-navbar/supplier-navbar';
 
 @Component({
   selector: 'app-supplier.layout',
-  imports: [SupplierDashboardComponent, SupplierSidebarComponent, SupplierNavbarComponent, RouterOutlet, CommonModule,
+  imports: [ SupplierSidebarComponent, SupplierNavbarComponent, RouterOutlet, CommonModule,
     DividerModule,
     BadgeModule,
     ButtonModule,
