@@ -10,22 +10,20 @@ import { IProduct } from '../../../core/models/product';
   styleUrl: './new-requested-card.scss'
 })
 export class NewRequestedCard {
-    @Input() product: any;
-    upvotes= 120;
+  @Input() product!: any;
 
-    private router =inject(Router);
-    goToDetails(product:IProduct){
-      this.router.navigate(['/productDetails',product.id])
-    }
-      upvoteClicked = false;
-  upvoteProduct(product: any) {
-    if (this.upvoteClicked) {
-      product.upvotes -= 1;
-      this.upvoteClicked = false;
-      return;
-    }
-    product.upvotes += 1;
-    this.upvoteClicked = true;
+  upvotes = 120;
+  upvoteClicked = false;
+
+  constructor(private router: Router) {}
+
+  goToDetails(product: IProduct) {
+    this.router.navigate(['/requested-products-details', product.id]);
+  }
+
+  upvoteProduct(product: IProduct) {
+    this.upvoteClicked = !this.upvoteClicked;
+    this.upvotes += this.upvoteClicked ? 1 : -1;
   }
 
 }

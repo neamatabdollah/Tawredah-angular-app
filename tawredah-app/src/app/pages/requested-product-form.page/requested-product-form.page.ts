@@ -48,9 +48,9 @@ export class RequestedProductFormPage {
 
   constructor(private config: PrimeNG, private messageService: MessageService) { }
 
-  category = ["Packaging", "Raw Material", "Plastic", "Glass", "Other"];
-  subCategory = ["Sub Category 1", "Sub Category 2", "Sub Category 3"];
-  material = ["Material 1", "Material 2", "Material 3"];
+  category = ["Container", "Crafting", "Fabrics & Clothing", "Packaging"];
+  subCategory = ["Bottles", "Jars", "Bags", "Strings", "Boxes", "Accessories"];
+  material = ["Glass", "Plastic", "Wood", "Cardboard", "Metal"];
 
   files: File[] = [];
   totalSize: number = 0;
@@ -59,12 +59,11 @@ export class RequestedProductFormPage {
 
   ngOnInit() {
     this.registerForm = this.fb.group({
-      productName: ['', [Validators.required]],
+      name: ['', [Validators.required]],
       description: ['', [Validators.required]],
       category: ['', [Validators.required]],
       subCategory: ['', [Validators.required]],
       material: ['', [Validators.required]],
-      packageSize: ['', [Validators.required]],
       productHeight: ['', [Validators.required]],
       productLength: ['', [Validators.required]],
       productWidth: ['', [Validators.required]],
@@ -257,8 +256,7 @@ const removedFile = event.file;
 //   totalSizePercent: number = 0;
 
 //   ngOnInit() {
-//     this.registerForm = this.fb.group({
-//       productName: ['', [Validators.required]],
+//     this.registerForm = this.fb.group({name: ['', [Validators.required]],
 //       description: ['', [Validators.required]],
 //       category: ['', [Validators.required]],
 //       subCategory: ['', [Validators.required]],
@@ -290,7 +288,7 @@ const removedFile = event.file;
 //           name: '',
 //           rating: 0,
 //         },
-//         name: v.productName,
+//       name,
 //         description: v.description,
 //         category: {
 //           main: v.category,

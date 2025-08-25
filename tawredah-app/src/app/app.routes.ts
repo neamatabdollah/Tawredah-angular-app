@@ -126,7 +126,7 @@ export const routes: Routes = [
         loadComponent:()=> import('./pages/add-product/add-product').then(m=>m.AddProductComponent)
       },
       {
-        path: 'requested-products-details',
+        path: 'requested-products-details/:id',
         loadComponent: () =>
           import(
             './pages/requested-product-details.page/requested-product-details.page'
