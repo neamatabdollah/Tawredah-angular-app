@@ -49,14 +49,17 @@ export class NavbarGeneralComponent {
     },
   ];
   wishListCount = 0;
-
-
+  cartCount = 0
+  notificationCount = 0
+  
   constructor() {
     effect(() => {
       if (this.loginStore.email()) {
         this.isLoggedIn = this.loginStore.isLogin();
         this.userName = this.loginStore.loggedAccount()?.businessName ?? '';
         this.wishListCount = this.loginStore.loggedAccount()?.wishListProducts?.length ?? 0;
+        this.cartCount = this.loginStore.loggedAccount()?.cartProducts?.length ?? 0;
+        this.notificationCount = this.loginStore.loggedAccount()?.notifications?.length ?? 0;
       }
     });
   }
@@ -158,6 +161,8 @@ export class NavbarGeneralComponent {
     this.authService.logout().then(() => {
       const currentUrl = this.router.url;
       localStorage.removeItem('token');
+      localStorage.removeItem('email');
+      this.router.navigate(['/']);
       window.location.reload();
     });
 

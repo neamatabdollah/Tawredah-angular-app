@@ -118,7 +118,6 @@ export class LoginPage {
       localStorage.setItem("token", "true")
       this._loginStore.setLogIn()
       this._router.navigateByUrl('');
-
     })
   }
 

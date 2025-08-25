@@ -19,9 +19,9 @@ app-supplier-sidebar {
 
 .card-container {
   margin-top: 7rem;
-  width: 80%;
+  width: 75%;
   position: relative;
-  left: 17%;
+  left: 22%;
   transition: all 0.3s ease;
   background-color: var(--primary-color-dark);
 }

@@ -15,11 +15,11 @@
   </div>
 
   <!-- Wishlist Items -->
-  @if (wishlistItems) {
+  @if (wishlistItems.length> 0) {
   <div class="wishlist-items" data-aos="fade-up" data-aos-duration="1000" data-aos-easing="ease-in-out">
-    @for (item of wishlistItems; track $index; let i = $index) {
-    <div class="wishlist-item" [attr.id]="'wishlist-item-' + item?.id" data-aos="fade-up" data-aos-duration="1000"
-      data-aos-easing="ease-in-out">
+    @for (item of wishlistItems; track item.id; let i = $index) {
+    <div class="wishlist-item" [class.removing]="removingItems.has(item.id)" [attr.id]="'wishlist-item-' + item?.id"
+      data-aos="fade-up" data-aos-duration="1000" data-aos-easing="ease-in-out">
       <div class="item-image">
 
         <img [src]="item.imageUrl" [alt]="item.name" />
@@ -29,27 +29,16 @@
         <!-- <p class="price">{{ item.price | currency : "EGP" }}</p> -->
 
         <p class="price">
-          {{ getPriceRange(item).min | number : "1.0-2" }}–{{ getPriceRange(item).max | number : "1.0-2"
-          }}{{ item.price.currency }}
+          {{ item.price.discountTiers[0].minQty | usdToEgp }} - {{ item.price.discountTiers[2].minQty | usdToEgp }}
         </p>
 
         <div class="actions">
-          <button
-            pButton
-            type="button"
-            class="add-btn"
-            (click)="goToDetails(item)"
-          >
+          <button pButton type="button" class="add-btn" (click)="goToDetails(item)">
             <i class="pi pi-info-circle"></i> View Details
           </button>
-          <button
-            pButton
-            type="button"
-            label=""
-            icon="pi pi-trash"
-            class="remove-btn"
-            (click)="removeFromWishlist(item)"
-          ></button>
+          <button pButton type="button" label="" icon="pi pi-trash" class="remove-btn"
+            (click)="removeFromWishList(item)"></button>
+
         </div>
       </div>
     </div>
@@ -63,3 +52,6 @@
   </div>
   }
 </section>
+<div class="card flex justify-center gap-2">
+  <p-toast />
+</div>

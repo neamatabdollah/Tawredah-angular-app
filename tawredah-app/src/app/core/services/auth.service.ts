@@ -80,8 +80,11 @@ export class AuthService {
           if (!res.items.some(u => u.email === userData.email)) {
             this._usersService.create(userData);
             this._loginStore.setEmail(userData.email)
+            localStorage.setItem("email", userData.email)
+            
           } else {
             this._loginStore.setEmail(userData.email)
+            localStorage.setItem("email", userData.email)
           }
         })
       })

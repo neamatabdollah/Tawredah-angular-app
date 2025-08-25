@@ -7,6 +7,8 @@ import { take } from 'rxjs';
 import { MessageService } from 'primeng/api';
 import { Toast } from 'primeng/toast';
 import { IProduct } from '../../../core/models/product';
+import { Router } from '@angular/router';
+import { NotificationService } from '../../../core/services/notification.service';
 
 @Component({
   selector: 'app-product-card-list',
@@ -26,6 +28,8 @@ export class ProductCardList {
   private token = localStorage.getItem("token");
   private email = localStorage.getItem("email")
   private _messageService = inject(MessageService)
+  private router = inject(Router);
+  private notificationService = inject(NotificationService)
   isWished = false;
 
   constructor() {
@@ -58,10 +62,12 @@ export class ProductCardList {
         if (existingWishlist.includes(productId)) {
           updatedWishlist = existingWishlist.filter(id => id !== productId);
           this.showContrast("Info", `${this.productData.name} is removed from your wishlist`);
+          this.notificationService.info(`${this.productData.name} is removed from your wishlist`);
           this.isWished = false;
         } else {
           updatedWishlist = [...existingWishlist, productId];
           this.showContrast("Info", `${this.productData.name} is added to your wishlist`);
+          this.notificationService.success(`${this.productData.name} is added to your wishlist`, { sourceType: 'product', sourceId: this.productData.id, route: `/wishlist` });
           this.isWished = true;
         }
 
@@ -73,9 +79,21 @@ export class ProductCardList {
       });
     } else {
       this.showContrast("Error", "You're not logged in!");
+      // this.notificationService.error("You're not logged in!");
     }
   }
 
+  goToDetails(product: IProduct) {
+    this.router.navigate(['/productDetails', product.id]);
+    console.log(product);
+  }
+
+  price(index: number = 0): string {
+    const moq = this.productData.price.discountTiers[index].minQty
+    const percent = this.productData.price.discountTiers[index].percent
+    const priceAfterDiscount = moq * (1 - percent / 100);
+    return (priceAfterDiscount * this.productData.price.unit).toFixed(1);
+  }
 
   showContrast(summary: string, detail: string) {
     this._messageService.add({ severity: 'secondary', summary, detail });

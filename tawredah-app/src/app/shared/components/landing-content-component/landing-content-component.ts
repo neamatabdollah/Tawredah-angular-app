@@ -11,6 +11,7 @@ import { LogosSliderComponentComponent } from "../logos-slider-component/logos-s
 import { NewBigProductCard } from "../new-big-product-card/new-big-product-card";
 import { ProductsStore } from '../../../core/store/products.store';
 import { IProduct } from '../../../core/models/product';
+import { LoginStore } from '../../../core/store/login.store';
 
 @Component({
   selector: 'app-landing-content-component',
@@ -22,6 +23,7 @@ import { IProduct } from '../../../core/models/product';
 
 export class LandingContentComponent implements OnInit {
   private _productsStore = inject(ProductsStore);
+  private _loginStore = inject(LoginStore);
   form!: FormGroup;
   categories = ['Container', 'Fabrics & Clothing', 'Packaging' , 'Crafting'];
 
@@ -56,7 +58,8 @@ export class LandingContentComponent implements OnInit {
           'Container': prod.filter(p => p.category.main === 'Container'),
           'Crafting': prod.filter(p => p.category.main === 'Crafting')
         };
-        console.log(this.productsByCategory);
+        // console.log(this.productsByCategory);
+        console.log(this._loginStore.loggedAccount());
         
       }
     })

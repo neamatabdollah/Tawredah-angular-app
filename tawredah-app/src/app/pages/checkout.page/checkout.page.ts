@@ -78,6 +78,8 @@ export class CheckoutPage {
   }
 
   placeOrder() {
+    console.log("XXX");
+    
     console.log('Order placed:', {
       shippingDetails: this.shippingDetails,
       paymentMethod: this.paymentMethod,
@@ -86,14 +88,13 @@ export class CheckoutPage {
       total: this.getTotal(),
     });
 
-    alert('✅ Your order has been placed successfully!');
     this.cartService.clearCart();
     // this.messageService.add({
     //   severity: 'success',
     //   summary: 'Order Placed',
     //   detail: '✅ Your order has been placed successfully!',
     // });
-
-    // this.cartService.clearCart();
   }
+
+  
 }
