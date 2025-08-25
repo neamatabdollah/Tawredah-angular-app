@@ -39,6 +39,10 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./pages/profile.page/profile-page/profile-page').then(m => m.ProfilePage),
       },
+{
+        path:'addProduct',
+        loadComponent:()=> import('./pages/add-product/add-product').then(m=>m.AddProductComponent)
+      },
 
       // ✅ Supplier Not Found (only for suppliers)
       // {
@@ -116,6 +120,16 @@ export const routes: Routes = [
       },
       {
         path: 'requested-products-details', // ✅ Open for all
+        path: 'profile',
+        canActivate: [roleActivatedGuard],
+        loadComponent: () =>
+          import('./pages/profile.page/profile-page/profile-page').then(
+            (m) => m.ProfilePage
+          ),
+      },
+            
+      {
+        path: 'requested-products-details/:id',
         loadComponent: () =>
           import('./pages/requested-product-details.page/requested-product-details.page').then(m => m.RequestedProductDetailsPage),
       },

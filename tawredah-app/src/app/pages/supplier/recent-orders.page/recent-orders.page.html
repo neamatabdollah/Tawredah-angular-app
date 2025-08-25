@@ -32,6 +32,20 @@
             <p-tag [value]="order.status" [severity]="getSeverity(order.status)"></p-tag>
           </td>
         </tr>
+<!-- <app-supplier-navbar
+  [sidebarCollapsed]="sidebarCollapsed"
+  [userName]="userName"
+  [darkMode]="darkMode"
+  (sidebarToggled)="toggleSidebar()"
+  (darkModeToggled)="toggleDarkMode()"
+>
+</app-supplier-navbar>
+
+<app-supplier-sidebar
+  [collapsed]="sidebarCollapsed"
+  (collapsedToggled)="sidebarCollapsed = $event"
+>
+</app-supplier-sidebar> -->
 
         <!-- Expanded details row -->
         @if (selectedOrder?.id === order.id) {

@@ -12,6 +12,7 @@ import { NotificationService } from '../../../core/services/notification.service
 
 
 
+
 @Component({
   selector: 'app-new-big-product-card',
   imports: [CommonModule, UsdToEgpPipe, Toast],

@@ -57,4 +57,5 @@ export interface IProduct {
         other?: string;
         tier? :IDiscountTier;
     }
+    vote?:number;
 }

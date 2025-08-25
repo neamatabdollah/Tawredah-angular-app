@@ -14,6 +14,7 @@ import { MessageService } from 'primeng/api';
 import { UsersService } from '../../core/services/user.service';
 import { ToastModule } from 'primeng/toast';
 
+
 @Component({
   selector: 'app-wishlist.page',
   standalone: true,
@@ -57,6 +58,7 @@ export class WishlistPage {
   }
 
   private _productsStore = inject(ProductsStore);
+
   products = signal<IProduct[]>([]);
 
 
@@ -69,11 +71,6 @@ export class WishlistPage {
       console.log(this.products());
     });
   }
-
-
-  // removeFromWishlist(itemId: string): void {
-
-  // }
 
   getPriceRange(item: any): { min: number; max: number } {
     const unitPrice = item.price.unit;
@@ -137,5 +134,6 @@ export class WishlistPage {
 
   showContrast(summary: string, detail: string) {
     this._messageService.add({ severity: 'secondary', summary, detail });
+
   }
 }
