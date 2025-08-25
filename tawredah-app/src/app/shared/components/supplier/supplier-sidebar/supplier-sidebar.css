@@ -45,7 +45,7 @@
   background-color: var(--primary-hover);
 }
 
-.menu-item.active {
+.menu-item:focus {
   color: var(--brand-primary-color);
   background-color: var(--primary-hover);
 }

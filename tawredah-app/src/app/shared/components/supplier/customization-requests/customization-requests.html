@@ -12,9 +12,9 @@
     </div>
 
     <!-- Filter Menu -->
-    <p-menu #menu [model]="statusMenuItems" [popup]="true"></p-menu>
+    <!-- <p-menu #menu [model]="statusMenuItems" [popup]="true"></p-menu>
     <button pButton pRipple icon="pi pi-filter" label="{{getSelectedStatusLabel()}}" (click)="menu.toggle($event)"
-      class="p-button-outlined filter-btn"></button>
+      class="p-button-outlined filter-btn"></button> -->
 
     @if (selectedStatus) {
     <button pButton pRipple icon="pi pi-times" label="Clear Filter" (click)="clearStatusFilter()"
@@ -23,44 +23,52 @@
   </div>
 
   <p-table [value]="filteredRequests" [rows]="5" [paginator]="true" styleClass="p-datatable-sm" [scrollable]="true"
-    scrollHeight="flex" [rowsPerPageOptions]="[5, 10, 20]">
+    scrollHeight="flex">
 
     <ng-template pTemplate="header">
       <tr>
+        <!-- <th>Image</th> -->
+        <th>Image</th>
+        <th>Name</th>
         <th>Request ID</th>
-        <th>Product</th>
         <th>Custom Details</th>
         <th>Status</th>
-        <th>Actions</th>
+        <th>Vote</th>
+        <th>To Details</th>
       </tr>
     </ng-template>
 
     <ng-template pTemplate="body" let-request>
       <tr>
-        <td>{{request.id}}</td>
+        <!-- <td><img [src]="request.image" alt="image"></td> -->
+        <td>{{request.image}}</td>
         <td>{{request.product}}</td>
-        <td>{{request.details}}</td>
+        <td>{{request.id}}</td>
+        <td class="text-justify	">{{request.details}}</td>
         <td>
           <p-tag [value]="request.status" [severity]="getSeverity(request.status)"></p-tag>
         </td>
         <td>
+          {{request.votes}}
+        </td>
+        <td>
           <button pButton pRipple icon="pi pi-eye" class="p-button-rounded p-button-text p-button-sm"
-            [pTooltip]="'View details'" tooltipPosition="top"></button>
+            [pTooltip]="'View details'" tooltipPosition="top" (click)="toDetails(request.id)"></button>
 
-          @if (request.status === 'Under Review') {
-          <button pButton pRipple icon="pi pi-check"
+          <!-- @if (request.status === 'Under Review') { -->
+          <!-- <button pButton pRipple icon="pi pi-check"
             class="p-button-rounded p-button-text p-button-success p-button-sm ml-2" (click)="approveRequest(request)"
-            [pTooltip]="'Approve request'" tooltipPosition="top"></button>
-          <button pButton pRipple icon="pi pi-times"
+            [pTooltip]="'Approve request'" tooltipPosition="top"></button> -->
+          <!-- <button pButton pRipple icon="pi pi-times"
             class="p-button-rounded p-button-text p-button-danger p-button-sm ml-2" (click)="rejectRequest(request)"
-            [pTooltip]="'Reject request'" tooltipPosition="top"></button>
-          }
-          @else {
+            [pTooltip]="'Reject request'" tooltipPosition="top"></button> -->
+          <!-- } -->
+          <!-- @else {
           <button pButton pRipple icon="pi pi-check"
             class="p-button-rounded p-button-text p-button-success p-button-sm ml-2 p-disabled" disabled></button>
           <button pButton pRipple icon="pi pi-times"
             class="p-button-rounded p-button-text p-button-danger p-button-sm ml-2 p-disabled" disabled></button>
-          }
+          } -->
         </td>
       </tr>
     </ng-template>

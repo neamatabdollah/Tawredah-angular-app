@@ -21,10 +21,14 @@
         <!-- to render icons only -->
       </a>
       }
+      @if(role == "factory"){
+      <a routerLink="/supplier" class="nav-link"><i class="pi pi-chart-bar"></i> Dashboard</a>
+      }
     </div>
     }
 
     <!-- cart button -->
+    @if(role != 'factory'){
     <button class="theme-btn desktop-render relative" routerLink="/cart">
       <i class="pi pi-shopping-cart"></i>
       <div class="enumerator">{{cartCount}}</div>
@@ -43,6 +47,7 @@
     <button class="theme-btn desktop-render" (click)="toggleTheme()">
       <i class="pi" [ngClass]="isDarkMode ? 'pi-sun' : 'pi-moon'"></i>
     </button>
+
 
     <!-- Login/Register Links (Desktop) -->
     @if (!isTabletOrMobile) { @if (!isLoggedIn) {
@@ -63,6 +68,7 @@
       }
     </div>
     } }
+    }
 
     <!-- Tablet Auth Links -->
     <!-- @if (isTablet) { @if (!isLoggedIn) {

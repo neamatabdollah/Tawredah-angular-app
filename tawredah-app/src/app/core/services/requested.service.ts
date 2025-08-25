@@ -11,6 +11,8 @@ import {
   serverTimestamp,
   CollectionReference,
   collectionData,
+  query,
+  getDocs,
 } from '@angular/fire/firestore';
 import {
   Storage,
@@ -36,6 +38,12 @@ export class RequestedService {
     const colRef = collection(this.firestore, 'requestedProducts');
     return collectionData(colRef, { idField: 'id' }) as Observable<IProduct[]>;
   }
+
+  async list(): Promise<IProduct[]> {
+    const q = query(this.colRef);
+    const snapshot = await getDocs(q);
+    return snapshot.docs.map(doc => doc.data() as IProduct);
+  }
   /** Upload a single file to Firebase Storage and return its download URL */
   private async uploadImage(file: File): Promise<string> {
     const ts = Date.now();
@@ -57,25 +65,24 @@ export class RequestedService {
   }
 
   /** CREATE (auto-generated ID) — saves into 'requestedProducts' and writes image URLs */
-async create(product: IProduct): Promise<string> {
-  const newDocRef = doc(this.colRef);
+  async create(product: IProduct): Promise<string> {
+    const newDocRef = doc(this.colRef);
 
-  await setDoc(newDocRef, {
-    ...product,
-    id: newDocRef.id,
-    createdAt: serverTimestamp(),
-    updatedAt: serverTimestamp()
-  } as IProduct);
+    await setDoc(newDocRef, {
+      ...product,
+      id: newDocRef.id,
+      createdAt: serverTimestamp(),
+      updatedAt: serverTimestamp()
+    } as IProduct);
 
-  return newDocRef.id;
-}
+    return newDocRef.id;
+  }
 
   /** READ one as Observable (live updates) */
-/** READ one as Observable (live updates) */
-get$(id: string): Observable<IProduct | undefined> {
-  const docRef = doc(this.colRef, id);
-  return docData(docRef, { idField: 'id' }) as Observable<IProduct | undefined>;
-}
+  get$(id: string): Observable<IProduct | undefined> {
+    const docRef = doc(this.colRef, id);
+    return docData(docRef, { idField: 'id' }) as Observable<IProduct | undefined>;
+  }
   /** READ once (no live updates) */
   async getOnce(id: string): Promise<IProduct | null> {
     const snap = await getDoc(doc(this.colRef, id));

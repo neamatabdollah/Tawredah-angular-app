@@ -8,6 +8,7 @@ import { DashboardPageComponent } from './pages/supplier/dashboard-page/dashboar
 import { AuthActivatedGuard } from './core/guards/Auth-activated.guard';
 import { redirectIfLoggedGuard } from './core/guards/redirectIfLogged.guard';
 import { roleActivatedGuard } from './core/guards/role-activated.guard';
+import { InventoryPageComponent } from './pages/supplier/inventory-page/inventory-page';
 
 export const routes: Routes = [
 
@@ -18,7 +19,7 @@ export const routes: Routes = [
     canActivate: [AuthActivatedGuard, roleActivatedGuard],
     data: { roles: ['factory'] },
     children: [
-      { path: '', component: DashboardPageComponent },
+      { path: '', component: InventoryPageComponent },
       {
         path: 'pastorders',
         loadComponent: () =>
@@ -29,11 +30,11 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./pages/supplier/customization-requests-page/customization-requests-page').then(m => m.CustomizationRequestsPageComponent),
       },
-      {
-        path: 'inventory',
-        loadComponent: () =>
-          import('./pages/supplier/inventory-page/inventory-page').then(m => m.InventoryPageComponent),
-      },
+      // {
+      //   path: 'inventory',
+      //   loadComponent: () =>
+      //     import('./pages/supplier/inventory-page/inventory-page').then(m => m.InventoryPageComponent),
+      // },
       {
         path: 'profile',
         loadComponent: () =>
@@ -73,7 +74,6 @@ export const routes: Routes = [
       },
       {
         path: 'productDetails/:id',
-        canActivate: [AuthActivatedGuard],
         loadComponent: () =>
           import('./pages/product-details.page/product-details-page/product-details-page').then(m => m.ProductDetailsPage),
       },
@@ -136,7 +136,6 @@ export const routes: Routes = [
             (m) => m.RequestedProductDetailsPage
           ),
       },
-
       {
         path: 'requested-products-details/:id',
         loadComponent: () =>

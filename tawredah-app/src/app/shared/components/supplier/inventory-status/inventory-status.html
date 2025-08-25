@@ -1,6 +1,6 @@
 <p-card header="Inventory Status" class="h-full">
   <p-table [value]="inventoryStatus" [rows]="5" [paginator]="true" styleClass="p-datatable-sm inventory-table"
-    [scrollable]="true" scrollHeight="flex" [paginator]="true" [rowsPerPageOptions]="[5, 10, 20]">
+    [scrollable]="true" scrollHeight="flex" [paginator]="true" >
     <ng-template pTemplate="header">
       <tr>
         <th>Product</th>
@@ -14,12 +14,11 @@
           <div class="product-name">{{item.product}}</div>
         </td>
         <td>
-          <p-progressBar [value]="getInventoryPercentage(item.stock, item.threshold)" [showValue]="false"
+          <p-progressBar [value]="getInventoryPercentage(item.stock)" [showValue]="false"
             [style]="{'height': '16px'}" [styleClass]="getProgressBarClass(item.status)">
           </p-progressBar>
           <div class="stock-info">
-            <small>{{item.stock}}/{{item.threshold}} units</small>
-            <small class="text-500">{{getInventoryPercentage(item.stock, item.threshold) | number:'1.0-0'}}%</small>
+            <small>{{item.stock}} unit</small>
           </div>
         </td>
         <td>

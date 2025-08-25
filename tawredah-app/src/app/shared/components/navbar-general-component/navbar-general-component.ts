@@ -18,6 +18,7 @@ export class NavbarGeneralComponent {
   private loginStore = inject(LoginStore);
   private router = inject(Router);
   private authService = inject(AuthService);
+  role!: string;
   isLoggedIn!: boolean;
   userName: string = '';
   allNavItems = [
@@ -51,7 +52,7 @@ export class NavbarGeneralComponent {
   wishListCount = 0;
   cartCount = 0
   notificationCount = 0
-  
+
   constructor() {
     effect(() => {
       if (this.loginStore.email()) {
@@ -60,6 +61,7 @@ export class NavbarGeneralComponent {
         this.wishListCount = this.loginStore.loggedAccount()?.wishListProducts?.length ?? 0;
         this.cartCount = this.loginStore.loggedAccount()?.cartProducts?.length ?? 0;
         this.notificationCount = this.loginStore.loggedAccount()?.notifications?.length ?? 0;
+        this.role = this.loginStore.loggedAccount()?.role ?? '';
       }
     });
   }
@@ -162,8 +164,10 @@ export class NavbarGeneralComponent {
       const currentUrl = this.router.url;
       localStorage.removeItem('token');
       localStorage.removeItem('email');
-      this.router.navigate(['/']);
-      window.location.reload();
+      this.router.navigate(['']);
+      setTimeout(() => {
+        window.location.reload();
+      }, 1000)
     });
 
     this.isLoggedIn = false;
