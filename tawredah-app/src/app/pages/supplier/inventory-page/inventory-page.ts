@@ -1,8 +1,6 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { CardModule } from 'primeng/card';
-import { SupplierNavbarComponent } from '../../../shared/components/supplier/supplier-navbar/supplier-navbar';
-import { SupplierSidebarComponent } from '../../../shared/components/supplier/supplier-sidebar/supplier-sidebar';
 import { InventoryStatusComponent } from '../../../shared/components/supplier/inventory-status/inventory-status';
 
 @Component({
@@ -11,8 +9,6 @@ import { InventoryStatusComponent } from '../../../shared/components/supplier/in
   imports: [
     CommonModule,
     CardModule,
-    SupplierNavbarComponent,
-    SupplierSidebarComponent,
     InventoryStatusComponent,
   ],
   templateUrl: './inventory-page.html',

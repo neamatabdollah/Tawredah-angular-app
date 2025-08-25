@@ -11,7 +11,6 @@ import { CommonModule } from '@angular/common';
   selector: 'app-search-bar',
   imports: [
     FormsModule,
-    InputGroup,
     InputGroupAddonModule,
     InputTextModule,
     ButtonModule,

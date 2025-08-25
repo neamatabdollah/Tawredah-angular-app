@@ -15,7 +15,7 @@ import { NotificationService } from '../../../core/services/notification.service
 
 @Component({
   selector: 'app-new-big-product-card',
-  imports: [CommonModule, UsdToEgpPipe, Toast],
+  imports: [CommonModule, Toast],
   templateUrl: './new-big-product-card.html',
   styleUrl: './new-big-product-card.scss',
   providers: [MessageService]
@@ -35,7 +35,7 @@ export class NewBigProductCard {
       if (this.token && this.email) {
         const userId = this.userStore.loggedAccount()?.id;
         const productId = this.product?.id;
-        
+
         if (!userId || !productId) return;
 
         this.userService.get$(userId).pipe(take(1)).subscribe(user => {
