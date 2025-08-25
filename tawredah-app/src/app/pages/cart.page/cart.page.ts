@@ -20,10 +20,8 @@ import { cartService } from '../../core/services/cart.service';
     CommonModule,
     FormsModule,
     ButtonModule,
-    RouterLink,
     ConfirmDialogModule,
     ToastModule,
-    UsdToEgpPipe
   ],
   providers: [ConfirmationService, MessageService],
   templateUrl: './cart.page.html',

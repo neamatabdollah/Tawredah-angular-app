@@ -14,7 +14,6 @@ import { ProfilePage } from "../../profile.page/profile-page/profile-page";
     KpiCardsComponent,
     SalesChartComponent,
     TopProductsComponent,
-    ProfilePage
 ],
   templateUrl: './dashboard-page.html',
   styleUrls: ['./dashboard-page.css'],
