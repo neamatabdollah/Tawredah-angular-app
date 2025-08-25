@@ -3,26 +3,32 @@ import {
   provideBrowserGlobalErrorListeners,
   provideZoneChangeDetection,
 } from '@angular/core';
-import { provideRouter } from '@angular/router';
-
+import { provideAnimations } from '@angular/platform-browser/animations';
+import { provideRouter, withComponentInputBinding } from '@angular/router';
 import { routes } from './app.routes';
 import { initializeApp, provideFirebaseApp } from '@angular/fire/app';
 import { getAuth, provideAuth } from '@angular/fire/auth';
 import { getFirestore, provideFirestore } from '@angular/fire/firestore';
 import { providePrimeNG } from 'primeng/config';
 import { definePreset } from '@primeuix/themes';
+import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
 // import { provideTranslateService, provideTranslateLoader } from "@ngx-translate/core";
 // import { provideTranslateHttpLoader } from "@ngx-translate/http-loader";
 import { provideHttpClient } from '@angular/common/http';
 
 import Material from '@primeuix/themes/material';
 import { provideStore } from '@ngrx/store';
+import { getStorage, provideStorage } from '@angular/fire/storage';
+import { ReactiveFormsModule } from '@angular/forms';
+
 
 export const appConfig: ApplicationConfig = {
   providers: [
+    provideAnimations(),
     provideBrowserGlobalErrorListeners(),
     provideZoneChangeDetection({ eventCoalescing: true }),
     provideHttpClient(),
+    provideAnimationsAsync(),
     // provideTranslateService({
     //   loader: provideTranslateHttpLoader({
     //     prefix: '/assets/i18n/',
@@ -31,7 +37,7 @@ export const appConfig: ApplicationConfig = {
     //   fallbackLang: 'ar',
     //   lang: 'ar'
     // }),
-    provideRouter(routes),
+    provideRouter(routes, withComponentInputBinding()),
     provideFirebaseApp(() =>
       initializeApp({
         projectId: 'iti-grad-backend',
@@ -78,5 +84,8 @@ export const appConfig: ApplicationConfig = {
       },
     }),
     provideStore(),
+    provideStorage(() => getStorage()),
+    provideAnimationsAsync(),
+    ReactiveFormsModule,
   ],
 };

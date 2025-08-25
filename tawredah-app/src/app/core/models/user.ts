@@ -1,20 +1,35 @@
+import { INotification } from "./notification";
+import { IOrder } from "./order";
+import { IProduct } from "./product";
+
 export interface IUser {
-    id:string;
+    id: string;
     firstName: string;
-    lsatName: string;
+    lastName: string;
     businessName: string;
     email: string;
-    password: string;
-    businessPhone: string;
-    personalPhone: string;
-    address: [{ government: '' },
-        { city: '' },
-        { street: '' },
-        { bulding: '' }];
-    avatarUrl: string;
-    role:'user' | 'supplier';
-    token: false;
-    verified: false;
-    subscribe?: false;
-    products:[{}];
+    businessPhoneNumber: string;
+    personalPhoneNumber: string;
+    addresses: [{
+        id: string;
+        government: string;
+        city: string;
+        street: string;
+        building: string;
+    }];
+    paymentMethods?: [{
+        id: string;
+        cardNumber: string,
+        securityCode: string,
+        expiryDate: string
+    }]
+    avatarUrl?: string;
+    role: 'user' | 'factory';
+    subscribe?: boolean;
+    productsList?: IProduct[]; // Factory
+    ordersList?: IOrder[]; // Factory & User
+    rate?: number; // Factory
+    wishListProducts?: string[]; // User
+    cartProducts?: IProduct[]; // User
+    notifications?: INotification[]
 }
