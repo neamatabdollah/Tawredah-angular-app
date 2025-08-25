@@ -1,5 +1,7 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
+import { IOrder } from '../../core/models/order';
+import { LoginStore } from '../../core/store/login.store';
 
 interface Order {
   id: string;
@@ -15,32 +17,15 @@ interface Order {
   styleUrl: './past-orders.page.scss',
 })
 export class PastOrdersPage implements OnInit {
-  orders: Order[] = [];
-
+  orders: IOrder[] = [];
+  private userStore = inject(LoginStore)
   ngOnInit() {
-    // Mock data - Replace with API call later
-    this.orders = [
-      {
-        id: 'A123',
-        date: new Date('2025-07-10'),
-        status: 'Delivered',
-        itemsCount: 3,
-        total: 1200,
-      },
-      {
-        id: 'B456',
-        date: new Date('2025-06-21'),
-        status: 'Cancelled',
-        itemsCount: 1,
-        total: 1400,
-      },
-      {
-        id: 'C789',
-        date: new Date('2025-05-15'),
-        status: 'Pending',
-        itemsCount: 5,
-        total: 2000,
-      },
-    ];
+    const ordersList = this.userStore.loggedAccount()?.ordersList ?? [];
+
+    this.orders = ordersList.map(order => ({
+      ...order,
+      dueDate: order.dueDate?.toDate ? order.dueDate.toDate() : new Date(order.dueDate)
+    })).reverse();
   }
+
 }

@@ -96,6 +96,21 @@ export class UsersService {
     return snap.docs[0].data();
   }
 
+  async getUserByBusinessName(businessName: string): Promise<IUser | null> {
+  const q = query(
+    this.colRef,
+    where('businessName', '==', businessName),
+    limit(1)
+  );
+
+  const snap = await getDocs(q);
+  if (snap.empty) {
+    return null;
+  }
+  return snap.docs[0].data();
+}
+
+
   /** BATCH CREATE many users (fast & atomic) */
   // async createMany(users: Array<Omit<IUser, 'id'>>): Promise<string[]> {
   //   const batch = writeBatch(this.firestore);
