@@ -11,11 +11,11 @@ import { DividerModule } from 'primeng/divider';
 import { TextareaModule } from 'primeng/textarea';
 import { ToastModule } from 'primeng/toast';
 import { MessageService } from 'primeng/api';
-import { ProductsService } from '../../core/services/products.service'; 
-import { IProduct } from '../../core/models/product'; 
-import { LoginStore } from '../../core/store/login.store';
-import { IUser } from '../../core/models/user'; // Make sure this is your custom interface
-import { UsersService } from '../../core/services/user.service';
+import { ProductsService } from '../../../core/services/products.service'; 
+import { IProduct } from '../../../core/models/product'; 
+import { LoginStore } from '../../../core/store/login.store';
+import { IUser } from '../../../core/models/user'; // Make sure this is your custom interface
+import { UsersService } from '../../../core/services/user.service';
 
 interface PriceTier {
   minQty: number;

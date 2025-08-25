@@ -3,6 +3,18 @@
   max-width: 1200px;
   margin: 0 auto;
 }
+:host {
+  position: relative;
+}
+
+
+
+.container-all {
+  margin-top: 7rem;
+  width: 80%;
+  position: relative;
+  left: 17%;
+}
 
 .custom-container {
   background-color: #f9f9f9;
@@ -59,3 +71,19 @@
   opacity: 0.6;
   cursor: not-allowed;
 }
+
+
+@media (max-width: 412px) {
+  .container-all {
+    margin-top: 5rem !important;
+    width: 100%;
+    left: 0;
+    margin: auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .container-all {
+    width: 75%;
+    left: 25%;
+  }}
