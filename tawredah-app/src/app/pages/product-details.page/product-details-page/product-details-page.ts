@@ -24,6 +24,7 @@ import { LoginStore } from '../../../core/store/login.store';
 import { take } from 'rxjs';
 import { UsersService } from '../../../core/services/user.service';
 import { NotificationService } from '../../../core/services/notification.service';
+import { SliderSimilarDetails } from "../../../shared/components/slider-similar-details/slider-similar-details";
 
 interface Review {
   img: any;
@@ -59,8 +60,9 @@ interface PriceOption {
     TextareaModule,
     InputText,
     InputNumber,
-    ToastModule
-  ],
+    ToastModule,
+    SliderSimilarDetails
+],
   templateUrl: './product-details-page.html',
   styleUrl: './product-details-page.css',
   providers: [MessageService]
@@ -77,6 +79,9 @@ export class ProductDetailsPage {
   private router = inject(Router);
   productId: string | null = null;
   product = signal<IProduct | null>(null);
+
+  similarProducts = signal<IProduct [] >([]);
+
   form!: FormGroup;
   isEditing = false;
   loading = false;
@@ -86,6 +91,8 @@ export class ProductDetailsPage {
   private userService = inject(UsersService)
   private notificationService = inject(NotificationService)
   isWished = false;
+
+  productStore=inject(ProductsStore);
 
   selectedTier: any = null;
   selectedCurrency: string = 'EGP';
@@ -100,9 +107,36 @@ export class ProductDetailsPage {
   sizes = [{ label: 'Small (10cm*15cm*25cm)' }, { label: 'Medium (15cm*20cm*30cm)' }, { label: 'Large (20cm*25cm*40cm)' }];
   extra = [{ label: 'Gift Wrap' }, { label: 'Custom Print' }];
   extras = [
-    'A high-quality glass bottle designed specifically for cologne and perfume storage. Manufactured by MEG Sadat, one of the leading glass producers in the Middle East, this product combines durability with elegance.',
+    '- A high-quality glass bottle designed specifically for cologne and perfume storage. Manufactured by MEG Sadat, one of the leading glass producers in the Middle East, this product combines durability with elegance.',
+  ,'- A premium ceramic jar crafted for luxury skincare and cosmetic creams. Produced by MEG Sadat, a trusted name in high-end packaging across the Middle East, this jar blends functionality with sophistication, ensuring both product safety and an elegant presentation.'
   ];
 
+
+getSimilarProducts() {
+  const products = this.productsStore.products();
+  const currentProduct = this.product();
+
+  if (products && currentProduct) {
+    const related = products
+      .filter(
+        (p: IProduct) =>
+          p.category.main === currentProduct.category.main && p.id !== currentProduct.id
+      )
+      .slice(0, 4); // only 4 items
+
+    // fallback: if not enough related, fill with randoms from all products
+    if (related.length < 4) {
+      const others = products.filter((p: IProduct) => p.id !== currentProduct.id);
+      while (related.length < 4 && others.length > 0) {
+        const randomIndex = Math.floor(Math.random() * others.length);
+        related.push(others.splice(randomIndex, 1)[0]);
+      }
+    }
+
+    this.similarProducts.set(related);
+  }
+}
+  
   selectedColor: any;
   selectedSize: any;
   selectedExtra: any;
@@ -355,6 +389,7 @@ export class ProductDetailsPage {
       { breakpoint: '991px', numVisible: 2, numScroll: 1 },
       { breakpoint: '767px', numVisible: 1, numScroll: 1 },
     ];
+    this.getSimilarProducts();
   }
 
 

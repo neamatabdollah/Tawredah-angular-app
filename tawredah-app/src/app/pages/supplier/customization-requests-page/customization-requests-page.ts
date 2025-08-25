@@ -2,8 +2,6 @@ import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { CardModule } from 'primeng/card';
-import { SupplierNavbarComponent } from '../../../shared/components/supplier/supplier-navbar/supplier-navbar';
-import { SupplierSidebarComponent } from '../../../shared/components/supplier/supplier-sidebar/supplier-sidebar';
 import { CustomizationRequestsComponent } from '../../../shared/components/supplier/customization-requests/customization-requests';
 
 @Component({
@@ -13,8 +11,6 @@ import { CustomizationRequestsComponent } from '../../../shared/components/suppl
     CommonModule,
     FormsModule,
     CardModule,
-    SupplierNavbarComponent,
-    SupplierSidebarComponent,
     CustomizationRequestsComponent,
   ],
   templateUrl: './customization-requests-page.html',

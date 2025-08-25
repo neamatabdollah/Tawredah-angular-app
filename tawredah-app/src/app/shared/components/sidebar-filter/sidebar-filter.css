@@ -141,7 +141,7 @@
 }
 
 /* Hide sidebar on mobile by default */
-@media (max-width: 375px) {
+@media (max-width: 576px) {
   .sidebar-filter-container {
     display: none;
     height: 100%;

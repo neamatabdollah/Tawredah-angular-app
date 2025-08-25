@@ -26,7 +26,7 @@ export interface IUser {
     avatarUrl?: string;
     role: 'user' | 'factory' | 'admin';
     subscribe?: boolean;
-    productsList?: IProduct[]; // Factory
+    products?: string[]; // Factory
     ordersList?: IOrder[]; // Factory & User
     rate?: number; // Factory
     wishListProducts?: string[]; // User
