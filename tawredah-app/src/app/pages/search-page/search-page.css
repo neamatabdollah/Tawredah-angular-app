@@ -10,19 +10,19 @@
 }
 
 
-@media (max-width:768px) {
+@media (max-width:769px) {
   .sidebar {
     /* background-color: var(--background-content); */
-    width: 30%;
+    width: 35%;
   }
 
   .main {
-    width: 70%;
+    width: 65%;
   }
 }
 
 
-@media (max-width: 375px) {
+@media (max-width: 576px) {
   .sidebar {
     position: fixed;
     top: 0;

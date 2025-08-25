@@ -61,8 +61,9 @@ export class RequestedProductDetailsPage {
 
   product: WritableSignal<any | null> = signal(null);
 
-  upvotes = 120;
+ upvotes!: number;
   upvoteClicked = false;
+isAuthenticated = false;
 
 
 
@@ -70,7 +71,7 @@ private router = inject(Router)
 
 
 
-  requestedService = inject(RequestedService)
+requestedService = inject(RequestedService)
 requestedProducts = toSignal(
   this.requestedService.getRequestedProducts().pipe(
     map((products: string[] | any[]) => products.slice(0, 4))
@@ -94,10 +95,16 @@ get filteredRequestedProducts() {
         this.product.set({ id, ...docSnap.data() } as IProduct);
       }
     }
+            const email = localStorage.getItem('email');
+  const token = localStorage.getItem('token');
+  this.isAuthenticated = !!(email && token);
+        this.upvotes = Math.floor(Math.random() * (1500 - 20 + 1)) + 20;
+
   }
 
   upvoteProduct(product: any) {
     if (!product) return;
+    if (!this.isAuthenticated) return; // extra safety
     this.upvoteClicked = !this.upvoteClicked;
     this.upvotes += this.upvoteClicked ? 1 : -1;
   }

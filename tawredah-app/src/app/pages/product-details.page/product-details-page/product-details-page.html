@@ -63,6 +63,16 @@
       </div>
     </div>
     }
+
+    <div class="extra pt-3 w-full">
+      @if (!isEditing) {
+      <h3>Extra Information</h3>
+        @for (info of extras; track $index) {
+        <p>{{ info }}</p>
+
+        }
+      }
+    </div>
   </div>
 
   <div [ngClass]="!isEditing ? 'col-12 md:col-6':'col-12'">
@@ -426,16 +436,7 @@
     }
   </div>
 
-  <div class="extra pt-3 w-full">
-    @if (!isEditing) {
-    <h3>Extra Information</h3>
-    <ul class="px-5">
-      @for (info of extras; track $index) {
-      <li>{{ info }}</li>
-      }
-    </ul>
-    }
-  </div>
+
   <section class="reviews-section pt-5" [ngClass]="isEditing ? 'hidden':''">
     <h3 class="pb-3">Reviews</h3>
 
@@ -467,10 +468,11 @@
   </section>
 </div>
 
-<div class="container" [ngClass]="isEditing ? 'hidden':''">
+<div class="container pb-5" [ngClass]="isEditing ? 'hidden':''">
   <div class="similar-product pt-5">
-    <div class="flex justify-content-between align-items-center">
-      <h2>Similar products</h2>
+    <div class="justify-content-between align-items-center">
+      <h2 class="pl-3 pb-3">Similar products</h2>
+      <app-slider-similar-details [items]="similarProducts()"></app-slider-similar-details>
     </div>
 
     <div class="">

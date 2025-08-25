@@ -2,10 +2,10 @@ body {
     background-color: var(--background-primary);
 }
 
-.container {
-    width: 90%;
-    margin: auto;
-}
+// .container {
+//     width: 90%;
+//     margin: auto;
+// }
 
 .request-box {
     background: rgba(255, 255, 255, 0.2); // transparent glass effect
@@ -85,7 +85,7 @@ h2 {
     }
 }
 
-@media (min-width: 768px) {
+@media (min-width: 769px) {
     .icon-responsive {
         font-size: 2.2rem;
     }
