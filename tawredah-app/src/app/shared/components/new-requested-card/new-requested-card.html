@@ -1,6 +1,6 @@
 <div class="fancy-card h-full">
     <div class="card-image">
-        <img [src]="product.images[0]" [alt]="product.name" />
+        <img [src]="product.images[0]" [alt]="product.name" (click)="goToDetails(product)"/>
         <!-- @if (product.status.tags && product.status.tags.length > 0) {
         <div class="badge p-2">
             <span>{{product.status.tags}}</span>
