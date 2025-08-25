@@ -16,7 +16,7 @@ export class SalesChartComponent {
     scales: {
       y: {
         ticks: {
-          callback: (value: any) => '$' + value.toLocaleString(),
+          callback: (value: any) => 'EGP' + value.toLocaleString(),
         },
       },
     },

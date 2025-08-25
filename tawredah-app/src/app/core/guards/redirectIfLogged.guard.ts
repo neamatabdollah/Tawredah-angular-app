@@ -12,7 +12,6 @@ export const redirectIfLoggedGuard: CanActivateFn = () => {
       router.navigate(['/supplier']);
       return false;
     }
-    // User role → stay on home
   }
 
   return true; // Not logged in → allow access

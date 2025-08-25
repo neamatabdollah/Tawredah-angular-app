@@ -37,7 +37,7 @@ export class SupplierSidebarComponent implements OnChanges {
     { label: 'Dashboard', icon: 'pi-chart-bar', routerLink: '/supplier' },
     { label: 'My Products', icon: 'pi-box', routerLink: '/supplier/myproducts' },
     { label: 'Recent Orders', icon: 'pi-clipboard', routerLink: '/supplier/pastorders' },
-    { label: 'Inventory', icon: 'pi-warehouse', routerLink: '/supplier/inventory' },
+    // { label: 'Inventory', icon: 'pi-warehouse', routerLink: '/supplier/inventory' },
     { label: 'Customization Requests', icon: 'pi-users', routerLink: '/supplier/custom-requests' },
   ];
 

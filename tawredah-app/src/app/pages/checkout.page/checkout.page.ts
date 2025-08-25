@@ -11,6 +11,7 @@ import { UsersService } from '../../core/services/user.service';
 import { IUser } from '../../core/models/user';
 import { IOrder } from '../../core/models/order';
 import { Router } from '@angular/router';
+import { INotification } from '../../core/models/notification';
 // import { MessageService } from 'primeng/api';
 @Component({
   selector: 'app-checkout.page',
@@ -173,9 +174,32 @@ export class CheckoutPage {
             to: [factoryUser.id]
           };
           factoryOrdersList.push(factoryOrder);
-          await this.userService.update(factoryUser.id, { ordersList: factoryOrdersList });
+
+          // Create notification object with ID based on timestamp
+          const newNotification: INotification = {
+            id: Date.now().toString(), // ID from timestamp
+            message: `You have a new order (#${updatedOrder.id}), from ${this.loggedAccount?.businessName} containing ${factoryProducts.length} item(s).`,
+            type: 'info', // Notification type
+            createdAt: new Date().toISOString(), // ISO date
+            read: false,
+            sourceType: 'order',
+            sourceId: updatedOrder.id ?? '',
+            route: `/orders/${updatedOrder.id}`
+          };
+
+          // Merge notifications
+          const updatedNotifications = factoryUser.notifications || [];
+          updatedNotifications.push(newNotification);
+
+          // Update supplier with orders and notifications
+          await this.userService.update(factoryUser.id, {
+            ordersList: factoryOrdersList,
+            notifications: updatedNotifications
+          });
         }
       }
+
+
 
       this.userService.update(this.loggedAccount!.id, { cartProducts: [] })
 
@@ -186,9 +210,9 @@ export class CheckoutPage {
         life: 4000
       });
 
-      setInterval(() => {
+      setTimeout(() => {
         this.router.navigateByUrl('/pastorders')
-      }, 1000)
+      }, 3000)
 
     } catch (error) {
       console.error('Error placing order:', error);

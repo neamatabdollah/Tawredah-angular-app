@@ -5,7 +5,7 @@
         <i class="pi pi-bars menu-icon"></i>
       </button> -->
       <div class="logo-container">
-        <a routerLink="/supplier">
+        <a routerLink="">
           <img src="logo/tawredah-logo-en.png" alt="app logo" class="logo" />
         </a>
       </div>
@@ -26,23 +26,34 @@
           <h4>Notifications</h4>
         </div>
         <div class="notification-list">
-          @for (notification of notifications; track notification.title) {
+          @for (notification of notifications; track notification.id) {
           <div class="notification-item">
             <div class="flex align-items-center gap-2">
-              <i [class]="'pi ' + notification.icon" [ngClass]="'bg-' + notification.severity"></i>
+              <!-- [ngClass]="'bg-' + notification.severity" -->
+              @switch(notification.type){
+              @case ("info") {
+              <i class='pi pi-shopping-cart' ngClass="bg-info"></i>
+              }
+              @case ("warning") {
+              <i class='pi pi-exclamation-triangle' ngClass="bg-warning"></i>
+              }
+              @case ("success") {
+              <i class='pi pi-credit-card' ngClass="bg-success"></i>
+              }
+              }
               <div>
-                <h5 class="m-0">{{notification.title}}</h5>
+                <!-- <h5 class="m-0">{{notification.title}}</h5> -->
                 <p class="m-0 text-sm">{{notification.message}}</p>
-                <span class="text-xs text-500">{{notification.time}}</span>
+                <span class="text-xs text-500">{{notification.createdAt}}</span>
               </div>
             </div>
           </div>
           }
-          <div class="p-menu-separator"></div>
+          <!-- <div class="p-menu-separator"></div>
           <a class="p-menuitem-link" (click)="viewAllNotifications()">
             <span class="p-menuitem-icon pi pi-list"></span>
             <span class="p-menuitem-text">View All Notifications</span>
-          </a>
+          </a> -->
         </div>
       </div>
 
@@ -50,9 +61,9 @@
       <div class="company-dropdown-container">
         <div class="company-dropdown" (click)="toggleCompanyDropdown($event)">
           <div class="company-info">
-            <p-avatar icon="pi pi-user" shape="circle" size="large" styleClass="company-avatar"
+            <p-avatar [image]="company.avatarUrl" shape="circle" size="large"
               [style]="{'background-color': '#007ad9', 'color': 'white'}"></p-avatar>
-            <span class="company-name">{{companyName}}</span>
+            <span class="company-name">{{company.businessName}}</span>
             <i class="pi pi-chevron-down dropdown-arrow desktop-arrow"></i>
           </div>
 
@@ -68,7 +79,10 @@
             <i class="pi pi-user"></i>
             <span>Profile</span>
           </a>
-
+          <!-- <a [routerLink]="''" class="dropdown-item">
+            <i class="pi pi-home"></i>
+            <span>Home</span>
+          </a> -->
           <div class="dropdown-item theme-option" (click)="toggleTheme()">
             <i class="pi" [ngClass]="darkMode ? 'pi-sun' : 'pi-moon'"></i>
             <span>{{ darkMode ? 'Light Mode' : 'Dark Mode' }}</span>

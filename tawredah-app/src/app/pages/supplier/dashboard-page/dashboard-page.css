@@ -58,7 +58,7 @@ app-supplier-navbar {
   margin: 0 -0.5rem;
 }
 
-.grid > [class*="col-"] {
+.grid>[class*="col-"] {
   padding: 0.5rem;
 }
 

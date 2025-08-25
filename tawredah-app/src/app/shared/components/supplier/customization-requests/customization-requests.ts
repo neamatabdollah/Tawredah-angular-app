@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, effect, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { CardModule } from 'primeng/card';
@@ -9,6 +9,9 @@ import { TooltipModule } from 'primeng/tooltip';
 import { MenuModule } from 'primeng/menu';
 import { ConfirmationService, MessageService, MenuItem } from 'primeng/api';
 import { ConfirmDialogModule } from 'primeng/confirmdialog';
+import { RequestedService } from '../../../../core/services/requested.service';
+import { IProduct } from '../../../../core/models/product';
+import { Router } from '@angular/router';
 
 interface CustomizationRequest {
   id: string;
@@ -38,89 +41,91 @@ interface CustomizationRequest {
   providers: [ConfirmationService, MessageService],
 })
 export class CustomizationRequestsComponent {
-  customizationRequests: CustomizationRequest[] = [
-    {
-      id: 'CUST-2001',
-      product: 'Steel Plates',
-      details: '5mm thickness, custom cuts for construction project',
-      status: 'Under Review',
-      customer: 'Construction Co.',
-      requestedDate: new Date('2024-01-15'),
-    },
-    {
-      id: 'CUST-2002',
-      product: 'Plastic Pipes',
-      details: 'Non-standard diameters for irrigation system',
-      status: 'Approved',
-      customer: 'Agricultural Solutions',
-      requestedDate: new Date('2024-01-10'),
-    },
-    {
-      id: 'CUST-2003',
-      product: 'Aluminum Bars',
-      details: '3.5m lengths for window frames manufacturing',
-      status: 'Rejected',
-      customer: 'Window Masters',
-      requestedDate: new Date('2024-01-08'),
-    },
-    {
-      id: 'CUST-2004',
-      product: 'Copper Wires',
-      details: 'Special insulation for high-temperature environments',
-      status: 'Under Review',
-      customer: 'ElectroTech',
-      requestedDate: new Date('2024-01-18'),
-    },
-    {
-      id: 'CUST-2005',
-      product: 'Glass Panels',
-      details: 'Tempered glass with custom tinting for office building',
-      status: 'Approved',
-      customer: 'Office Builders Ltd.',
-      requestedDate: new Date('2024-01-05'),
-    },
-    {
-      id: 'CUST-2006',
-      product: 'Wood Planks',
-      details: 'Custom treated for outdoor furniture resistance',
-      status: 'Under Review',
-      customer: 'Furniture World',
-      requestedDate: new Date('2024-01-20'),
-    },
-    {
-      id: 'CUST-2007',
-      product: 'PVC Sheets',
-      details: 'Extra thickness for chemical storage containers',
-      status: 'Approved',
-      customer: 'Chemical Storage Inc.',
-      requestedDate: new Date('2024-01-12'),
-    },
-    {
-      id: 'CUST-2008',
-      product: 'Brass Fittings',
-      details: 'Special threading for marine applications',
-      status: 'Rejected',
-      customer: 'Marine Equipment Co.',
-      requestedDate: new Date('2024-01-07'),
-    },
-    {
-      id: 'CUST-2009',
-      product: 'Stainless Steel Tubes',
-      details: 'Medical grade for hospital equipment',
-      status: 'Under Review',
-      customer: 'MediTech Solutions',
-      requestedDate: new Date('2024-01-22'),
-    },
-    {
-      id: 'CUST-2010',
-      product: 'Ceramic Tiles',
-      details: 'Custom patterns for hotel renovation project',
-      status: 'Approved',
-      customer: 'Luxury Hotels Group',
-      requestedDate: new Date('2024-01-03'),
-    },
-  ];
-
+  // customizationRequests: CustomizationRequest[] = [
+  //   {
+  //     id: 'CUST-2001',
+  //     product: 'Steel Plates',
+  //     details: '5mm thickness, custom cuts for construction project',
+  //     status: 'Under Review',
+  //     customer: 'Construction Co.',
+  //     requestedDate: new Date('2024-01-15'),
+  //   },
+  //   {
+  //     id: 'CUST-2002',
+  //     product: 'Plastic Pipes',
+  //     details: 'Non-standard diameters for irrigation system',
+  //     status: 'Approved',
+  //     customer: 'Agricultural Solutions',
+  //     requestedDate: new Date('2024-01-10'),
+  //   },
+  //   {
+  //     id: 'CUST-2003',
+  //     product: 'Aluminum Bars',
+  //     details: '3.5m lengths for window frames manufacturing',
+  //     status: 'Rejected',
+  //     customer: 'Window Masters',
+  //     requestedDate: new Date('2024-01-08'),
+  //   },
+  //   {
+  //     id: 'CUST-2004',
+  //     product: 'Copper Wires',
+  //     details: 'Special insulation for high-temperature environments',
+  //     status: 'Under Review',
+  //     customer: 'ElectroTech',
+  //     requestedDate: new Date('2024-01-18'),
+  //   },
+  //   {
+  //     id: 'CUST-2005',
+  //     product: 'Glass Panels',
+  //     details: 'Tempered glass with custom tinting for office building',
+  //     status: 'Approved',
+  //     customer: 'Office Builders Ltd.',
+  //     requestedDate: new Date('2024-01-05'),
+  //   },
+  //   {
+  //     id: 'CUST-2006',
+  //     product: 'Wood Planks',
+  //     details: 'Custom treated for outdoor furniture resistance',
+  //     status: 'Under Review',
+  //     customer: 'Furniture World',
+  //     requestedDate: new Date('2024-01-20'),
+  //   },
+  //   {
+  //     id: 'CUST-2007',
+  //     product: 'PVC Sheets',
+  //     details: 'Extra thickness for chemical storage containers',
+  //     status: 'Approved',
+  //     customer: 'Chemical Storage Inc.',
+  //     requestedDate: new Date('2024-01-12'),
+  //   },
+  //   {
+  //     id: 'CUST-2008',
+  //     product: 'Brass Fittings',
+  //     details: 'Special threading for marine applications',
+  //     status: 'Rejected',
+  //     customer: 'Marine Equipment Co.',
+  //     requestedDate: new Date('2024-01-07'),
+  //   },
+  //   {
+  //     id: 'CUST-2009',
+  //     product: 'Stainless Steel Tubes',
+  //     details: 'Medical grade for hospital equipment',
+  //     status: 'Under Review',
+  //     customer: 'MediTech Solutions',
+  //     requestedDate: new Date('2024-01-22'),
+  //   },
+  //   {
+  //     id: 'CUST-2010',
+  //     product: 'Ceramic Tiles',
+  //     details: 'Custom patterns for hotel renovation project',
+  //     status: 'Approved',
+  //     customer: 'Luxury Hotels Group',
+  //     requestedDate: new Date('2024-01-03'),
+  //   },
+  // ];
+  customizationRequests!: CustomizationRequest[]
+  private requestedService = inject(RequestedService);
+  private router = inject(Router)
   filteredRequests: CustomizationRequest[] = [];
   searchInput: string = '';
   selectedStatus: string | null = null;
@@ -130,8 +135,39 @@ export class CustomizationRequestsComponent {
     private confirmationService: ConfirmationService,
     private messageService: MessageService
   ) {
-    this.filteredRequests = [...this.customizationRequests];
+    // this.filteredRequests = [...this.customizationRequests];
     this.initMenuItems();
+
+    effect(() => {
+      this.requestedService.list().then(res => {
+        console.log(res);
+
+        const products = res.map(p => ({
+          id: p.id,
+          product: p.name ?? 'Unnamed Product',
+          details: p.description ?? 'No details provided',
+          image: p.imageUrl, // ✅ Ensure array exists
+          status: typeof p.status === 'string'
+            ? p.status
+            : (Array.isArray(p.status?.tags) && p.status.tags.length > 0
+              ? p.status.tags[0]
+              : 'Under Review'),
+          customer: p.supplier?.id ?? 'Unknown',
+          requestedDate: new Date(p.createdAt ?? Date.now()),
+          votes: this.getRandomVotes(250, 1000)
+        }));
+
+
+        this.customizationRequests = products;
+        this.filteredRequests = [...products];
+      });
+    });
+
+
+  }
+
+  private getRandomVotes(min: number, max: number): number {
+    return Math.floor(Math.random() * (max - min + 1)) + min;
   }
 
   private initMenuItems() {
@@ -199,26 +235,24 @@ export class CustomizationRequestsComponent {
 
     // Apply status filter
     if (this.selectedStatus) {
-      filtered = filtered.filter(
-        (request) => request.status === this.selectedStatus
-      );
+      filtered = filtered.filter(req => req.status === this.selectedStatus);
     }
 
     // Apply search filter
     if (this.searchInput) {
-      const searchTerm = this.searchInput.toLowerCase();
-      filtered = filtered.filter(
-        (request) =>
-          request.id.toLowerCase().includes(searchTerm) ||
-          request.product.toLowerCase().includes(searchTerm) ||
-          request.details.toLowerCase().includes(searchTerm) ||
-          request.customer.toLowerCase().includes(searchTerm) ||
-          request.status.toLowerCase().includes(searchTerm)
+      const term = this.searchInput.toLowerCase();
+      filtered = filtered.filter(req =>
+        req.id.toLowerCase().includes(term) ||
+        req.product.toLowerCase().includes(term) ||
+        req.details.toLowerCase().includes(term) ||
+        req.customer.toLowerCase().includes(term) ||
+        req.status.toLowerCase().includes(term)
       );
     }
 
     this.filteredRequests = filtered;
   }
+
 
   clearStatusFilter() {
     this.selectedStatus = null;
@@ -260,7 +294,7 @@ export class CustomizationRequestsComponent {
       icon: 'pi pi-times-circle',
       accept: () => {
         request.status = 'Rejected';
-        this.applyFilters();
+        // this.applyFilters();
         this.messageService.add({
           severity: 'error',
           summary: 'Rejected',
@@ -268,5 +302,9 @@ export class CustomizationRequestsComponent {
         });
       },
     });
+  }
+
+  toDetails(id: string) {
+    this.router.navigateByUrl(`/requested-products-details/${id}`)
   }
 }

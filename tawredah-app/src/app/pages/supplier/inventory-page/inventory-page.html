@@ -2,8 +2,11 @@
   <div class="main-content" [ngClass]="{'content-collapsed': sidebarCollapsed}">
     <div class="inventory-page">
       <div class="page-header">
-        <h1>Inventory Management</h1>
-        <p>Monitor and manage your product inventory levels</p>
+        <h1>Supplier Dashboard</h1>
+        <p>
+          Manage your orders, track inventory, and stay updated with real-time notifications.
+          Access insights to grow your business and keep everything organized in one place.
+        </p>
       </div>
 
       <div class="grid p-fluid mt-3">
@@ -13,7 +16,7 @@
             <div class="flex justify-content-between align-items-center">
               <div>
                 <span class="block text-600 font-medium mb-2">Total Products</span>
-                <div class="text-900 font-medium text-xl">{{totalProducts}}</div>
+                <div class="text-900 font-medium text-xl">{{products.length}} Products</div>
               </div>
               <div class="flex align-items-center justify-content-center bg-blue-100"
                 style="width:2.5rem;height:2.5rem; border-radius: 50%;">
@@ -28,7 +31,7 @@
             <div class="flex justify-content-between align-items-center">
               <div>
                 <span class="block text-600 font-medium mb-2">In Stock</span>
-                <div class="text-900 font-medium text-xl">{{inStockCount}}</div>
+                <div class="text-900 font-medium text-xl">{{inStockCount}} Products</div>
               </div>
               <div class="flex align-items-center justify-content-center bg-green-100"
                 style="width:2.5rem;height:2.5rem; border-radius: 50%;">
@@ -43,7 +46,7 @@
             <div class="flex justify-content-between align-items-center">
               <div>
                 <span class="block text-600 font-medium mb-2">Low Stock</span>
-                <div class="text-900 font-medium text-xl">{{lowStockCount}}</div>
+                <div class="text-900 font-medium text-xl">{{lowStockCount}} Products</div>
               </div>
               <div class="flex align-items-center justify-content-center bg-yellow-100"
                 style="width:2.5rem;height:2.5rem; border-radius: 50%;">
@@ -58,7 +61,7 @@
             <div class="flex justify-content-between align-items-center">
               <div>
                 <span class="block text-600 font-medium mb-2">Out of Stock</span>
-                <div class="text-900 font-medium text-xl">{{outOfStockCount}}</div>
+                <div class="text-900 font-medium text-xl">{{outOfStockCount}} Products</div>
               </div>
               <div class="flex align-items-center justify-content-center bg-red-100"
                 style="width:2.5rem;height:2.5rem; border-radius: 50%;">

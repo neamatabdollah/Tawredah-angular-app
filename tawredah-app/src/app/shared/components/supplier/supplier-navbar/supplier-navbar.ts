@@ -7,6 +7,7 @@ import {
   OnInit,
   ElementRef,
   inject,
+  effect,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { AvatarModule } from 'primeng/avatar';
@@ -15,6 +16,8 @@ import { ButtonModule } from 'primeng/button';
 import { RouterModule, Router } from '@angular/router';
 import { LoginStore } from '../../../../core/store/login.store';
 import { AuthService } from '../../../../core/services/auth.service';
+import { IUser } from '../../../../core/models/user';
+import { INotification } from '../../../../core/models/notification';
 
 @Component({
   selector: 'app-supplier-navbar',
@@ -43,38 +46,48 @@ export class SupplierNavbarComponent implements OnInit {
   private loginStore = inject(LoginStore);
   private authService = inject(AuthService);
   isLoggedIn!: boolean;
-
-  companyName = 'ABC Manufacturing';
+  company!: IUser;
+  // companyName = '';
   isCompanyDropdownOpen = false;
   isNotificationsMenuOpen = false;
   currentSubmenu: string | null = null;
   currentTheme = 'light';
 
-  notifications = [
-    {
-      title: 'New Order',
-      message: 'You have received a new order #12345',
-      time: '2 hours ago',
-      icon: 'pi-shopping-cart',
-      severity: 'info',
-    },
-    {
-      title: 'Inventory Alert',
-      message: 'Product XYZ is running low on stock',
-      time: '1 day ago',
-      icon: 'pi-exclamation-triangle',
-      severity: 'warning',
-    },
-    {
-      title: 'Payment Received',
-      message: 'Payment for order #12345 has been received',
-      time: '3 days ago',
-      icon: 'pi-credit-card',
-      severity: 'success',
-    },
-  ];
+  // notifications = [
+  //   {
+  //     title: 'New Order',
+  //     message: 'You have received a new order #12345',
+  //     time: '2 hours ago',
+  //     icon: 'pi-shopping-cart',
+  //     severity: 'info',
+  //   },
+  //   {
+  //     title: 'Inventory Alert',
+  //     message: 'Product XYZ is running low on stock',
+  //     time: '1 day ago',
+  //     icon: 'pi-exclamation-triangle',
+  //     severity: 'warning',
+  //   },
+  //   {
+  //     title: 'Payment Received',
+  //     message: 'Payment for order #12345 has been received',
+  //     time: '3 days ago',
+  //     icon: 'pi-credit-card',
+  //     severity: 'success',
+  //   },
+  // ];
+  notifications!: INotification[];
 
-  constructor(private router: Router, private elementRef: ElementRef) { }
+
+  constructor(private router: Router, private elementRef: ElementRef) {
+    effect(() => {
+      const logAcc = this.loginStore.loggedAccount()
+      if (logAcc) {
+        this.company = logAcc;
+        this.notifications = logAcc.notifications?.reverse() ?? [];
+      }
+    })
+  }
 
   ngOnInit() {
     const savedTheme = localStorage.getItem('theme');

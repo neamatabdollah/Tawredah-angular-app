@@ -24,12 +24,13 @@ export interface IUser {
         expiryDate: string
     }]
     avatarUrl?: string;
-    role: 'user' | 'factory';
+    role: 'user' | 'factory' | 'admin';
     subscribe?: boolean;
     products?: string[]; // Factory
     ordersList?: IOrder[]; // Factory & User
     rate?: number; // Factory
     wishListProducts?: string[]; // User
     cartProducts?: IProduct[]; // User
-    notifications?: INotification[]
+    notifications?: INotification[];
+    products? : string[];
 }
