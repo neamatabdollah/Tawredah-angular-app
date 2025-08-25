@@ -180,3 +180,42 @@
   font-size: 0.9rem;
   color: var(--primar-color);
 }
+
+
+  .status-tag {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 12px;
+    text-transform: capitalize;
+    color: #fff;
+  }
+
+  /* Dynamic status colors */
+  .status-new {
+    background: #2196f3; 
+  }
+
+  .status-popular {
+    background: #e91e63; 
+  }
+
+  .status-best-seller {
+    background: #ff9800; 
+  }
+
+  .status-out {
+    background: #9e9e9e; 
+  }
+
+  .status-available {
+    background: #4caf50; 
+  }
+
+  .status-default {
+    background: #607d8b; 
+  }
+

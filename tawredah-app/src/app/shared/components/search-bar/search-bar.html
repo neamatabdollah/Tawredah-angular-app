@@ -1,6 +1,6 @@
 <div class="search-container flex flex-col md:flex-row relative">
   <!-- LEFT SIDE -->
-  <div class="w-full md:w-6 p-4 flex-column">
+  <div class="lg:w-7 md:w-full sm:w-full p-4 flex-column">
     <h3><b>All what you need in one place.</b></h3>
     <!-- <p>Create your own products</p> -->
     <div class="search-content">
@@ -14,8 +14,8 @@
   </div>
 
   <!-- RIGHT SIDE -->
-  <div class="w-full w-2 flex-column justify-center items-center mr-8 pb-3">
-    <div class="carousel w-full max-w-md ">
+  <div class="w-full w-2 carousel-container flex-column justify-center items-center mr-8 pb-3 lg:block md:hidden sm:hidden">
+    <div class="carousel">
       @for (img of images; track img; let i= $index) {
       <div class="carousel-item" [ngClass]="getPositionClass(i)">
         <img [src]="img" alt="carousel image" />

@@ -168,7 +168,14 @@ b:hover {
 .role-card:last-child {
   margin-bottom: 2rem;
 }
+.blur-bg{
+  background: rgba(255, 255, 255, 0.3); /* semi-transparent background */
+  backdrop-filter: blur(10px);          /* the actual blur */
+  -webkit-backdrop-filter: blur(10px);  /* Safari support */
+  border-radius: 12px;
+  padding: 1rem;
 
+}
 .role-page a {
   color: var(--brand-primary-color);
   /* font-size: 1rem; */

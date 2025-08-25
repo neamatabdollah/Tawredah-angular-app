@@ -58,7 +58,7 @@ export class SidebarFilterComponent implements OnInit {
   isMobileOpen = false;
 
   checkScreen() {
-    this.isMobile = window.innerWidth <= 400;
+    this.isMobile = window.innerWidth <= 576;
     if (!this.isMobile) {
       this.isMobileOpen = false; // reset when desktop
     }

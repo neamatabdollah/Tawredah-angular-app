@@ -98,4 +98,17 @@ export class ProductCardList {
   showContrast(summary: string, detail: string) {
     this._messageService.add({ severity: 'secondary', summary, detail });
   }
+getStatusClass(status: string): string {
+  switch (status?.toLowerCase()) {
+    case 'new':
+      return 'status-new';
+    case 'popular':
+      return 'status-popular';
+    case 'best-seller':
+      return 'status-best-seller';
+    default:
+      return 'status-default';
+  }
+}
+
 }
