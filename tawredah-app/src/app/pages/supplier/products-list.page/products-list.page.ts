@@ -7,6 +7,7 @@ import { TagModule } from 'primeng/tag';
 @Component({
   selector: 'app-products-list.page',
   imports: [CommonModule, CardModule, TableModule, TagModule],
+
   templateUrl: './products-list.page.html',
   styleUrl: './products-list.page.css',
 })

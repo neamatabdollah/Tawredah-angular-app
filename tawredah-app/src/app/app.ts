@@ -7,6 +7,7 @@ import { LoadingService } from './core/services/loading.service';
 import { LoadingComponent } from "./shared/components/loading/loading.component";
 import { MessageService } from 'primeng/api';
 import { ToastModule } from 'primeng/toast';
+import { LoginStore } from './core/store/login.store';
 
 
 @Component({
@@ -18,8 +19,18 @@ import { ToastModule } from 'primeng/toast';
   providers: [MessageService]
 })
 export class App implements OnInit {
+  private loginStore = inject(LoginStore)
+
 
   ngOnInit(): void {
+    const token = localStorage.getItem('token');
+    const email = localStorage.getItem('email');
+
+    if (token && email) {
+      this.loginStore.setEmail(email);
+      this.loginStore.setLogIn();
+    }
+
 
     AOS.init({
       duration: 1000, // animation duration (in ms)

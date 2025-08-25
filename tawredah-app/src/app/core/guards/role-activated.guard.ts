@@ -1,19 +1,24 @@
 import { inject } from '@angular/core';
-import { CanActivateFn, Router } from '@angular/router';
+import { CanActivateFn, Router, ActivatedRouteSnapshot, RouterStateSnapshot } from '@angular/router';
 import { LoginStore } from '../store/login.store';
 
-export const roleActivatedGuard: CanActivateFn = (route, state) => {
-  const loginStore = inject(LoginStore);
-  const token = localStorage.getItem("token");
-  const router = inject(Router);
+export const roleActivatedGuard: CanActivateFn = (route: ActivatedRouteSnapshot, state: RouterStateSnapshot) => {
+    const loginStore = inject(LoginStore);
+    const router = inject(Router);
 
-  if (token === "true") {
-    loginStore.setLogIn();
-    console.log("Logged");
+    const account = loginStore.loggedAccount();
+    if (!account) {
+        // Not logged in → redirect to login page
+        router.navigate(['/login'], { queryParams: { returnUrl: state.url } });
+        return false;
+    }
+
+    const allowedRoles = route.data['roles'] as string[];
+    if (allowedRoles && allowedRoles.length > 0 && !allowedRoles.includes(account.role)) {
+        // Logged in but not allowed → redirect to not-authorized
+        router.navigate(['/not-authorized']);
+        return false;
+    }
+
     return true;
-  } else {
-    loginStore.setLogOut();
-    console.log("Not Logged");
-    return router.createUrlTree(["/not-authorized"]);
-  }
 };

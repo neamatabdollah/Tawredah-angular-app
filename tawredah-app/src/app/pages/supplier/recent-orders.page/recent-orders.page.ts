@@ -3,8 +3,6 @@ import { Component, HostListener } from '@angular/core';
 import { CardModule } from 'primeng/card';
 import { TableModule } from 'primeng/table';
 import { TagModule } from 'primeng/tag';
-import { SupplierNavbarComponent } from '../../supplier-dashboard/components/supplier-navbar/supplier-navbar';
-import { SupplierSidebarComponent } from '../../supplier-dashboard/components/supplier-sidebar/supplier-sidebar';
 
 @Component({
   selector: 'app-recent-orders.page',
@@ -13,8 +11,6 @@ import { SupplierSidebarComponent } from '../../supplier-dashboard/components/su
     CardModule,
     TableModule,
     TagModule,
-    SupplierNavbarComponent,
-    SupplierSidebarComponent,
   ],
   templateUrl: './recent-orders.page.html',
   styleUrl: './recent-orders.page.css',

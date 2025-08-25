@@ -25,16 +25,19 @@
     }
 
     <!-- cart button -->
-    <button class="theme-btn desktop-render" routerLink="/cart">
+    <button class="theme-btn desktop-render relative" routerLink="/cart">
       <i class="pi pi-shopping-cart"></i>
+      <div class="enumerator">{{cartCount}}</div>
     </button>
     <!-- wishlist button -->
-    <button class="theme-btn desktop-render" routerLink="/wishlist">
+    <button class="theme-btn desktop-render relative" routerLink="/wishlist">
       <i class="pi pi-heart"></i>
+      <div class="enumerator">{{wishListCount}}</div>
     </button>
     <!-- notification button -->
-    <button class="theme-btn desktop-render" routerLink="/notifications">
+    <button class="theme-btn desktop-render relative" routerLink="/notifications">
       <i class="pi pi-bell"></i>
+      <div class="enumerator">{{notificationCount}}</div>
     </button>
     <!-- Theme Toggle (All sizes) -->
     <button class="theme-btn desktop-render" (click)="toggleTheme()">
@@ -54,6 +57,7 @@
       @if (isDropdownOpen) {
       <div class="dropdown-menu-user">
         <a [routerLink]="'/profile'"><i class="pi pi-user"></i> Profile</a>
+        <a [routerLink]="'/pastorders'"><i class="pi pi-clone"></i> Orders</a>
         <a (click)="logout()"><i class="pi pi-sign-out"></i> Logout</a>
       </div>
       }
@@ -85,8 +89,7 @@
       <i class="pi pi-bars"></i>
       <!-- <span class="user-name">Hello, {{ userName }} </span>
       <i class="pi pi-chevron-down"></i> -->
-      </button
-    >}
+    </button>}
 
   </div>
 

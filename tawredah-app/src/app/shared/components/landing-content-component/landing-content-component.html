@@ -12,12 +12,12 @@
   <div class="hero-content">
     <!-- <div class=""> -->
 
-    <h2 class="hero-subsubtitle mb-2">The most trusted B2B platform</h2>
+    <h2 class="hero-subsubtitle mb-2 text-hidden-sm">The most trusted B2B platform</h2>
     <h1 class="hero-title">Tawredah</h1>
-    <p class="hero-subtitle my-4 w-7 m-auto"> Your fast, secure, and reliable B2B e-commerce platform that
-      connects suppliers with retailers across Egypt. It offers a seamless
+    <p class="hero-subtitle my-4 w-6 m-auto"> Your fast, secure, and reliable B2B e-commerce platform<span class="text-hidden-sm"> that
+      connects suppliers with retailers across Egypt.<span class="text-hidden-md"> It offers a seamless
       online chatting experience with real-time inventory, competitive pricing,
-      and nationwide delivery.
+      and nationwide delivery.</span></span>
     </p>
     <!-- </div> -->
     <!-- <div class="flex gap-5 align-items-center"> -->
@@ -36,7 +36,7 @@
   </div>
 
   <!-- Categories -->
-  <div class="categories flex gap-2">
+  <div class="categories flex flex-wrap justify-content-center mb-5 gap-5">
     @for (cat of categories; track $index) {
       <button 
         class="category-chip"
@@ -84,7 +84,11 @@
           </h2>
           <p class="mt-5 pb-2">"Is to empower businesses by providing them with the best prices, reliable delivery, and
             a
-            seamless online ordering experience."</p>
+            seamless online ordering experience."
+          "We strive to simplify procurement, saving our clients time and effort."
+
+<br><br>"Our focus is on building long-term partnerships based on trust and value."
+</p>
         </div>
       </div>
       <div class="mission lg:col-6 md:col-12 ">
@@ -277,7 +281,7 @@
           required />
         <textarea formControlName="desc" placeholder="Enter your Questions" class="cta-input col-12 mb-3" rows="4"
           required>
-</textarea> <button type="submit" class="btn btn-primary cta-button px-4 py-2">Send</button>
+</textarea> <button type="submit" class="hero-btn px-4 py-2 cta-button px-4 py-2">Send</button>
       </div>
 
     </div>

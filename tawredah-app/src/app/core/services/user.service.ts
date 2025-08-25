@@ -16,7 +16,8 @@ import {
   startAfter,
   getDocs,
   writeBatch,
-  docData
+  docData,
+  arrayUnion
 } from '@angular/fire/firestore';
 import { ref, uploadBytes, getDownloadURL, Storage } from '@angular/fire/storage';
 import { userConverter } from '../models/userconverter';
@@ -116,4 +117,33 @@ export class UsersService {
     await this.update(userId, { avatarUrl: url });
     return url;
   }
+
+
+    /** Add product ID to user's products array */
+  async addProductToUser(userId: string, productId: string): Promise<void> {
+    const userRef = doc(this.firestore, 'users', userId);
+    await updateDoc(userRef, {
+      products: arrayUnion(productId)
+    });
+  }
+
+  // /** Remove product ID from user's products array */
+  // async removeProductFromUser(userId: string, productId: string): Promise<void> {
+  //   const userRef = doc(this.firestore, 'users', userId);
+  //   const user = await this.getOnce(userId);
+    
+  //   if (user && user.productsList) {
+  //     const updatedProducts = user.productsList.filter((id) => id !== productId);
+  //     await updateDoc(userRef, {
+  //       products: updatedProducts
+  //     });
+  //   }
+  // }
+
+  // /** Get all products for a specific user */
+  // async getUserProducts(userId: string): Promise<string[]> {
+  //   const user = await this.getOnce(userId);
+  //   return user?.productsList || [];
+  // }
 }
+

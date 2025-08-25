@@ -110,7 +110,7 @@
   color: #e11d48; /* red heart */
 /* } */
 
-.wishlist{
+.wishlist {
   background: transparent;
   border: none;
   width: 40px;
@@ -119,9 +119,16 @@
   justify-content: center;
   cursor: pointer;
   font-size: 1.2rem;
-  color: #e11d48; 
+  color: #e11d48;
+  border-radius: 50%;
   transition: background 0.3s, transform 0.2s;
+}
 
+.wishlist:hover {
+  background: #f3f4f6;
+  transform: scale(1.1);
+  border-radius: 50%;
+  border: 1px solid #e11d48;
 }
 
 
@@ -140,7 +147,8 @@
   font-weight: 700;
   font-size: 1.1rem;
 }
-.btn-action{
+
+.btn-action {
   background: var(--secondary-btn);
   color: var(--brand-primary-color);
   padding: 0.5rem 1rem;
@@ -151,19 +159,24 @@
   transition: background-color 0.3s ease;
 
   &:hover {
-    background-color: var(--brand-primary-color); /* Darker shade on hover */
+    background-color: var(--brand-primary-color);
+    /* Darker shade on hover */
     color: #fff;
   }
 }
-.info-small{
+
+.info-small {
   font-size: 0.8rem;
-  color: #6b7280; /* Gray color for small info text */
+  color: #6b7280;
+  /* Gray color for small info text */
 }
-.rating{
+
+.rating {
   color: var(--brand-higlight-color);
   font-size: 0.9rem;
 }
-.rating-text{
+
+.rating-text {
   font-size: 0.9rem;
   color: var(--primar-color);
 }

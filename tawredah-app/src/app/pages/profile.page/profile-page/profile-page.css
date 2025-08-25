@@ -171,10 +171,49 @@ transform: scale(1.2);
   margin: auto;
   border-radius: 12px;
   margin: 20px auto;
+       background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px)
 }
-.change-password{
-  text-decoration: underline;
-  display: block;
-  font-size: 14px;
-  padding-top:5px ;
+
+.profile-container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.avatar-container {
+  position: relative;
+  margin-bottom: 1rem;
+}
+
+.profile-img {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #e9ecef;
+}
+
+.avatar-controls {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+}
+
+.avatar-edit-controls {
+  display: flex;
+  gap: 0.5rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .profile-img {
+    width: 120px;
+    height: 120px;
+  }
+  
+  .avatar-edit-controls {
+    flex-direction: column;
+  }
 }

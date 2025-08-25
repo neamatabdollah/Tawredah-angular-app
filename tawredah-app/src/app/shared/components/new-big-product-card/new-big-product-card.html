@@ -1,8 +1,9 @@
 <div class="fancy-card">
   <div class="card-image">
-    <img [src]="product.imageUrl" [alt]="product.name" />
+    <img [src]="product.imageUrl[0]" [alt]="product.name" />
     <div class="badge p-2">
       <span>Trending</span>
+
     </div>
   </div>
 
@@ -16,15 +17,23 @@
         </div>
       </div>
       <p class="price mb-0">
-        ${{ product.price.discountTiers[0].minQty }} - ${{ product.price.discountTiers[2].minQty }}
+        {{ price(0) }} - {{ price(2) }} EGP
       </p>
       <p class="info-small">Min. order {{product.inventory.moq}}</p>
     </div>
     <div class="card-actions flex justify-content-between">
-      <button class="btn-action px-4 py-2">Add to Cart</button>
-      <button class="wishlist">
+      <button class="btn-action px-4 py-2" (click)="goToDetails(product)">Add to Cart</button>
+      <button class="wishlist" (click)="addToWishList()">
+        @if (isWished) {
+        <i class="pi pi-heart-fill"></i>
+        } @else {
         <i class="pi pi-heart"></i>
+        }
       </button>
+
     </div>
   </div>
+</div>
+<div class="card flex justify-center gap-2">
+  <p-toast />
 </div>
