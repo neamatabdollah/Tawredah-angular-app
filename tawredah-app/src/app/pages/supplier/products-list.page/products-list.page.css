@@ -1,10 +1,8 @@
 :host {
-  /* display: block; */
-  /* margin-bottom: 1rem; */
   position: relative;
 }
 
-/* Navbar and sidebar fixed positioning */
+
 app-supplier-navbar {
   position: fixed;
   z-index: 1000;
@@ -82,94 +80,14 @@ app-supplier-sidebar {
   height: 60px;
 }
 
-/* ================ */
-/* order details */
-/* ================ */
-/* .order-details {
-  padding: 1rem;
-  border-radius: 8px;
-  background: var(--secondary-btn-hover);
-  box-shadow: var(--p-card-shadow);
-  width: 50%;
-  margin: auto;
-}
-
-.progress-bar {
-  position: relative;
-  margin-top: 1rem;
-  padding: 1rem 0;
-}
-
-.progress-bar .line {
-  position: absolute;
-  top: 25px;
-  left: 2%;
-  right: 2%;
-  height: 4px;
-  background: #ccc;
-  z-index: 1;
-  border-radius: 2px;
-  overflow: hidden;
-}
-
-.progress-bar .dots {
-  display: flex;
-  justify-content: space-between;
-  position: relative;
-  z-index: 2;
-}
-
-.progress-bar .dot {
-  width: 24px;
-  height: 24px;
-  background: #ccc;
-  border-radius: 50%;
-  text-align: center;
-  line-height: 24px;
-  font-size: 0.8rem;
-  font-weight: bold;
-  color: white;
-  position: relative;
-}
-
-.progress-bar .dot span {
-  display: block;
-  font-size: 0.8rem;
-  margin-top: 8px;
-  color: #aaa;
-}
-
-.progress-bar .dot.active {
-  background: var(--brand-primary-color);
-}
-
-.progress-bar .dot.active span {
-  color: var(--brand-primary-color);
-}
-
-.progress-bar .line::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  height: 100%;
-  width: calc(var(--progress, 0%) + 0.5%);
-  background: var(--brand-primary-color);
-  transition: width 0.3s ease;
-} */
-
-
-
 
 /* ========================= */
 /* Tablet (≤768px) */
 /* ========================= */
 @media (max-width: 768px) {
   .card-container {
-    width: 85%;
-    margin: auto;
-    left: 2.5%;
-    margin-top: 6rem;
+    width: 65%;
+    left: 30%;
   }
 
   /* When sidebar is collapsed */
@@ -183,23 +101,6 @@ app-supplier-sidebar {
   .p-datatable-sm {
     font-size: 0.8rem;
   }
-
-  /* .order-details {
-    width: 70%;
-    padding: 0.8rem;
-  } */
-
-  /* .progress-bar .dot {
-    width: 20px;
-    height: 20px;
-    line-height: 20px;
-    font-size: 0.7rem;
-  }
-
-  .progress-bar .dot span {
-    font-size: 0.7rem;
-    margin-top: 6px;
-  } */
 
   /* pagination */
   :host ::ng-deep .p-paginator {
