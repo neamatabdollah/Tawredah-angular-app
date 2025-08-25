@@ -13,7 +13,8 @@ import { UsersService } from '../../core/services/user.service';
 import { take } from 'rxjs';
 import { ToastModule } from 'primeng/toast';
 import { UsdToEgpPipe } from '../../shared/pipes/usd-to-egp.pipe';
-import { cartService } from '../../core/services/cart.service';
+import { OrderService } from '../../core/services/order.service';
+// import { cartService } from '../../core/services/cart.service';
 @Component({
   selector: 'app-cart.page',
   imports: [
@@ -37,7 +38,7 @@ export class CartPage {
   private email = localStorage.getItem("email")
   private userService = inject(UsersService)
   private router = inject(Router)
-  private cartService2 = inject(cartService);
+  private orderService = inject(OrderService);
   constructor(
     private cartService: CartService,
     private confirmationService: ConfirmationService
@@ -232,10 +233,18 @@ export class CartPage {
       this.showContrast("Error", "You're not logged in!");
       return;
     }
+    const factories: string[] = []
+    this.cartItems.forEach(item => factories.push(item.supplier.name))
+    this.orderService.initializeOrder(
+      this._loginStore.loggedAccount()?.id || '',
+      factories,
+      this.cartItems,
+      this.getSubtotal(),
+      this.shippingCost,
+      this.getTotal(),
+    )
 
-  this.cartService2.itemsFromCart = this.cartItems;
-  // console.log( this.cartService2.itemsFromCart);
-  setTimeout(() => {
+    setTimeout(() => {
       this.router.navigate(['/checkout']);
     }, 500);
   }

@@ -3,8 +3,8 @@ import { IUser } from "./user";
 
 export interface IOrder {
     id: string;
-    from: IUser;
-    to: IUser;
+    from: string;
+    to: string[];
     price: {
         subtotal: number;
         shipping: number;
@@ -13,6 +13,19 @@ export interface IOrder {
     dueDate: any;
     items: number;
     status: "Review" | "Production" | "Shipping" | "Done" | "Pending" | "Failed";
-    products: IProduct[];
+    orderProducts: IProduct[];
     paymentMethod: "Cash on Delivery" | "Credit Card";
+    shippingDetails?: {
+        name: string,
+        address: string,
+        city: string,
+        postalCode: string,
+        phone: string,
+    },
+    paymentDetails?: {
+        cardNumber: string,
+        cardName: string,
+        expiry: string,
+        cvv: string,
+    }
 }
