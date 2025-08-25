@@ -1,17 +1,18 @@
 
 
 <section>
-      <p-card
-      
-  class="card-container"
-  [ngClass]="{ expanded: sidebarCollapsed }"
->
-  <div class="page-header">
+    <div class="page-header card-container ">
         <div class="flex align-items-center justify-content-between ">
           <h1>Products List</h1>
-          <button class=" addProduct btn-primary "  routerLink="/supplier/add-product">Add Products</button>
+          <button class=" addProduct btn-primary "  routerLink="/supplier/add-product">Add Product</button>
         </div>
       </div>
+      <p-card
+      
+  class="card-container mt-0"
+  [ngClass]="{ expanded: sidebarCollapsed }"
+>
+
 
 
   <p-table
