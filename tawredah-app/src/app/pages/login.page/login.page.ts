@@ -138,8 +138,9 @@ export class LoginPage {
           setTimeout(() => {
             if(this._loginStore.loggedAccount()?.role == 'factory'){
               this._router.navigate(['/supplier']);
-            }
+            }else{
             this._router.navigateByUrl('');
+            }
           }, 1000);
         })
         .catch(err => {
