@@ -35,7 +35,7 @@ export class SupplierSidebarComponent implements OnChanges {
 
   menuItems: MenuItem[] = [
     { label: 'Dashboard', icon: 'pi-chart-bar', routerLink: '/supplier' },
-    { label: 'My Products', icon: 'pi-box', routerLink: '/supplier/my-products' },
+    { label: 'My Products', icon: 'pi-box', routerLink: '/supplier/myproducts' },
     { label: 'Recent Orders', icon: 'pi-clipboard', routerLink: '/supplier/pastorders' },
     { label: 'Inventory', icon: 'pi-warehouse', routerLink: '/supplier/inventory' },
     { label: 'Customization Requests', icon: 'pi-users', routerLink: '/supplier/custom-requests' },
