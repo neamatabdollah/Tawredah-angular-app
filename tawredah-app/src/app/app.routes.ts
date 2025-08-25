@@ -39,9 +39,14 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./pages/profile.page/profile-page/profile-page').then(m => m.ProfilePage),
       },
-{
-        path:'addProduct',
-        loadComponent:()=> import('./pages/add-product/add-product').then(m=>m.AddProductComponent)
+      {
+        path: 'add-product',
+        loadComponent: () => import('./pages/add-product/add-product').then(m => m.AddProductComponent)
+      },
+      {
+        path: 'myproducts',
+        loadComponent: () =>
+          import('./pages/supplier/products-list.page/products-list.page').then(m => m.ProductsListPage),
       },
 
       // ✅ Supplier Not Found (only for suppliers)
@@ -98,6 +103,8 @@ export const routes: Routes = [
       },
       {
         path: 'products', // ✅ No guard → open for everyone
+        // canActivate: [roleActivatedGuard],
+        // data: { roles: ['user'] },
         loadComponent: () =>
           import('./pages/search-page/search-page').then(m => m.SearchPageComponent),
       },
@@ -109,6 +116,8 @@ export const routes: Routes = [
       },
       {
         path: 'requested-products', // ✅ No guard → open for everyone
+        // canActivate: [roleActivatedGuard],
+        // data: { roles: ['user'] },
         loadComponent: () =>
           import('./pages/requested-product.page/requested-product.page').then(m => m.RequestedProductsPage),
       },
@@ -120,14 +129,14 @@ export const routes: Routes = [
       },
       {
         path: 'requested-products-details', // ✅ Open for all
-        path: 'profile',
+        // path: 'profile',
         canActivate: [roleActivatedGuard],
         loadComponent: () =>
-          import('./pages/profile.page/profile-page/profile-page').then(
-            (m) => m.ProfilePage
+          import('./pages/requested-product-details.page/requested-product-details.page').then(
+            (m) => m.RequestedProductDetailsPage
           ),
       },
-            
+
       {
         path: 'requested-products-details/:id',
         loadComponent: () =>

@@ -136,6 +136,9 @@ export class LoginPage {
           localStorage.setItem("email", this.loginForm.value.email)
           this._loginStore.setLogIn()
           setTimeout(() => {
+            if(this._loginStore.loggedAccount()?.role == 'factory'){
+              this._router.navigate(['/supplier']);
+            }
             this._router.navigateByUrl('');
           }, 1000);
         })
