@@ -37,7 +37,7 @@
     <tr (click)="selectOrder(order)" class="clickable-row">
       <td class="py-3 data">{{ order.id }}</td>
       <td class="data">
-        <img class="product-img" [src]="order.imageUrl[0]" alt="" />
+        <img class="product-img" [src]="order.imageUrl[0]" (click)="toProductId(order.id)" alt="" />
       </td>
       <td class="data">{{ order.name }}</td>
       <td class="data">{{ order.description }}</td>
@@ -48,13 +48,13 @@
         {{
           order.price.discountTiers[0].minQty *
             order.price.unit *
-            ((100 - order.price.discountTiers[0].percent) / 100)
+            ((100 - order.price.discountTiers[0].percent) / 100) |currency:'EGP':'symbol':'1.0-0'
         }}
         -
         {{
           order.price.discountTiers[2].minQty *
             order.price.unit *
-            ((100 - order.price.discountTiers[2].percent) / 100)
+            ((100 - order.price.discountTiers[2].percent) / 100) |currency:'EGP':'symbol':'1.0-0'
         }}
       </td>
       <td class="data">
@@ -65,4 +65,3 @@
     </tr>
   </ng-template>
 </p-table>
-</section>

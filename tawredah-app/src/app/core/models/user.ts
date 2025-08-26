@@ -32,5 +32,4 @@ export interface IUser {
     wishListProducts?: string[]; // User
     cartProducts?: IProduct[]; // User
     notifications?: INotification[];
-    products? : string[];
 }
