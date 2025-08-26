@@ -25,7 +25,12 @@
               }
             ],
             "styles": [
+              "node_modules/primeicons/primeicons.css",
+              "node_modules/aos/dist/aos.css",
               "src/styles.css"
+            ],
+            "scripts": [
+              "node_modules/aos/dist/aos.js"
             ]
           },
           "configurations": {
@@ -80,7 +85,7 @@
                 "glob": "**/*",
                 "input": "public"
               }
-            ],
+                        ],
             "styles": [
               "src/styles.css"
             ]
@@ -88,5 +93,8 @@
         }
       }
     }
+  },
+  "cli": {
+    "analytics": false
   }
 }
